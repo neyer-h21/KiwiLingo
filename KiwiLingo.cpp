@@ -1,11 +1,11 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include <iostream>
 #include <conio.h>
 #include <vector>
 #include <windows.h>
 #include <functional> 
 
-// Le decimos explícitamente a Visual Studio que enlace la librería de interfaz de usuario
+// Le decimos explÃ­citamente a Visual Studio que enlace la librerÃ­a de interfaz de usuario
 #pragma comment(lib, "user32.lib")
 
 using namespace System;
@@ -34,7 +34,7 @@ private:
 	};
 
 	Nodo* ini; // Apunta al primer elemento
-	Nodo* fin; // Apunta al último elemento (Permite inserción O(1))
+	Nodo* fin; // Apunta al Ãºltimo elemento (Permite inserciÃ³n O(1))
 	uint lon;  // Cantidad de elementos
 
 public:
@@ -50,28 +50,28 @@ public:
 		}
 	}
 
-	// 3. MÉTODOS BÁSICOS
+	// 3. MÃ‰TODOS BÃSICOS
 	uint longitud() { return lon; }
 	bool esVacia() { return lon == 0; }
 
-	// 4. INSERCIÓN OPTIMIZADA O(1)
+	// 4. INSERCIÃ“N OPTIMIZADA O(1)
 	void agregaFinal(T elem) {
 		Nodo* nuevo = new Nodo(elem);
 		if (esVacia()) {
-			ini = fin = nuevo; // El primero es también el último
+			ini = fin = nuevo; // El primero es tambiÃ©n el Ãºltimo
 		}
 		else {
-			fin->sig = nuevo;  // El antiguo último apunta al nuevo
-			nuevo->ant = fin;  // El nuevo apunta hacia atrás al antiguo último
+			fin->sig = nuevo;  // El antiguo Ãºltimo apunta al nuevo
+			nuevo->ant = fin;  // El nuevo apunta hacia atrÃ¡s al antiguo Ãºltimo
 			fin = nuevo;       // El nuevo se convierte en el fin oficial
 		}
 		lon++;
 	}
 
-	// 5. OBTENCIÓN CON SEGURIDAD Y OPTIMIZACIÓN O(n/2)
+	// 5. OBTENCIÃ“N CON SEGURIDAD Y OPTIMIZACIÃ“N O(n/2)
 	T* obtenerPos(uint pos) {
 		if (pos >= lon) {
-			return nullptr; // Si piden algo fuera de límite, devolvemos "nada"
+			return nullptr; // Si piden algo fuera de lÃ­mite, devolvemos "nada"
 		}
 
 		Nodo* aux;
@@ -84,16 +84,16 @@ public:
 			for (uint i = 0; i < pos; i++) aux = aux->sig;
 		}
 
-		return &(aux->elemento); // Devolvemos la dirección de memoria
+		return &(aux->elemento); // Devolvemos la direcciÃ³n de memoria
 	}
 
-	// 6. ELIMINACIÓN QUIRÚRGICA (Crucial para listas dobles)
+	// 6. ELIMINACIÃ“N QUIRÃšRGICA (Crucial para listas dobles)
 	void eliminarPos(uint pos) {
 		if (pos >= lon) return;
 
 		Nodo* aux = ini;
 
-		// Si es el único elemento
+		// Si es el Ãºnico elemento
 		if (lon == 1) {
 			ini = fin = nullptr;
 		}
@@ -102,7 +102,7 @@ public:
 			ini = ini->sig;
 			ini->ant = nullptr;
 		}
-		// Si eliminamos el último
+		// Si eliminamos el Ãºltimo
 		else if (pos == lon - 1) {
 			aux = fin;
 			fin = fin->ant;
@@ -119,8 +119,8 @@ public:
 		lon--;
 	}
 
-	// 7. INTEGRACIÓN CON LAMBDAS (Requisito de Rúbrica)
-	// Busca y retorna un puntero al elemento que cumpla la condición. Si no existe, retorna nullptr.
+	// 7. INTEGRACIÃ“N CON LAMBDAS (Requisito de RÃºbrica)
+	// Busca y retorna un puntero al elemento que cumpla la condiciÃ³n. Si no existe, retorna nullptr.
 	T* buscar(function<bool(T)> criterio) {
 		Nodo* aux = ini;
 		while (aux != nullptr) {
@@ -155,7 +155,7 @@ public:
 		bool operator!=(const Iterador& otro) const { return actual != otro.actual; }
 	};
 
-	// Métodos para que el Iterador sepa dónde empezar y terminar
+	// MÃ©todos para que el Iterador sepa dÃ³nde empezar y terminar
 	Iterador begin() { return Iterador(ini); }
 	Iterador end() { return Iterador(nullptr); }
 };
@@ -168,7 +168,7 @@ string colorRosa = "\x1b[38;2;255;105;180m";
 string colorAzul = "\x1b[38;2;70;130;180m";
 string colorAmarillo = "\x1b[38;2;255;255;0m";
 string colorRojo = "\x1b[38;2;255;0;0m";
-// Definimos el código para resetear el color al final
+// Definimos el cÃ³digo para resetear el color al final
 string colorReset = "\x1b[0m";
 // =============================
 void gotoxy(short x, short y) {
@@ -188,19 +188,19 @@ int getConsoleHeight() {
 	return csbi.srWindow.Bottom - csbi.srWindow.Top + 1;
 }
 
-// Función para configurar la consola antes de dibujar
+// FunciÃ³n para configurar la consola antes de dibujar
 static void ConfigurarConsola() {
 	// 1. Obtener el manejador de la ventana de la consola
 	HWND consoleWindow = GetConsoleWindow();
 
-	// 2. Maximizar la ventana automáticamente
+	// 2. Maximizar la ventana automÃ¡ticamente
 	ShowWindow(consoleWindow, SW_MAXIMIZE);
 
-	// 3. Obtener el manejador de salida estándar
+	// 3. Obtener el manejador de salida estÃ¡ndar
 	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
 
 	// 4. Configurar la fuente (Evita distorsiones en diferentes PCs)
-	// SOLUCIÓN A LA ADVERTENCIA: Inicializamos la estructura con {0}
+	// SOLUCIÃ“N A LA ADVERTENCIA: Inicializamos la estructura con {0}
 	CONSOLE_FONT_INFOEX cfi = { 0 };
 	cfi.cbSize = sizeof(cfi);
 	cfi.nFont = 0;
@@ -217,14 +217,14 @@ static void ConfigurarConsola() {
 	CONSOLE_SCREEN_BUFFER_INFO csbi;
 	GetConsoleScreenBufferInfo(hConsole, &csbi);
 
-	// SOLUCIÓN A LA ADVERTENCIA: Inicializamos COORD con ceros
+	// SOLUCIÃ“N A LA ADVERTENCIA: Inicializamos COORD con ceros
 	COORD newSize = { 0, 0 };
 	newSize.X = csbi.srWindow.Right - csbi.srWindow.Left + 1;
 	newSize.Y = csbi.srWindow.Bottom - csbi.srWindow.Top + 1;
 
-	// Forzamos el buffer al tamaño de la pantalla maximizada
+	// Forzamos el buffer al tamaÃ±o de la pantalla maximizada
 	SetConsoleScreenBufferSize(hConsole, newSize);
-	// para el color, habilitamos el procesamiento de secuencias ANSI (para usar códigos de color en el futuro)
+	// para el color, habilitamos el procesamiento de secuencias ANSI (para usar cÃ³digos de color en el futuro)
 	HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
 	DWORD dwMode = 0;
 	GetConsoleMode(hOut, &dwMode);
@@ -307,7 +307,7 @@ void menuInicial(int& opcion) {
 	// 1. Obtenemos las medidas reales de la pantalla actual
 	int ancho = getConsoleWidth();
 	int alto = getConsoleHeight();
-	int indiceSeleccion = 1; // Para saber qué opción está seleccionada (1 = Iniciar Sesión, 2 = Registrarse, 3 = Salir)
+	int indiceSeleccion = 1; // Para saber quÃ© opciÃ³n estÃ¡ seleccionada (1 = Iniciar SesiÃ³n, 2 = Registrarse, 3 = Salir)
 	vector <string> INICIAR_SESION = {
 		"  ___       _      _              ____            _             ",
 		" |_ _|_ __ (_) ___(_) __ _ _ __  / ___|  ___  ___(_) ___  _ __  ",
@@ -334,7 +334,7 @@ void menuInicial(int& opcion) {
 	auto dibujarArteASCII = [&](const vector<string>& arte, string color, int offsetX, int offsetY) {
 		for (size_t i = 0; i < arte.size(); i++)
 		{
-			// Calculamos la posición dinámica
+			// Calculamos la posiciÃ³n dinÃ¡mica
 			int posX = (ancho - arte[i].length()) / 2 + offsetX;
 			int posY = (alto / 2) - (arte.size() / 2) + i + offsetY;
 
@@ -359,31 +359,31 @@ void menuInicial(int& opcion) {
 			if (tecla == 224 || tecla == 0)
 			{
 				// Como es extendida, llamamos a _getch() de nuevo 
-				// para obtener el código real de la flecha
+				// para obtener el cÃ³digo real de la flecha
 				tecla = _getch();
 
 				if (tecla == ARRIBA) {
 
-					// Aquí pones tu lógica para subir en el menú
+					// AquÃ­ pones tu lÃ³gica para subir en el menÃº
 					if (indiceSeleccion <= 1)
 					{
-						indiceSeleccion = 3; // Si estamos en la opción 1, vamos a la 3
+						indiceSeleccion = 3; // Si estamos en la opciÃ³n 1, vamos a la 3
 					}
 					else
 					{
-						indiceSeleccion--; // Si estamos en la opción 2 o 3, bajamos uno
+						indiceSeleccion--; // Si estamos en la opciÃ³n 2 o 3, bajamos uno
 					}
 				}
 				else if (tecla == ABAJO) {
 
-					// Aquí pones tu lógica para bajar en el menú
+					// AquÃ­ pones tu lÃ³gica para bajar en el menÃº
 					if (indiceSeleccion >= 3)
 					{
-						indiceSeleccion = 1; // Si estamos en la opción 3, vamos a la 1
+						indiceSeleccion = 1; // Si estamos en la opciÃ³n 3, vamos a la 1
 					}
 					else
 					{
-						indiceSeleccion++; // Si estamos en la opción 1 o 2, subimos uno
+						indiceSeleccion++; // Si estamos en la opciÃ³n 1 o 2, subimos uno
 					}
 				}
 
@@ -410,14 +410,14 @@ void menuInicial(int& opcion) {
 			}
 			else
 			{
-				// 3. Si no fue 224 o 0, es una tecla normal (letras, números, Enter)
+				// 3. Si no fue 224 o 0, es una tecla normal (letras, nÃºmeros, Enter)
 				if (tecla == ENTER) {
-					opcion = indiceSeleccion; // Guardamos la opción seleccionada
+					opcion = indiceSeleccion; // Guardamos la opciÃ³n seleccionada
 					break; // Rompe el while y sale
 				}
-				// Si quieres salir con la tecla ESC (código 27)
+				// Si quieres salir con la tecla ESC (cÃ³digo 27)
 				else if (tecla == ESC) {
-					opcion = indiceSeleccion; // Guardamos la opción seleccionada
+					opcion = indiceSeleccion; // Guardamos la opciÃ³n seleccionada
 					break; // Rompe el while y sale
 				}
 			}
@@ -431,14 +431,14 @@ bool iniciar_sesion() {
 	cout << "INGRESE SU NOMBRE DE USUARIO: ";
 	string usuario;
 	cin >> usuario;
-	cout << "INGRESE SU CONTRASEÑA: ";
+	cout << "INGRESE SU CONTRASEÃ‘A: ";
 	string contrasena;
 	cin >> contrasena;
 
-	// Busca aqui dentro de la lista si el usuario existe y si la contraseña es correcta. Por ahora, simulamos que siempre es correcto.
+	// Busca aqui dentro de la lista si el usuario existe y si la contraseÃ±a es correcta. Por ahora, simulamos que siempre es correcto.
 
 
-	return true; // Simulamos que el inicio de sesión fue exitoso
+	return true; // Simulamos que el inicio de sesiÃ³n fue exitoso
 }
 
 bool registrarse() {
@@ -447,7 +447,7 @@ bool registrarse() {
 	string usuario;
 	cin >> usuario;
 
-	cout << "CREE SU CONTRASEÑA: ";
+	cout << "CREE SU CONTRASEÃ‘A: ";
 	string contrasena;
 	cin >> contrasena;
 
@@ -460,7 +460,7 @@ void menu_Principal() {
 	// 1. Obtenemos las medidas reales de la pantalla actual
 	int ancho = getConsoleWidth();
 	int alto = getConsoleHeight();
-	int indiceSeleccionado = 1; // Para saber qué opción está seleccionada (1 = Iniciar Sesión, 2 = Registrarse, 3 = Salir)
+	int indiceSeleccionado = 1; // Para saber quÃ© opciÃ³n estÃ¡ seleccionada (1 = Iniciar SesiÃ³n, 2 = Registrarse, 3 = Salir)
 	int indiceBuscar = 1;
 	vector <string> APRENDER = {
 		"      __   __   ___       __   ___  __  ",
@@ -496,7 +496,7 @@ void menu_Principal() {
 	auto dibujarArteASCII = [&](const vector<string>& arte, string color, int offsetX, int offsetY) {
 		for (size_t i = 0; i < arte.size(); i++)
 		{
-			// Calculamos la posición dinámica
+			// Calculamos la posiciÃ³n dinÃ¡mica
 			int posX = (ancho - arte[i].length()) / 2 + offsetX;
 			int posY = (alto / 2) - (arte.size() / 2) + i + offsetY;
 
@@ -523,7 +523,7 @@ void menu_Principal() {
 					if (indiceBuscar >= 5)
 					{
 						indiceBuscar = 5;
-						
+
 					}
 					else
 					{
@@ -550,23 +550,26 @@ void menu_Principal() {
 
 
 				(indiceSeleccionado == 1) ? dibujarArteASCII(APRENDER, colorVerde, -4 * ancho / 10, 9 * alto / 20) :
-					(indiceSeleccionado == 2) ? dibujarArteASCII(RANKING, colorVerde, -2 * ancho / 10, 9 * alto / 20): 
-					(indiceSeleccionado == 3) ? dibujarArteASCII(TIENDA, colorVerde, -ancho / 20, 9 * alto / 20): 
-					(indiceSeleccionado == 4) ? dibujarArteASCII(PERFIL, colorVerde, 2 * ancho / 20, 9 * alto / 20): 
+					(indiceSeleccionado == 2) ? dibujarArteASCII(RANKING, colorVerde, -2 * ancho / 10, 9 * alto / 20) :
+					(indiceSeleccionado == 3) ? dibujarArteASCII(TIENDA, colorVerde, -ancho / 20, 9 * alto / 20) :
+					(indiceSeleccionado == 4) ? dibujarArteASCII(PERFIL, colorVerde, 2 * ancho / 20, 9 * alto / 20) :
 					dibujarArteASCII(CERRAR_SESION, colorVerde, ancho / 3, 9 * alto / 20);
-				
+
 			}
 			else
 			{
 				if (tecla == ENTER && indiceSeleccionado != indiceBuscar)
 				{
 					indiceSeleccionado = indiceBuscar;
+					Console::Clear();
+					
 
 					dibujarArteASCII(APRENDER, (indiceSeleccionado == 1) ? colorVerde : "", -4 * ancho / 10, 9 * alto / 20);
 					dibujarArteASCII(RANKING, (indiceSeleccionado == 2) ? colorVerde : "", -2 * ancho / 10, 9 * alto / 20);
 					dibujarArteASCII(TIENDA, (indiceSeleccionado == 3) ? colorVerde : "", -ancho / 20, 9 * alto / 20);
 					dibujarArteASCII(PERFIL, (indiceSeleccionado == 4) ? colorVerde : "", 2 * ancho / 20, 9 * alto / 20);
 					dibujarArteASCII(CERRAR_SESION, (indiceSeleccionado == 5) ? colorVerde : "", ancho / 3, 9 * alto / 20);
+
 				}
 				else if (tecla == ESC)
 				{
@@ -575,26 +578,48 @@ void menu_Principal() {
 				}
 			}
 		}
-		// pantalla funcionamiento pestañas
+		// pantalla funcionamiento pestaÃ±as
 		if (indiceSeleccionado == 1)
 		{
-			// aprender 
+			gotoxy(100, 100);
 		}
-		else if (indiceSeleccionado == 2 )
+		else if (indiceSeleccionado == 2)
 		{
 			// RANKING
 		}
-		else if (indiceSeleccionado == 3 )
+		else if (indiceSeleccionado == 3)
 		{
 			// TIENDA
 		}
-		else if (indiceSeleccionado == 4 )
+		else if (indiceSeleccionado == 4)
 		{
 			//PERFIL
 		}
-		else if (indiceSeleccionado == 5 )
+		else if (indiceSeleccionado == 5)
 		{
-			//Preguntar si quiere CERRAR CESION, caso contrario regresar a la pestaña de aprender
+		
+			vector<string> ESTAS_S_D_C_SESION = {
+				" __ _____ _  __    __ __ __    _  _     _  __    __ __ _  _  _  _     __ __ _____ _    ",
+				"|_ (_  | |_|(_    (_ |_ /__| ||_)/ \\   | \\|_    /  |_ |_)|_)|_||_)   (_ |_ (_  | / \\|\\|",
+				"|____) | | |__)   __)|__\\_||_|| \\\\_/   |_/|__   \\__|__| \\| \\| || \\   __)|____)_|_\\_/| |"
+
+			};
+			vector<string> SI = {
+			"-----   __ ___",
+			"| 1 |  (_   | ",
+			"-----  __) _|_",
+			};
+			vector<string> NO = {
+			"-----       _ ",
+			"| 2 |  |\\| / \\",
+			"-----  | | \\_/"
+			};
+			dibujarArteASCII(ESTAS_S_D_C_SESION, colorVerde,0 , -alto/10);
+			dibujarArteASCII(SI, colorVerde,-ancho/20 , +alto/10);
+			dibujarArteASCII(NO, colorVerde, +ancho / 20, +alto / 10);
+
+
+
 		}
 	}
 
@@ -606,10 +631,10 @@ int main()
 {
 
 	Console::CursorVisible = false;
-	// Llamar a la configuración ANTES de cualquier cout
+	// Llamar a la configuraciÃ³n ANTES de cualquier cout
 	ConfigurarConsola();
 
-	// Limpiar pantalla por si la reconfiguración dejó algún rastro
+	// Limpiar pantalla por si la reconfiguraciÃ³n dejÃ³ algÃºn rastro
 	system("cls");
 
 	DibujarLogoInicial();
@@ -639,8 +664,8 @@ int main()
 		if (acceder_menu_principal)
 		{
 			menu_Principal();
-			acceder_menu_principal = false; // Reiniciamos la variable para que no entre al menú principal sin pasar por el login/registro
-			opcion = 1; // Reiniciamos la opción para que siempre seleccione "Iniciar Sesión" al volver al menú inicial
+			acceder_menu_principal = false; // Reiniciamos la variable para que no entre al menÃº principal sin pasar por el login/registro
+			opcion = 1; // Reiniciamos la opciÃ³n para que siempre seleccione "Iniciar SesiÃ³n" al volver al menÃº inicial
 		}
 
 	}
