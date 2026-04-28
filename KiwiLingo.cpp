@@ -417,7 +417,7 @@ void menuInicial(int& opcion) {
 				}
 				// Si quieres salir con la tecla ESC (código 27)
 				else if (tecla == ESC) {
-					opcion = indiceSeleccion; // Guardamos la opción seleccionada
+					opcion = 3; // Guardamos la opción seleccionada
 					break; // Rompe el while y sale
 				}
 			}
@@ -492,7 +492,26 @@ void menu_Principal() {
 		"\\__, |___ |  \\ |  \\ /~~\\ |  \\    .__/ |___ .__/ | \\__/ | \\| "
 
 	};
+	vector<string> LOGO = {
 
+			"    , ___     __ __ __ __    __ __ __    __ __  __   ___    ___  ",
+			"  `\\/{o,o}    || // || ||    || || ||    || ||\\ ||  // \\\\  // \\\\ ",
+			"   / /)  )    ||<<  || \\\\ /\\ // || ||    || ||\\\\|| (( ___ ((   ))",
+			"  /,--\"-\"-    || \\\\ ||  \\V/\\V/  || ||__| || || \\||  \\\\_||  \\\\_// ",
+	};
+
+	vector<string> USUARIO;
+	string marco;
+	string nombreUsuario = "USUARIO: ELEM NEYER MORALES PENADILLO PENADILLO PENADILLO"; // aqui se define el nobre de usuario
+	for (int i = 0; i < nombreUsuario.size()+4; i++)
+	{
+		marco += "-";
+	}
+	USUARIO.push_back(marco);
+	USUARIO.push_back("| " + nombreUsuario + " |");
+	USUARIO.push_back(marco);
+
+	//lambdas para dibujar el arte ascii, calcular origen y devolver vector con marco
 	auto dibujarArteASCII = [&](const vector<string>& arte, string color, int offsetX, int offsetY) {
 		for (size_t i = 0; i < arte.size(); i++)
 		{
@@ -505,13 +524,40 @@ void menu_Principal() {
 			cout << color << arte[i] << colorReset;
 		}
 		};
-	dibujarArteASCII(APRENDER, colorVerde, -4 * ancho / 10, 9 * alto / 20);
-	dibujarArteASCII(RANKING, "", -2 * ancho / 10, 9 * alto / 20);
-	dibujarArteASCII(TIENDA, "", -ancho / 20, 9 * alto / 20);
-	dibujarArteASCII(PERFIL, "", 2 * ancho / 20, 9 * alto / 20);
-	dibujarArteASCII(CERRAR_SESION, "", ancho / 3, 9 * alto / 20);
+	auto dibujarOrigenX = [&](const vector<string>& arte) {
+		return  -((ancho - arte[0].length()) / 2);
+		};
+	auto dibujarOrigenY = [&](const vector<string>& arte) {
+		return  -((alto / 2) - (arte.size() / 2));
+		};
+	auto devolverVectorConMarco = [](vector<string>& vector, string texto, string marco, string lateralesI, string lateralesD) {
+		string marcoArribayAbajo;
+		for (int i = 0; i < texto.size() + lateralesI.size(); i++)
+		{
+			marcoArribayAbajo += marco;
+		}
+		vector.push_back(marcoArribayAbajo);
+		vector.push_back(lateralesI + texto + lateralesD);
+		vector.push_back(marcoArribayAbajo);
+
+
+		};
+	
 	while (true)
 	{
+
+		
+		//dibujar menu abajo
+		dibujarArteASCII(APRENDER, [&]() { return (indiceBuscar == 1 && indiceSeleccionado != 1) ? colorRosa : (indiceSeleccionado == 1) ? colorVerde: ""; }(), -4 * ancho / 10, 9 * alto / 20);
+		dibujarArteASCII(RANKING, [&]() { return (indiceBuscar == 2 && indiceSeleccionado !=2) ? colorRosa : (indiceSeleccionado == 2) ? colorVerde: ""; }(), -2 * ancho / 10, 9 * alto / 20);
+		dibujarArteASCII(TIENDA, [&]() { return (indiceBuscar == 3 && indiceSeleccionado !=3) ? colorRosa : (indiceSeleccionado == 3) ? colorVerde: ""; }(), -ancho / 20, 9 * alto / 20);
+		dibujarArteASCII(PERFIL, [&]() { return (indiceBuscar == 4 && indiceSeleccionado !=4) ? colorRosa : (indiceSeleccionado == 4) ? colorVerde: ""; }(), 2 * ancho / 20, 9 * alto / 20);
+		dibujarArteASCII(CERRAR_SESION, [&]() { return (indiceBuscar == 5 && indiceSeleccionado != 5) ? colorRosa : (indiceSeleccionado == 5) ? colorVerde: ""; }(), ancho / 3, 9 * alto / 20);
+		dibujarArteASCII(LOGO, colorVerde, 2 * ancho / 6, -9*alto/20);
+		dibujarArteASCII(USUARIO, colorVerde, dibujarOrigenX(USUARIO) + 5, dibujarOrigenY(USUARIO) + 2);
+
+
+		
 		if (_kbhit())
 		{
 			int tecla = _getch();
@@ -542,18 +588,7 @@ void menu_Principal() {
 					}
 				}
 
-				dibujarArteASCII(APRENDER, (indiceBuscar == 1) ? colorRosa : "", -4 * ancho / 10, 9 * alto / 20);
-				dibujarArteASCII(RANKING, (indiceBuscar == 2) ? colorRosa : "", -2 * ancho / 10, 9 * alto / 20);
-				dibujarArteASCII(TIENDA, (indiceBuscar == 3) ? colorRosa : "", -ancho / 20, 9 * alto / 20);
-				dibujarArteASCII(PERFIL, (indiceBuscar == 4) ? colorRosa : "", 2 * ancho / 20, 9 * alto / 20);
-				dibujarArteASCII(CERRAR_SESION, (indiceBuscar == 5) ? colorRosa : "", ancho / 3, 9 * alto / 20);
-
-
-				(indiceSeleccionado == 1) ? dibujarArteASCII(APRENDER, colorVerde, -4 * ancho / 10, 9 * alto / 20) :
-					(indiceSeleccionado == 2) ? dibujarArteASCII(RANKING, colorVerde, -2 * ancho / 10, 9 * alto / 20) :
-					(indiceSeleccionado == 3) ? dibujarArteASCII(TIENDA, colorVerde, -ancho / 20, 9 * alto / 20) :
-					(indiceSeleccionado == 4) ? dibujarArteASCII(PERFIL, colorVerde, 2 * ancho / 20, 9 * alto / 20) :
-					dibujarArteASCII(CERRAR_SESION, colorVerde, ancho / 3, 9 * alto / 20);
+				
 
 			}
 			else
@@ -563,12 +598,6 @@ void menu_Principal() {
 					indiceSeleccionado = indiceBuscar;
 					Console::Clear();
 					
-
-					dibujarArteASCII(APRENDER, (indiceSeleccionado == 1) ? colorVerde : "", -4 * ancho / 10, 9 * alto / 20);
-					dibujarArteASCII(RANKING, (indiceSeleccionado == 2) ? colorVerde : "", -2 * ancho / 10, 9 * alto / 20);
-					dibujarArteASCII(TIENDA, (indiceSeleccionado == 3) ? colorVerde : "", -ancho / 20, 9 * alto / 20);
-					dibujarArteASCII(PERFIL, (indiceSeleccionado == 4) ? colorVerde : "", 2 * ancho / 20, 9 * alto / 20);
-					dibujarArteASCII(CERRAR_SESION, (indiceSeleccionado == 5) ? colorVerde : "", ancho / 3, 9 * alto / 20);
 
 				}
 				else if (tecla == ESC)
@@ -581,7 +610,7 @@ void menu_Principal() {
 		// pantalla funcionamiento pestañas
 		if (indiceSeleccionado == 1)
 		{
-			gotoxy(100, 100);
+			
 		}
 		else if (indiceSeleccionado == 2)
 		{
@@ -589,10 +618,84 @@ void menu_Principal() {
 		}
 		else if (indiceSeleccionado == 3)
 		{
+			vector<string> KIWIS_user;
+			string cantidad_KIWIS = "KIWIS: 5";
+
+			devolverVectorConMarco(KIWIS_user, cantidad_KIWIS, "-", "| ", " |");
+			dibujarArteASCII(KIWIS_user, colorVerde, dibujarOrigenX(KIWIS_user) + 5, dibujarOrigenY(KIWIS_user) + 6);
+	
+			vector<string> energia_cantidad_marco;
+			string cantidad_Energia = "ENERGIA: 3";
+			devolverVectorConMarco(energia_cantidad_marco, cantidad_Energia, "=", "|| ", " ||");
+			vector<string> Energia_user = {
+							"    |    ",
+							"  \\ | /  ",
+							"   \\*/   ",
+							"--**O**--",
+							"   /*\\   ",
+							"  / | \\  ",
+							"    |    "
+			};
+
+			dibujarArteASCII(Energia_user, colorVerde, 0 , -18 * alto / 40);
+			dibujarArteASCII(energia_cantidad_marco, colorVerde, 2*ancho/40 , -18 * alto / 40);
+			
+
+
+			vector<string> TIENDA_Energia_Item = {
+						"=====================================================================",
+						"||        |                                                         ||",
+						"||      \\ | /     ___ _     ___ __  __ ___ _____  _    ____   ___   ||",
+						"||       \\*/     |_ _| |   |_ _|  \\/  |_ _|_   _|/ \\  |  _ \\ / _ \\  ||",
+						"||    --**O**--   | || |    | || |\\/| || |  | | / _ \\ | | | | | | | ||",
+						"||       /*\\      | || |___ | || |  | || |  | |/ ___ \\| |_| | |_| | ||",
+						"||      / | \\    |___|_____|___|_|  |_|___| |_/_/   \\_\\____/ \\___/  ||",
+						"||        |	                                                     ||",
+						"||                  [8] PARA COMPRAR                                ||",
+						"====================================================================="
+
+			};
+
+
+			dibujarArteASCII(TIENDA_Energia_Item, colorVerde, 0, 0);
+			
+
 			// TIENDA
 		}
 		else if (indiceSeleccionado == 4)
 		{
+
+			
+
+			vector<string> nombreUSUARIO;
+			string nombreUsuario = "USUARIO: ELEM NEYER MORALES PENADILLO PENADILLO PENADILLO"; // aqui se define el nobre de usuario
+			devolverVectorConMarco(nombreUSUARIO, nombreUsuario,"=", "|| "," ||");
+			
+			vector<string> idiomaUSUARIO;
+			string nombreIdioma = "IDIOMA: INGLES Y ALEMAN"; // aqui se define el nobre de usuario
+			devolverVectorConMarco(idiomaUSUARIO, nombreIdioma, "=", "|| ", " ||");
+
+			vector<string> expUSUARIO;
+			string cantidadExp = "EXP: +100"; // aqui se define el nobre de usuario
+			devolverVectorConMarco(expUSUARIO, cantidadExp, "=", "|| ", " ||");
+
+			vector<string> medallaUNIDAD1;
+			string medalla1U= "___/<^ MEDALLA U1 ^>\___"; // aqui se define el nobre de usuario
+			devolverVectorConMarco(medallaUNIDAD1, medalla1U, "~", "|| ", " ||");
+			
+			vector<string> medallaUNIDAD2;
+			string medalla2U= "___/<^ MEDALLA U2 ^>\___"; // aqui se define el nobre de usuario
+			devolverVectorConMarco(medallaUNIDAD2, medalla2U, "~", "|| ", " ||");
+
+
+			dibujarArteASCII(nombreUSUARIO, colorVerde, 0, -5*alto/20);
+			dibujarArteASCII(idiomaUSUARIO, colorVerde, 0, -3 * alto / 20);
+			dibujarArteASCII(expUSUARIO, colorVerde, 0, 0);
+
+			dibujarArteASCII(medallaUNIDAD1, colorVerde, -3*ancho/40, 2 * alto / 20);
+			dibujarArteASCII(medallaUNIDAD2, colorVerde, 3 * ancho / 40, 2 * alto / 20);
+
+
 			//PERFIL
 		}
 		else if (indiceSeleccionado == 5)
@@ -618,9 +721,28 @@ void menu_Principal() {
 			dibujarArteASCII(SI, colorVerde,-ancho/20 , +alto/10);
 			dibujarArteASCII(NO, colorVerde, +ancho / 20, +alto / 10);
 
+			char opcionCerrar;
+			while (true)
+			{
+				opcionCerrar = _getch();
+				if (opcionCerrar == '1') {
+					// guardar progreso de usuario,
 
+					return;
+				}
+				else if (opcionCerrar == '2' || opcionCerrar == ESC)
+				{
+					indiceSeleccionado = 1;
+
+					Console::Clear();
+					break;
+
+				}
+			}
+			
 
 		}
+		
 	}
 
 
@@ -641,7 +763,7 @@ int main()
 	Sleep(3000);
 	Console::Clear();
 
-	int opcion = 1;
+	int opcion = -1;
 	bool acceder_menu_principal = false;
 	while (true)
 	{
