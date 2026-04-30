@@ -2,6 +2,8 @@
 #include <iostream>
 #include <conio.h>
 #include <vector>
+#include <string>
+#include <cstdlib>
 #include <windows.h>
 #include <functional> 
 
@@ -158,9 +160,185 @@ public:
 	// Métodos para que el Iterador sepa dónde empezar y terminar
 	Iterador begin() { return Iterador(ini); }
 	Iterador end() { return Iterador(nullptr); }
+
+	// Método de Ordenamiento Burbuja usando Lambdas
+	void ordenar(function<bool(T, T)> criterio) {
+		if (lon < 2) return; // No hay nada que ordenar
+
+		bool intercambiado;
+		do {
+			intercambiado = false;
+			Nodo* actual = ini;
+
+			while (actual->sig != nullptr) {
+				// Evaluamos si deben intercambiarse según la regla (lambda)
+				if (criterio(actual->elemento, actual->sig->elemento)) {
+					// Intercambio de datos (más fácil que intercambiar punteros)
+					T temp = actual->elemento;
+					actual->elemento = actual->sig->elemento;
+					actual->sig->elemento = temp;
+					intercambiado = true;
+				}
+				actual = actual->sig;
+			}
+		} while (intercambiado);
+	}
+
+	// Método para obtener el ranking numérico (índice + 1)
+	int obtenerPuesto(T elementoABuscar) {
+		int puesto = 1;
+		Nodo* aux = ini;
+		while (aux != nullptr) {
+			// Comparamos directamente los punteros. Si son el mismo objeto en memoria, es este.
+			if (aux->elemento == elementoABuscar) {
+				return puesto;
+			}
+			aux = aux->sig;
+			puesto++;
+		}
+		return -1; // Por si ocurre un error y no está en la lista
+	}
+
+};
+
+class Persona {
+private:
+	string nombre_usuario;
+	string contrasena;
+	int experiencia;
+	int monedaKiwi;
+	int energia;
+	vector < vector<bool >> progreso = {
+		// esta llevando el curso[0][0] / completo el curso[0][1] / Unidad_1_activo[0][2]/ Unidad_2_activo[0][3] / Leccion_1_activo [0][4]/ Leccion_2_activo[0][5]
+		/*Ingles*/	{false, false, false, false, false, false},
+		// esta llevando el curso[1][0] / completo el curso[1][1] / Unidad_1_activo[1][2]/ Unidad_2_activo[1][3] / Leccion_1_activo [1][4]/ Leccion_2_activo[1][5]
+		/*Aleman*/	{false, false, false, false, false, false}
+	};
+public:
+	
+	Persona(string nombre_usuario, string contrasena) {
+		this->nombre_usuario = nombre_usuario;
+		this->contrasena = contrasena;
+		this->experiencia = 0;
+		this->monedaKiwi = 5;
+		this->energia = 15;
+	}
+	string getNombreUsuario() { return nombre_usuario; }
+	string getIdiomas() { 
+		if (progreso[0][0] && progreso[1][0])
+		{
+			return "Ingles / Aleman";
+		}
+		if (progreso[0][0])
+		{
+			return "Ingles";
+		}
+		if (progreso[1][0])
+		{
+			return "Aleman";
+		}
+		
+	
+	}
+	string getContrasena() { return contrasena; }
+	int getExperiencia() { return experiencia; }
+	int getMonedaKiwi() { return monedaKiwi; }
+	int getEnergia() { return energia; }
+	
+	void setAgregarExperiencia(int exp) { experiencia += exp; }
+	void setAgregarMonedaKiwi(int moneda) { monedaKiwi += moneda; }
+	void setActivarIngles() {
+		progreso[0][0] = true;
+	}
+	void setActivarAleman() {
+		progreso[1][0] = true;
+	}
+	void setCompletarCursoIngles() {
+		progreso[0][1] = true;
+	}
+	void setCompletarCursoAleman() {
+		progreso[1][1] = true;
+	}
+	void setActivarUnidadInglesPorNumero(int unidad_numero) {
+		if (unidad_numero == 1) {
+			progreso[0][2] = true;
+		}
+		else if (unidad_numero == 2) {
+			progreso[0][3] = true;
+		}
+	}
+	void setActivarUnidadAlemanPorNumero(int unidad_numero) {
+		if (unidad_numero == 1) {
+			progreso[1][2] = true;
+		}
+		else if (unidad_numero == 2) {
+			progreso[1][3] = true;
+		}
+	}
+	void setActivarLeccionInglesPorNumero(int leccion_numero) {
+		if (leccion_numero == 1) {
+			progreso[0][4] = true;
+		}
+		else if (leccion_numero == 2) {
+			progreso[0][5] = true;
+		}
+	}
+	void setActivarLeccionAlemanPorNumero(int leccion_numero) {
+		if (leccion_numero == 1) {
+			progreso[1][4] = true;
+		}
+		else if (leccion_numero == 2) {
+			progreso[1][5] = true;
+		}
+	}
+	void setEnergiaInfinita() { energia = 9999; }
+
+	bool getInglesActivo_o_no() { return progreso[0][0]; }
+	bool getAlemanActivo_o_no() { return progreso[1][0]; }
+	bool getSe_completoCursoIngles_o_no() { return progreso[0][1]; }
+	bool getSe_completoCursoAleman_o_no() { return progreso[1][1]; }
+	bool getUnidadInglesActivo_o_no(int unidad_numero) {
+		if (unidad_numero == 1) {
+			return progreso[0][2];
+		}
+		else if (unidad_numero == 2) {
+			return progreso[0][3];
+		}
+		return false; // Si el número de unidad no es válido, devolvemos false
+	}
+	bool getUnidadAlemanActivo_o_no(int unidad_numero) {
+		if (unidad_numero == 1) {
+			return progreso[1][2];
+		}
+		else if (unidad_numero == 2) {
+			return progreso[1][3];
+		}
+		return false; // Si el número de unidad no es válido, devolvemos false
+	}
+	bool getLeccionInglesActivo_o_no(int leccion_numero) {
+		if (leccion_numero == 1) {
+			return progreso[0][4];
+		}
+		else if (leccion_numero == 2) {
+			return progreso[0][5];
+		}
+		return false; // Si el número de lección no es válido, devolvemos false
+	}
+	bool getLeccionAlemanActivo_o_no(int leccion_numero) {
+		if (leccion_numero == 1) {
+			return progreso[1][4];
+		}
+		else if (leccion_numero == 2) {
+			return progreso[1][5];
+		}
+		return false; // Si el número de lección no es válido, devolvemos false
+	}
+
 };
 
 
+ListaDoble<Persona*> PERSONAS_lista;
+Persona* PERSONA_actual = nullptr;
 // =============================
 //COLORES
 string colorVerde = "\x1b[38;2;88;204;2m";
@@ -188,6 +366,27 @@ int getConsoleHeight() {
 	return csbi.srWindow.Bottom - csbi.srWindow.Top + 1;
 }
 
+void escribirCentrado(string texto, int anchoPantalla, int altoPantalla,float proporcionY, int ajusteY = 0) {
+	
+
+	// Centramos perfectamente restando la mitad de la longitud del texto
+	int posX = (anchoPantalla / 2) - (texto.length() / 2);
+	int posY = altoPantalla * proporcionY + ajusteY;
+
+	gotoxy(posX, posY);
+	cout << texto;
+}
+
+void escribirEnPantalla(string texto, int anchoPantalla, int altoPantalla, float proporcionX, float proporcionY, int ajusteY = 0) {
+	
+
+	// Calculamos las posiciones usando la proporción de la pantalla
+	int posX = anchoPantalla * proporcionX;
+	int posY = altoPantalla * proporcionY + ajusteY;
+
+	gotoxy(posX, posY);
+	cout << texto;
+}
 // Función para configurar la consola antes de dibujar
 static void ConfigurarConsola() {
 	// 1. Obtener el manejador de la ventana de la consola
@@ -427,31 +626,153 @@ void menuInicial(int& opcion) {
 }
 
 bool iniciar_sesion() {
-	Console::Clear();
-	cout << "INGRESE SU NOMBRE DE USUARIO: ";
-	string usuario;
-	cin >> usuario;
-	cout << "INGRESE SU CONTRASEÑA: ";
-	string contrasena;
-	cin >> contrasena;
+	// 1. Calculas el tamaño UNA SOLA VEZ al entrar a la pantalla
+	int anchoPantalla = getConsoleWidth();
+	int altoPantalla = getConsoleHeight();
+	do {
+		Console::Clear();
+		escribirEnPantalla("INGRESE SU NOMBRE DE USUARIO: ", anchoPantalla, altoPantalla,0.45f, 0.1,0);
+		string usuario;
+		cin >> usuario;
 
-	// Busca aqui dentro de la lista si el usuario existe y si la contraseña es correcta. Por ahora, simulamos que siempre es correcto.
+		// 1. Guardamos el puntero al puntero sin desreferenciar aún
+		Persona** resultadoBusqueda = PERSONAS_lista.buscar([&](Persona* persona) {
+			return persona->getNombreUsuario() == usuario;
+			});
 
+		// 2. Verificamos si encontró algo
+		if (resultadoBusqueda != nullptr) {
+			Persona* temp = *resultadoBusqueda; // Ahora sí es seguro extraer a la Persona
 
-	return true; // Simulamos que el inicio de sesión fue exitoso
+			while (true) {
+				escribirEnPantalla("INGRESE SU CONTRASENA: ", anchoPantalla, altoPantalla, 0.45f, 0.1f, 1);
+				string contrasena;
+				cin >> contrasena;
+				if (temp->getContrasena() == contrasena) {
+					PERSONA_actual = temp; // Asignamos la Persona encontrada a la variable global
+					return true; // Éxito
+				}
+				else {
+					escribirEnPantalla("Contraseña incorrecta.", anchoPantalla, altoPantalla, 0.45f, 0.1f, 2);
+					escribirEnPantalla("[1]Inténtalo de nuevo.", anchoPantalla, altoPantalla, 0.45f, 0.1f, 3);
+					escribirEnPantalla("[0]SALIR.", anchoPantalla, altoPantalla, 0.45f, 0.1f, 4);
+					
+					if (_getch() == '0') return false;
+					else
+					{
+						escribirEnPantalla("                       ", anchoPantalla, altoPantalla, 0.45f, 0.1f, 2);
+						escribirEnPantalla("                        ", anchoPantalla, altoPantalla, 0.45f, 0.1f, 3);
+						escribirEnPantalla("          ", anchoPantalla, altoPantalla, 0.45f, 0.1f, 4);
+					}
+				}
+			}
+		}
+		else {
+			escribirEnPantalla("Usuario no encontrado.", anchoPantalla, altoPantalla, 0.45f, 0.1f, 1);
+			escribirEnPantalla("[1]Inténtalo de nuevo.", anchoPantalla, altoPantalla, 0.45f, 0.1f, 2);
+			escribirEnPantalla("[0]SALIR.", anchoPantalla, altoPantalla, 0.45f, 0.1f, 3);
+			
+			if (_getch() == '0') return false;
+			else
+			{
+				escribirEnPantalla("                       ", anchoPantalla, altoPantalla, 0.45f, 0.1f, 1);
+				escribirEnPantalla("                       ", anchoPantalla, altoPantalla, 0.45f, 0.1f, 2);
+				escribirEnPantalla("           ", anchoPantalla, altoPantalla, 0.45f, 0.1f, 3);
+			}
+		}
+	} while (true);
+}
+
+void inyectarUsuariosPruebsa() {
+
+	vector<string> usuariosBase = {
+				"NEYER",
+		"JUAN",
+		"MARIA",
+		"SATO",
+		"PEPE",
+		"ANITA",
+		"CARLOS",
+		"LAURA",
+		"JULIAN",
+		"SOFIA",
+		"MATHEO",
+		"ROBERTO"
+	};
+	
+	for (uint i = 0; i < 10; i++)
+	{
+		
+
+		
+		Persona* nuevaPersona = new Persona(usuariosBase[(rand() % (usuariosBase.size() - 1 - 0 + 1))], "12345");
+
+		nuevaPersona->setActivarIngles();
+		nuevaPersona->setActivarUnidadInglesPorNumero(1);
+		nuevaPersona->setActivarLeccionInglesPorNumero(1);
+		nuevaPersona->setActivarAleman();
+		nuevaPersona->setActivarUnidadAlemanPorNumero(1);
+		nuevaPersona->setActivarLeccionAlemanPorNumero(1);
+		nuevaPersona->setAgregarExperiencia(10*i);
+
+		PERSONAS_lista.agregaFinal(nuevaPersona);
+	}
+
+	
 }
 
 bool registrarse() {
+	// 1. Calculas el tamaño UNA SOLA VEZ al entrar a la pantalla
+	int anchoPantalla = getConsoleWidth();
+	int altoPantalla = getConsoleHeight();
 	Console::Clear();
-	cout << "CREE SU NOMBRE DE USUARIO: ";
+	escribirCentrado("CREE SU NOMBRE DE USUARIO: ", anchoPantalla, altoPantalla, 0.1f,0);
 	string usuario;
-	cin >> usuario;
-
-	cout << "CREE SU CONTRASEÑA: ";
+	getline(cin>>ws, usuario);
+	
+	escribirCentrado("CREE SU CONTRASEÑA: ", anchoPantalla, altoPantalla, 0.1f, 1);
 	string contrasena;
-	cin >> contrasena;
-
-	//Aqui agregamos al usuario a la lista de usuarios registrados.
+	getline(cin>>ws,contrasena);
+	int opcion;
+	do
+	{
+		escribirCentrado("ELIJA EL IDIOMA QUE VA A APRENDER ", anchoPantalla, altoPantalla, 0.1f, 2);
+		escribirEnPantalla("[1] INGLES", anchoPantalla, altoPantalla,0.4f, 0.1f, 3);
+		escribirEnPantalla("[2] ALEMAN", anchoPantalla, altoPantalla, 0.4f, 0.1f, 4);
+		escribirEnPantalla("[3] INGLES Y ALEMAN ", anchoPantalla, altoPantalla, 0.4f, 0.1f, 5);
+		escribirEnPantalla("Opcion: ", anchoPantalla, altoPantalla, 0.4f, 0.1f, 6);
+		cin >> opcion;
+	} while (opcion < 1 || opcion >3);
+	
+	Persona* nuevaPersona = new Persona(usuario, contrasena);
+	if (opcion == 1)
+	{
+		nuevaPersona->setActivarIngles();
+		nuevaPersona->setActivarUnidadInglesPorNumero(1);
+		nuevaPersona->setActivarLeccionInglesPorNumero(1);
+	}
+	else if (opcion == 2)
+	{
+		nuevaPersona->setActivarAleman();
+		nuevaPersona->setActivarUnidadAlemanPorNumero(1);
+		nuevaPersona->setActivarLeccionAlemanPorNumero(1);
+	}
+	else
+	{
+		nuevaPersona->setActivarIngles();
+		nuevaPersona->setActivarUnidadInglesPorNumero(1);
+		nuevaPersona->setActivarLeccionInglesPorNumero(1);
+		nuevaPersona->setActivarAleman();
+		nuevaPersona->setActivarUnidadAlemanPorNumero(1);
+		nuevaPersona->setActivarLeccionAlemanPorNumero(1);
+	}
+	PERSONAS_lista.agregaFinal(nuevaPersona);
+	escribirCentrado("¡Registro exitoso! ", anchoPantalla, altoPantalla, 0.1f, 7);
+	escribirCentrado(usuario + " Por tu registro ganaste 5 monedas kiwis!!", anchoPantalla, altoPantalla, 0.1f, 8);
+	escribirCentrado(" Lo necesitarás luego", anchoPantalla, altoPantalla, 0.1f, 9);
+	escribirCentrado(" ", anchoPantalla, altoPantalla, 0.1f, 10);
+	system("pause");
+	PERSONA_actual = nuevaPersona; // Iniciamos sesión automáticamente con el nuevo usuario
 	return true; // Simulamos que el registro fue exitoso
 }
 
@@ -462,6 +783,7 @@ void menu_Principal() {
 	int alto = getConsoleHeight();
 	int indiceSeleccionado = 1; // Para saber qué opción está seleccionada (1 = Iniciar Sesión, 2 = Registrarse, 3 = Salir)
 	int indiceBuscar = 1;
+	bool dentroDelTop = false;
 	vector <string> APRENDER = {
 		"      __   __   ___       __   ___  __  ",
 		" /\\  |__) |__) |__  |\\ | |  \\ |__  |__) ",
@@ -499,10 +821,18 @@ void menu_Principal() {
 			"   / /)  )    ||<<  || \\\\ /\\ // || ||    || ||\\\\|| (( ___ ((   ))",
 			"  /,--\"-\"-    || \\\\ ||  \\V/\\V/  || ||__| || || \\||  \\\\_||  \\\\_// ",
 	};
+	vector<string> RANKING_TOP_5 = {
+					" _____ ___  ____    ____    ____      _    _   _ _  _____ _   _  ____   _  _______        _____ _   _ ",
+					"|_   _/ _ \\|  _ \\  | ___|  |  _ \\    / \\  | \\ | | |/ /_ _| \\ | |/ ___| | |/ /_ _\\ \\      / /_ _| \\ | |",
+					"  | || | | | |_) | |___ \\  | |_) |  / _ \\ |  \\| | \' / | ||  \\| | |  _  | \' / | | \\ \\ /\\ / / | ||  \\| |",
+					"  | || |_| |  __/   ___) | |  _ <  / ___ \\| |\\  | . \\ | || |\\  | |_| | | . \\ | |  \\ V  V /  | || |\\  |",
+					"  |_| \\___/|_|     |____/  |_| \\_\\/_/   \\_\\_| \\_|_|\\_\\___|_| \\_|\\____| |_|\\_\\___|  \\_/\\_/  |___|_| \\_|"
+	};
 
 	vector<string> USUARIO;
 	string marco;
-	string nombreUsuario = "USUARIO: ELEM NEYER MORALES PENADILLO PENADILLO PENADILLO"; // aqui se define el nobre de usuario
+	
+	string nombreUsuario = " USUARIO: " + PERSONA_actual->getNombreUsuario(); // aqui se define el nobre de usuario
 	for (int i = 0; i < nombreUsuario.size()+4; i++)
 	{
 		marco += "-";
@@ -555,7 +885,22 @@ void menu_Principal() {
 		dibujarArteASCII(CERRAR_SESION, [&]() { return (indiceBuscar == 5 && indiceSeleccionado != 5) ? colorRosa : (indiceSeleccionado == 5) ? colorVerde: ""; }(), ancho / 3, 9 * alto / 20);
 		dibujarArteASCII(LOGO, colorVerde, 2 * ancho / 6, -9*alto/20);
 		dibujarArteASCII(USUARIO, colorVerde, dibujarOrigenX(USUARIO) + 5, dibujarOrigenY(USUARIO) + 2);
+		vector<string> energia_cantidad_marco;
 
+		string cantidad_Energia = "ENERGIA: " + to_string(PERSONA_actual->getEnergia());
+		devolverVectorConMarco(energia_cantidad_marco, cantidad_Energia, "=", "|| ", " ||");
+		vector<string> Energia_user = {
+						"    |    ",
+						"  \\ | /  ",
+						"   \\*/   ",
+						"--**O**--",
+						"   /*\\   ",
+						"  / | \\  ",
+						"    |    "
+		};
+
+		dibujarArteASCII(Energia_user, colorVerde, 0, -18 * alto / 40);
+		dibujarArteASCII(energia_cantidad_marco, colorVerde, 2 * ancho / 40, -18 * alto / 40);
 
 		
 		if (_kbhit())
@@ -597,6 +942,15 @@ void menu_Principal() {
 				{
 					indiceSeleccionado = indiceBuscar;
 					Console::Clear();
+					if (indiceSeleccionado==2)
+					{
+						
+						// 1. Para ordenar a los usuarios de MAYOR a MENOR experiencia:
+						PERSONAS_lista.ordenar([](Persona* a, Persona* b) {
+							return a->getExperiencia() < b->getExperiencia(); // Cambia el < para invertir orden
+							});
+					}
+					
 					
 
 				}
@@ -614,7 +968,52 @@ void menu_Principal() {
 		}
 		else if (indiceSeleccionado == 2)
 		{
-			// RANKING
+			
+			
+
+			dibujarArteASCII(RANKING_TOP_5, colorVerde, 0, -14 * alto / 40);
+
+			bool dentroDelTop = false;
+
+			// 1. Mostrar el TOP 5
+			// Agregamos la validación i < PERSONAS_lista.longitud() por si hay menos de 5 personas registradas
+			for (uint i = 0; i < 5 && i < PERSONAS_lista.longitud(); i++)
+			{
+				Persona** temp = PERSONAS_lista.obtenerPos(i);
+				if (temp != nullptr)
+				{
+					Persona* actual = *temp;
+
+					// ¡Truco Pro! Comparamos directamente los punteros en lugar de los strings
+					if (actual == PERSONA_actual)
+					{
+						dentroDelTop = true;
+					}
+
+					escribirEnPantalla("TOP <[ " + to_string(i + 1) + " ]> : " + actual->getNombreUsuario(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 0);
+					escribirEnPantalla("EXP : " + to_string(actual->getExperiencia()), ancho, alto, 0.45f, i * 0.1f + 0.25f, 1);
+					escribirEnPantalla("IDIOMA: " + actual->getIdiomas(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 2);
+				}
+			}
+
+			// 2. Si no está en el Top 5, lo mostramos abajo
+			if (!dentroDelTop && PERSONA_actual != nullptr)
+			{
+				int miPuesto = PERSONAS_lista.obtenerPuesto(PERSONA_actual);
+
+				if (miPuesto != -1) {
+					// Dibujamos un separador para que se note que saltamos lugares en el ranking
+					escribirEnPantalla("-------------------------------------------------", ancho, alto, 0.35f, 5 * 0.1f + 0.25f, 0);
+
+					// Dibujamos la posición actual del usuario (usamos el índice 6 para bajar más en la Y)
+					escribirEnPantalla("TU PUESTO <[ " + to_string(miPuesto) + " ]> : " + PERSONA_actual->getNombreUsuario(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 0);
+					escribirEnPantalla("EXP : " + to_string(PERSONA_actual->getExperiencia()), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 1);
+					escribirEnPantalla("IDIOMA: " + PERSONA_actual->getIdiomas(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 2);
+				}
+			}
+
+
+
 		}
 		else if (indiceSeleccionado == 3)
 		{
@@ -624,21 +1023,7 @@ void menu_Principal() {
 			devolverVectorConMarco(KIWIS_user, cantidad_KIWIS, "-", "| ", " |");
 			dibujarArteASCII(KIWIS_user, colorVerde, dibujarOrigenX(KIWIS_user) + 5, dibujarOrigenY(KIWIS_user) + 6);
 	
-			vector<string> energia_cantidad_marco;
-			string cantidad_Energia = "ENERGIA: 3";
-			devolverVectorConMarco(energia_cantidad_marco, cantidad_Energia, "=", "|| ", " ||");
-			vector<string> Energia_user = {
-							"    |    ",
-							"  \\ | /  ",
-							"   \\*/   ",
-							"--**O**--",
-							"   /*\\   ",
-							"  / | \\  ",
-							"    |    "
-			};
-
-			dibujarArteASCII(Energia_user, colorVerde, 0 , -18 * alto / 40);
-			dibujarArteASCII(energia_cantidad_marco, colorVerde, 2*ancho/40 , -18 * alto / 40);
+			
 			
 
 
@@ -756,8 +1141,11 @@ int main()
 	// Llamar a la configuración ANTES de cualquier cout
 	ConfigurarConsola();
 
+
 	// Limpiar pantalla por si la reconfiguración dejó algún rastro
 	system("cls");
+	
+	inyectarUsuariosPruebsa();
 
 	DibujarLogoInicial();
 	Sleep(3000);
