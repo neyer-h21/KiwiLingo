@@ -140,6 +140,10 @@ string InterfazConsola::textoNegrita = "\x1b[1m";
 string InterfazConsola::textoSubrayado = "\x1b[4m";
 string InterfazConsola::textoParpadeo = "\x1b[5m";
 
+// ---> ¡AGREGA ESTAS 3 LÍNEAS PARA SOLUCIONAR EL ERROR! <---
+const string InterfazConsola::tNegrita = "\x1b[1m";
+const string InterfazConsola::tSubrayado = "\x1b[4m";
+const string InterfazConsola::tParpadeo = "\x1b[5m";
 
 
 
@@ -391,18 +395,26 @@ public:
 
 };
 
+
+
 class Progreso {
 private:
-	vector<vector<bool>> matriz;
+	vector < vector<bool >> matriz;
 public:
 	Progreso() {
-		// 2 idiomas, 6 estados por idioma
-		matriz = vector<vector<bool>>(2, vector<bool>(6, false));
+		matriz = {
+			// esta llevando el curso[0][0] / completo el curso[0][1] / Unidad_1_activo[0][2]/ Unidad_2_activo[0][3] / Leccion_1_activo [0][4]/ Leccion_2_activo[0][5]
+			/*Ingles*/	{false, false, false, false, false, false},
+			// esta llevando el curso[1][0] / completo el curso[1][1] / Unidad_1_activo[1][2]/ Unidad_2_activo[1][3] / Leccion_1_activo [1][4]/ Leccion_2_activo[1][5]
+			/*Aleman*/	{false, false, false, false, false, false} 
+		};
+
 	}
-	bool get(int idioma, int index) { return matriz[idioma][index]; }
-	void set(int idioma, int index, bool val) { matriz[idioma][index] = val; }
+	bool getValor(int idioma, int index) { return matriz[idioma][index]; }
+	void setValor(int idioma, int index, bool val) { matriz[idioma][index] = val; }
 	vector<vector<bool>>& getMatriz() { return matriz; }
 };
+
 
 class Persona {
 private:
@@ -411,13 +423,8 @@ private:
 	int experiencia;
 	int monedaKiwi;
 	int energia;
-
-	vector < vector<bool >> progreso = {
-		// esta llevando el curso[0][0] / completo el curso[0][1] / Unidad_1_activo[0][2]/ Unidad_2_activo[0][3] / Leccion_1_activo [0][4]/ Leccion_2_activo[0][5]
-		/*Ingles*/	{false, false, false, false, false, false},
-		// esta llevando el curso[1][0] / completo el curso[1][1] / Unidad_1_activo[1][2]/ Unidad_2_activo[1][3] / Leccion_1_activo [1][4]/ Leccion_2_activo[1][5]
-		/*Aleman*/	{false, false, false, false, false, false}
-	};
+	Progreso miProgreso;
+	
 public:
 	Persona() {
 		nombre_usuario = "";
@@ -436,19 +443,9 @@ public:
 	}
 	string getNombreUsuario() { return nombre_usuario; }
 	string getIdiomas() { 
-		if (progreso[0][0] && progreso[1][0])
-		{
-			return "Ingles / Aleman";
-		}
-		if (progreso[0][0])
-		{
-			return "Ingles";
-		}
-		if (progreso[1][0])
-		{
-			return "Aleman";
-		}
-		
+		if (miProgreso.getValor(0, 0) && miProgreso.getValor(1, 0)) return "Ingles / Aleman";
+		if (miProgreso.getValor(0, 0)) return "Ingles";
+		if (miProgreso.getValor(1, 0)) return "Aleman";
 		return "Ninguno";
 	}
 	string getContrasena() { return contrasena; }
@@ -456,65 +453,26 @@ public:
 	int getMonedaKiwi() { return monedaKiwi; }
 	int getEnergia() { return energia; }
 
-	bool getMedallaU1INGLES() {
-		return progreso[0][3];
-	}
-	bool getMedallaU2INGLES() {
-		return progreso[0][1];
-	}
-	bool getMedallaU1ALEMAN() {
-		return progreso[1][3];
-	}
-	bool getMedallaU2ALEMAN() {
-		return progreso[1][1];
-	}
+	bool getMedallaU1INGLES() { return miProgreso.getValor(0, 3); }
+	bool getMedallaU2INGLES() { return miProgreso.getValor(0, 1); }
+	bool getMedallaU1ALEMAN() { return miProgreso.getValor(1, 3); }
+	bool getMedallaU2ALEMAN() { return miProgreso.getValor(1, 1); }
 	
 	void setAgregarExperiencia(int exp) { experiencia += exp; }
 	void setAgregarMonedaKiwi(int moneda) { monedaKiwi += moneda; }
-	void setActivarIngles() {
-		progreso[0][0] = true;
-	}
-	void setActivarAleman() {
-		progreso[1][0] = true;
-	}
-	void setCompletarCursoIngles() {
-		progreso[0][1] = true;
-	}
-	void setCompletarCursoAleman() {
-		progreso[1][1] = true;
-	}
-	void setActivarUnidadInglesPorNumero(int unidad_numero) {
-		if (unidad_numero == 1) {
-			progreso[0][2] = true;
-		}
-		else if (unidad_numero == 2) {
-			progreso[0][3] = true;
-		}
-	}
-	void setActivarUnidadAlemanPorNumero(int unidad_numero) {
-		if (unidad_numero == 1) {
-			progreso[1][2] = true;
-		}
-		else if (unidad_numero == 2) {
-			progreso[1][3] = true;
-		}
-	}
-	void setActivarLeccionInglesPorNumero(int leccion_numero) {
-		if (leccion_numero == 1) {
-			progreso[0][4] = true;
-		}
-		else if (leccion_numero == 2) {
-			progreso[0][5] = true;
-		}
-	}
-	void setActivarLeccionAlemanPorNumero(int leccion_numero) {
-		if (leccion_numero == 1) {
-			progreso[1][4] = true;
-		}
-		else if (leccion_numero == 2) {
-			progreso[1][5] = true;
-		}
-	}
+	void setActivarIngles() { miProgreso.setValor(0, 0, true); }
+	void setActivarAleman() { miProgreso.setValor(1, 0, true); }
+	void setCompletarCursoIngles() { miProgreso.setValor(0, 1, true); }
+	void setCompletarCursoAleman() { miProgreso.setValor(1, 1, true); }
+
+	void setActivarUnidadInglesPorNumero(int u) { if (u == 1) miProgreso.setValor(0, 2, true); else miProgreso.setValor(0, 3, true); }
+	void setActivarUnidadAlemanPorNumero(int u) { if (u == 1) miProgreso.setValor(1, 2, true); else miProgreso.setValor(1, 3, true); }
+
+	void setActivarLeccionInglesPorNumero(int l) { if (l == 1) miProgreso.setValor(0, 4, true); else miProgreso.setValor(0, 5, true); }
+	void setActivarLeccionAlemanPorNumero(int l) { if (l == 1) miProgreso.setValor(1, 4, true); else miProgreso.setValor(1, 5, true); }
+
+	void setDesactivarLeccionInglesPorNumero(int l) { if (l == 2) miProgreso.setValor(0, 5, false); }
+	void setDesactivarLeccionAlemanPorNumero(int l) { if (l == 2) miProgreso.setValor(1, 5, false); }
 	void setEnergiaInfinita() { energia = 9999; monedaKiwi -= 10; }
 
 	void gastarEnergia(int costo) {
@@ -523,95 +481,40 @@ public:
 		}
 	}
 
-	void setDesactivarLeccionInglesPorNumero(int leccion_numero) {
-		if (leccion_numero == 2) {
-			progreso[0][5] = false;
-		}
-	}
-	void setDesactivarLeccionAlemanPorNumero(int leccion_numero) {
-		if (leccion_numero == 2) {
-			progreso[1][5] = false;
-		}
-	}
-
-	bool getInglesActivo_o_no() { return progreso[0][0]; }
-	bool getAlemanActivo_o_no() { return progreso[1][0]; }
-	bool getSe_completoCursoIngles_o_no() { return progreso[0][1]; }
-	bool getSe_completoCursoAleman_o_no() { return progreso[1][1]; }
-	bool getUnidadInglesActivo_o_no(int unidad_numero) {
-		if (unidad_numero == 1) {
-			return progreso[0][2];
-		}
-		else if (unidad_numero == 2) {
-			return progreso[0][3];
-		}
-		return false; // Si el número de unidad no es válido, devolvemos false
-	}
-	bool getUnidadAlemanActivo_o_no(int unidad_numero) {
-		if (unidad_numero == 1) {
-			return progreso[1][2];
-		}
-		else if (unidad_numero == 2) {
-			return progreso[1][3];
-		}
-		return false; // Si el número de unidad no es válido, devolvemos false
-	}
-	bool getLeccionInglesActivo_o_no(int leccion_numero) {
-		if (leccion_numero == 1) {
-			return progreso[0][4];
-		}
-		else if (leccion_numero == 2) {
-			return progreso[0][5];
-		}
-		return false; // Si el número de lección no es válido, devolvemos false
-	}
-	bool getLeccionAlemanActivo_o_no(int leccion_numero) {
-		if (leccion_numero == 1) {
-			return progreso[1][4];
-		}
-		else if (leccion_numero == 2) {
-			return progreso[1][5];
-		}
-		return false; // Si el número de lección no es válido, devolvemos false
-	}
+	bool getInglesActivo_o_no() { return miProgreso.getValor(0, 0); }
+	bool getAlemanActivo_o_no() { return miProgreso.getValor(1, 0); }
+	bool getSe_completoCursoIngles_o_no() { return miProgreso.getValor(0,1); }
+	bool getSe_completoCursoAleman_o_no() { return miProgreso.getValor(1,1); }
+	bool getUnidadInglesActivo_o_no(int u) { return u == 1 ? miProgreso.getValor(0, 2) : miProgreso.getValor(0, 3); }
+	bool getUnidadAlemanActivo_o_no(int u) { return u == 1 ? miProgreso.getValor(1, 2) : miProgreso.getValor(1, 3); }
+	bool getLeccionInglesActivo_o_no(int l) { return l == 1 ? miProgreso.getValor(0, 4) : miProgreso.getValor(0, 5); }
+	bool getLeccionAlemanActivo_o_no(int l) { return l == 1 ? miProgreso.getValor(1, 4) : miProgreso.getValor(1, 5); }
 	
-	// Convierte la Persona a una línea de texto con delimitador '|'
 	string serializar() {
 		stringstream ss;
-		ss << nombre_usuario << "|"
-			<< contrasena << "|"
-			<< experiencia << "|"
-			<< monedaKiwi << "|"
-			<< energia << "|";
-
-		// Guardamos el progreso linealmente (primero inglés, luego alemán)
-		for (int i = 0; i < progreso.size(); i++) {
-			for (int j = 0; j < progreso[i].size(); j++) {
-				// Escribimos 1 si es true, 0 si es false para ahorrar espacio
-				ss << (progreso[i][j] ? "1" : "0");
-				// No agregamos delimitador al último elemento
-				if (!(i == progreso.size() - 1 && j == progreso[i].size() - 1)) {
-					ss << "|";
-				}
+		ss << nombre_usuario << "|" << contrasena << "|" << experiencia << "|" << monedaKiwi << "|" << energia << "|";
+		auto& matriz = miProgreso.getMatriz();
+		for (int i = 0; i < matriz.size(); i++) {
+			for (int j = 0; j < matriz[i].size(); j++) {
+				ss << (matriz[i][j] ? "1" : "0");
+				if (!(i == matriz.size() - 1 && j == matriz[i].size() - 1)) ss << "|";
 			}
 		}
 		return ss.str();
 	}
 
-	// Carga los datos de un vector de strings (resultado de leer el archivo)
 	void deserializar(vector<string>& datosLinea) {
-		if (datosLinea.size() >= 17) { // Asegurarnos de que tiene todas las columnas
+		if (datosLinea.size() >= 17) {
 			nombre_usuario = datosLinea[0];
 			contrasena = datosLinea[1];
 			experiencia = stoi(datosLinea[2]);
 			monedaKiwi = stoi(datosLinea[3]);
 			energia = stoi(datosLinea[4]);
-
-			// Reconstruimos el progreso
-			int index = 5; // Empezamos en la columna 5
-			for (int i = 0; i < progreso.size(); i++) {
-				for (int j = 0; j < progreso[i].size(); j++) {
-					progreso[i][j] = (datosLinea[index] == "1");
+			int index = 5;
+			auto& matriz = miProgreso.getMatriz();
+			for (int i = 0; i < matriz.size(); i++) {
+				for (int j = 0; j < matriz[i].size(); j++) {
+					miProgreso.setValor(i, j, datosLinea[index] == "1");
 					index++;
 				}
 			}
@@ -1178,105 +1081,19 @@ public:
 
 //Unidad.h======================================================================000
 
-//class Tienda {
-//public:
-//	static void intentarComprarEnergia(Persona* p, int ancho, int alto, float propX, float propY) {
-//		if (p->getMonedaKiwi() >= 10) {
-//			p->setEnergiaInfinita();
-//			InterfazConsola::escribirEnPantalla("¡Compra exitosa! Energia Infinita activada.", ancho, alto, propX, propY, 12, InterfazConsola::cVerde + InterfazConsola::tNegrita);
-//		}
-//		else {
-//			InterfazConsola::escribirEnPantalla("No tienes suficientes KIWIS (Cuesta 10).", ancho, alto, propX, propY, 12, InterfazConsola::cRojo);
-//		}
-//		Sleep(1500);
-//	}
-//};
-//
-//class Medalla {
-//private:
-//	string nombre;
-//	string arte;
-//	bool desbloqueada;
-//public:
-//	Medalla(string n, string a) : nombre(n), arte(a), desbloqueada(false) {}
-//	void setDesbloqueada(bool estado) { desbloqueada = estado; }
-//
-//	void dibujar(int offsetX, int offsetY, int ancho, int alto) {
-//		vector<string> vecArte;
-//		string marco;
-//		for (int i = 0; i < arte.size() + 6; i++) marco += "~";
-//		vecArte.push_back(marco);
-//		vecArte.push_back("|| " + arte + " ||");
-//		vecArte.push_back(marco);
-//
-//		string color = desbloqueada ? InterfazConsola::cAzul : InterfazConsola::cPlomo;
-//		InterfazConsola::dibujarArteASCII(vecArte, color, offsetX, offsetY, ancho, alto);
-//	}
-//};
-
-
-//ListaDoble<Persona*> PERSONAS_lista;
-
-//main.cpp======================================================================000
-//vector<Unidad*> Ingles;
-//vector<Unidad*> Aleman;
-
-
-
-
-
-
-void inicializar_unidades() {
-	Ingles.push_back(new Unidad("Ingles", true));
-	for (int i = 0; i < unidades_por_idioma; i++) {
-		Ingles.push_back(new Unidad("Ingles", false));
+class Tienda {
+public:
+	static void intentarComprarEnergia(Persona* p, int ancho, int alto, float propX, float propY) {
+		if (p->getMonedaKiwi() >= 10) {
+			p->setEnergiaInfinita();
+			InterfazConsola::escribirEnPantalla("¡Compra exitosa! Energia Infinita activada.", ancho, alto, propX, propY, 12, InterfazConsola::colorVerde + InterfazConsola::tNegrita);
+		}
+		else {
+			InterfazConsola::escribirEnPantalla("No tienes suficientes KIWIS (Cuesta 10).", ancho, alto, propX, propY, 12, InterfazConsola::colorRojo);
+		}
+		Sleep(1500);
 	}
-
-	Aleman.push_back(new Unidad("Aleman", true));
-	for (int i = 0; i < unidades_por_idioma; i++) {
-		Aleman.push_back(new Unidad("Aleman", false));
-	}
-}
-
-
-
-
-
-
-//main.cpp======================================================================000
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+};
 
 class Curso {
 private:
@@ -1417,8 +1234,6 @@ private:
 		string ventana_actual = "v_main";
 		string idioma_actual = " ";
 		int unidad_actual = 0;
-
-		// Obtenemos el tamaño para la interfaz visual
 		int ancho = InterfazConsola::getConsoleWidth();
 		int alto = InterfazConsola::getConsoleHeight();
 		float propX = 0.35f;
@@ -1667,7 +1482,7 @@ public:
 		Console::CursorVisible = false;
 		InterfazConsola::ConfigurarConsola();
 		system("cls");
-		inicializar_unidades();
+		
 		cargarPersonas();
 		if (PERSONAS_lista.esVacia()) inyectarUsuariosPrueba();
 
@@ -1909,27 +1724,19 @@ private:
 		} while (opcion < 1 || opcion >3);
 
 		Persona* nuevaPersona = new Persona(usuario, contrasena);
-		if (opcion == 1)
+		if (opcion == 1 || opcion == 3)
 		{
 			nuevaPersona->setActivarIngles();
 			nuevaPersona->setActivarUnidadInglesPorNumero(1);
 			nuevaPersona->setActivarLeccionInglesPorNumero(1);
 		}
-		else if (opcion == 2)
+		if (opcion == 2 || opcion == 3)
 		{
 			nuevaPersona->setActivarAleman();
 			nuevaPersona->setActivarUnidadAlemanPorNumero(1);
 			nuevaPersona->setActivarLeccionAlemanPorNumero(1);
 		}
-		else
-		{
-			nuevaPersona->setActivarIngles();
-			nuevaPersona->setActivarUnidadInglesPorNumero(1);
-			nuevaPersona->setActivarLeccionInglesPorNumero(1);
-			nuevaPersona->setActivarAleman();
-			nuevaPersona->setActivarUnidadAlemanPorNumero(1);
-			nuevaPersona->setActivarLeccionAlemanPorNumero(1);
-		}
+		
 		PERSONAS_lista.agregaFinal(nuevaPersona);
 		InterfazConsola::escribirEnPantalla("Registro exitoso!!! ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 7, InterfazConsola::colorVerde);
 		InterfazConsola::escribirEnPantalla(usuario + " Por tu registro ganaste 5 monedas kiwis!!", anchoPantalla, altoPantalla, proposicionX, proporcionY, 8);
@@ -2167,13 +1974,7 @@ private:
 					}
 					else if (tecla == '8' && indiceSeleccionado == 3)
 					{
-						if (PERSONA_actual->getMonedaKiwi() >= 10) // precio de kiwis
-						{
-							PERSONA_actual->setEnergiaInfinita();
-						}
-						else {
-							InterfazConsola::escribirEnPantalla("No tienes suficientes KIWIS.", ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 0, InterfazConsola::colorRojo);
-						}
+						Tienda::intentarComprarEnergia(PERSONA_actual, ancho, alto, 0.45f, 0.5f);
 					}
 					else if (tecla == '2' && indiceSeleccionado == 1)
 					{
@@ -2190,14 +1991,7 @@ private:
 			}
 			else if (indiceSeleccionado == 2)
 			{
-
-
-
 				InterfazConsola::dibujarArteASCII(RANKING_TOP_5, InterfazConsola::colorAmarillo, 0, -14 * alto / 40, ancho, alto);
-
-
-
-
 
 			}
 			else if (indiceSeleccionado == 3)
@@ -2251,11 +2045,11 @@ private:
 				InterfazConsola::dibujarArteASCII(idiomaUSUARIO, InterfazConsola::colorVerde, 0, -3 * alto / 20, ancho, alto);
 				InterfazConsola::dibujarArteASCII(expUSUARIO, InterfazConsola::colorVerde, 0, 0, ancho, alto);
 
-				InterfazConsola::dibujarArteASCII(medallaUNIDAD1_igl, []() {return PERSONA_actual->getMedallaU1INGLES() ? InterfazConsola::colorAzul : InterfazConsola::colorPlomo; }(), -3 * ancho / 40, 2 * alto / 20, ancho, alto);
-				InterfazConsola::dibujarArteASCII(medallaUNIDAD2_igl, []() {return PERSONA_actual->getMedallaU2INGLES() ? InterfazConsola::colorAzul : InterfazConsola::colorPlomo; }(), 3 * ancho / 40, 2 * alto / 20, ancho, alto);
+				InterfazConsola::dibujarArteASCII(medallaUNIDAD1_igl, [&]() {return PERSONA_actual->getMedallaU1INGLES() ? InterfazConsola::colorAzul : InterfazConsola::colorPlomo; }(), -3 * ancho / 40, 2 * alto / 20, ancho, alto);
+				InterfazConsola::dibujarArteASCII(medallaUNIDAD2_igl, [&]() {return PERSONA_actual->getMedallaU2INGLES() ? InterfazConsola::colorAzul : InterfazConsola::colorPlomo; }(), 3 * ancho / 40, 2 * alto / 20, ancho, alto);
 
-				InterfazConsola::dibujarArteASCII(medallaUNIDAD1_alem, []() {return PERSONA_actual->getMedallaU1ALEMAN() ? InterfazConsola::colorAzul : InterfazConsola::colorPlomo; }(), -3 * ancho / 40, 4 * alto / 20, ancho, alto);
-				InterfazConsola::dibujarArteASCII(medallaUNIDAD2_alem, []() {return PERSONA_actual->getMedallaU2ALEMAN() ? InterfazConsola::colorAzul : InterfazConsola::colorPlomo; }(), 3 * ancho / 40, 4 * alto / 20, ancho, alto);
+				InterfazConsola::dibujarArteASCII(medallaUNIDAD1_alem, [&]() {return PERSONA_actual->getMedallaU1ALEMAN() ? InterfazConsola::colorAzul : InterfazConsola::colorPlomo; }(), -3 * ancho / 40, 4 * alto / 20, ancho, alto);
+				InterfazConsola::dibujarArteASCII(medallaUNIDAD2_alem, [&]() {return PERSONA_actual->getMedallaU2ALEMAN() ? InterfazConsola::colorAzul : InterfazConsola::colorPlomo; }(), 3 * ancho / 40, 4 * alto / 20, ancho, alto);
 
 
 				//PERFIL
@@ -2318,7 +2112,8 @@ private:
 int main()
 {
 	
-	KiwilingoApp::Empezar();
+	KiwilingoApp aplicacion;
+	aplicacion.Empezar();
 
 	return 0;
 }
