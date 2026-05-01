@@ -98,7 +98,95 @@ private:
 	Nodo* ini; // Apunta al primer elemento
 	Nodo* fin; // Apunta al último elemento (Permite inserción O(1))
 	uint lon;  // Cantidad de elementos
+	// Función auxiliar privada que hace el trabajo recursivo
+	T* buscarRecursivoAux(Nodo* nodoActual, function<bool(T)> criterio) {
+		// Caso Base 1: Llegamos al final de la lista sin encontrarlo
+		if (nodoActual == nullptr) {
+			return nullptr;
+		}
+		// Caso Base 2: ¡Lo encontramos!
+		if (criterio(nodoActual->elemento)) {
+			return &(nodoActual->elemento);
+		}
+		// Caso Recursivo: Buscamos en el siguiente nodo
+		return buscarRecursivoAux(nodoActual->sig, criterio);
+	}
 
+	// 1. DIVIDIR: Encuentra el punto medio de la lista usando el algoritmo de "Liebre y Tortuga"
+	Nodo* obtenerMitad(Nodo* cabeza) {
+		if (cabeza == nullptr || cabeza->sig == nullptr) return cabeza;
+
+		Nodo* lento = cabeza;
+		Nodo* rapido = cabeza->sig;
+
+		// El rápido avanza 2 pasos, el lento 1. Cuando el rápido llega al final, el lento está en medio.
+		while (rapido != nullptr && rapido->sig != nullptr) {
+			lento = lento->sig;
+			rapido = rapido->sig->sig;
+		}
+		return lento;
+	}
+
+	// 2. MEZCLAR: Toma dos sub-listas ordenadas y las une en una sola lista ordenada
+	Nodo* unirListas(Nodo* izq, Nodo* der, function<bool(T, T)> criterio) {
+		// Casos base: si una lista está vacía, retornamos la otra
+		if (izq == nullptr) return der;
+		if (der == nullptr) return izq;
+
+		Nodo* resultado = nullptr;
+
+		// Evaluamos el criterio (la lambda). Ej: si izq < der
+		if (criterio(izq->elemento, der->elemento)) {
+			resultado = izq;
+			// Llamada recursiva para el siguiente nodo
+			resultado->sig = unirListas(izq->sig, der, criterio);
+		}
+		else {
+			resultado = der;
+			// Llamada recursiva para el siguiente nodo
+			resultado->sig = unirListas(izq, der->sig, criterio);
+		}
+		return resultado;
+	}
+
+	// 3. FUNCIÓN RECURSIVA PRINCIPAL
+	Nodo* mergeSort(Nodo* cabeza, function<bool(T, T)> criterio) {
+		// Caso base: si la lista está vacía o solo tiene un elemento
+		if (cabeza == nullptr || cabeza->sig == nullptr) {
+			return cabeza;
+		}
+
+		// Dividimos la lista en dos mitades
+		Nodo* mitad = obtenerMitad(cabeza);
+		Nodo* siguienteDeMitad = mitad->sig;
+
+		// Rompemos el enlace para separar físicamente las dos listas
+		mitad->sig = nullptr;
+
+		// Llamadas recursivas para ordenar cada mitad individualmente
+		Nodo* izqOrdenada = mergeSort(cabeza, criterio);
+		Nodo* derOrdenada = mergeSort(siguienteDeMitad, criterio);
+
+		// Mezclamos las dos mitades ya ordenadas y retornamos la nueva cabeza
+		return unirListas(izqOrdenada, derOrdenada, criterio);
+	}
+
+	// 4. MANTENIMIENTO: Repara la integridad estructural de la Lista Doble
+	void reconstruirPunteros() {
+		if (ini == nullptr) return;
+
+		Nodo* actual = ini;
+		actual->ant = nullptr; // El primer nodo no tiene anterior
+
+		// Recorremos la lista hacia adelante para reconstruir los 'ant'
+		while (actual->sig != nullptr) {
+			actual->sig->ant = actual;
+			actual = actual->sig;
+		}
+
+		// El último nodo que visitamos se convierte en el nuevo 'fin'
+		fin = actual;
+	}
 public:
 	// 2. CONSTRUCTOR Y DESTRUCTOR
 	ListaDoble() : ini(nullptr), fin(nullptr), lon(0) {}
@@ -181,19 +269,10 @@ public:
 		lon--;
 	}
 
-	// 7. INTEGRACIÓN CON LAMBDAS (Requisito de Rúbrica)
-	// Busca y retorna un puntero al elemento que cumpla la condición. Si no existe, retorna nullptr.
+	
 	T* buscar(function<bool(T)> criterio) {
-		Nodo* aux = ini;
-		while (aux != nullptr) {
-			if (criterio(aux->elemento)) {
-				return &(aux->elemento);
-			}
-			aux = aux->sig;
-		}
-		return nullptr;
+		return buscarRecursivoAux(ini, criterio);
 	}
-
 	// ==========================================================
 	// 8. CLASE ITERADOR ANIDADA 
 	// Esto permite usar ciclos \'for (auto i : miLista)\'
@@ -221,28 +300,7 @@ public:
 	Iterador begin() { return Iterador(ini); }
 	Iterador end() { return Iterador(nullptr); }
 
-	// Método de Ordenamiento Burbuja usando Lambdas
-	void ordenar(function<bool(T, T)> criterio) {
-		if (lon < 2) return; // No hay nada que ordenar
 
-		bool intercambiado;
-		do {
-			intercambiado = false;
-			Nodo* actual = ini;
-
-			while (actual->sig != nullptr) {
-				// Evaluamos si deben intercambiarse según la regla (lambda)
-				if (criterio(actual->elemento, actual->sig->elemento)) {
-					// Intercambio de datos (más fácil que intercambiar punteros)
-					T temp = actual->elemento;
-					actual->elemento = actual->sig->elemento;
-					actual->sig->elemento = temp;
-					intercambiado = true;
-				}
-				actual = actual->sig;
-			}
-		} while (intercambiado);
-	}
 
 	// Método para obtener el ranking numérico (índice + 1)
 	int obtenerPuesto(T elementoABuscar) {
@@ -257,6 +315,17 @@ public:
 			puesto++;
 		}
 		return -1; // Por si ocurre un error y no está en la lista
+	}
+
+	// Método "envoltura" (wrapper) principal que inicia el Merge Sort
+	void ordenar(function<bool(T, T)> criterio) {
+		if (lon < 2) return; // Si hay 0 o 1 elemento, ya está ordenado
+
+		// Llamamos a la función recursiva principal pasando el inicio de la lista
+		ini = mergeSort(ini, criterio);
+
+		// Después de que los punteros "sig" se ordenaron, reconstruimos los punteros "ant" y el "fin"
+		reconstruirPunteros();
 	}
 
 };
@@ -498,6 +567,15 @@ template <typename T>
 class Pila {
 private:
 	Nodo<T>* cima;
+	// Función auxiliar recursiva
+	int contarAux(Nodo<T>* nodoActual) {
+		// Caso Base: Llegamos al fondo de la pila
+		if (nodoActual == nullptr) {
+			return 0;
+		}
+		// Caso Recursivo: 1 (este nodo) + los nodos que faltan debajo
+		return 1 + contarAux(nodoActual->siguiente);
+	}
 public:
 	Pila() {
 		cima = nullptr;
@@ -524,6 +602,10 @@ public:
 	bool isEmpty() {
 		return cima == nullptr;
 	}
+	// MÉTODO RECURSIVO 2: Contar elementos en la Pila
+	int contarElementos() {
+		return contarAux(cima);
+	}
 };
 //pila.h======================================================================000
 
@@ -533,16 +615,22 @@ class Cola {
 private:
 	Nodo<T>* frente;
 	Nodo<T>* final;
-
+	// Función auxiliar recursiva para destruir nodos desde el último hacia el primero
+	void vaciarAux(Nodo<T>* nodoActual) {
+		// Caso Recursivo: Si hay un nodo después de mí, le digo que se destruya primero
+		if (nodoActual->siguiente != nullptr) {
+			vaciarAux(nodoActual->siguiente);
+		}
+		// Caso Base/Retorno: Una vez que los de atrás se destruyeron, me destruyo yo
+		delete nodoActual;
+	}
 public:
 	Cola() {
 		frente = nullptr;
 		final = nullptr;
 	}
 	~Cola() {
-		while (frente != nullptr) {
-			dequeue();
-		}
+		vaciarRecursivo();
 	}
 	void enqueue(T valor) {
 		Nodo<T>* nuevo = new Nodo<T>(valor);
@@ -566,6 +654,15 @@ public:
 	}
 	bool isEmpty() {
 		return frente == nullptr;
+	}
+
+	// MÉTODO RECURSIVO 3: Vaciar toda la cola (Limpieza profunda)
+	void vaciarRecursivo() {
+		if (frente != nullptr) {
+			vaciarAux(frente);
+			frente = nullptr;
+			final = nullptr;
+		}
 	}
 
 };
@@ -1044,7 +1141,13 @@ void menu(string ventana) {
 	// Definimos las proporciones base para ubicar el bloque de texto
 	float propX = 0.35f; // Mueve el bloque horizontalmente (35% de la pantalla)
 	float propY = 0.35f; // Mueve el bloque verticalmente (35% de la pantalla)
-
+	// =========================================================
+	// USO DEL MÉTODO RECURSIVO 2 (ESTUDIANTE 2)
+	// =========================================================
+	int profundidad = historial_ventanas.contarElementos();
+	if (profundidad > 0) {
+		escribirEnPantalla("Profundidad de navegacion: Nivel " + to_string(profundidad), ancho, alto, propX, propY, -2, colorVerdeAgua);
+	}
 	escribirEnPantalla("- - - - - - - - MENU DE OPCIONES - - - - - - - -", ancho, alto, propX, propY, 0, colorAmarillo);
 
 	if (ventana == "v_main") {
@@ -1852,7 +1955,7 @@ void menu_Principal() {
 						
 						// 1. Para ordenar a los usuarios de MAYOR a MENOR experiencia:
 						PERSONAS_lista.ordenar([](Persona* a, Persona* b) {
-							return a->getExperiencia() < b->getExperiencia(); // Cambia el < para invertir orden
+							return a->getExperiencia() > b->getExperiencia(); // Cambia el < para invertir orden
 							});
 
 						bool dentroDelTop = false;
