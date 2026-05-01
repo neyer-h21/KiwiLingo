@@ -1013,14 +1013,14 @@ public:
 
 	int ejecutar_leccion() {
 		// Obtenemos las dimensiones de la pantalla para el centrado
-		int ancho = getConsoleWidth();
-		int alto = getConsoleHeight();
+		int ancho = InterfazConsola::getConsoleWidth();
+		int alto = InterfazConsola::getConsoleHeight();
 		float propX = 0.35f;
 		float propY = 0.25f; // Empezamos a dibujar al 25% de altura
 
 		if (ejercicios.isEmpty()) {
-			escribirCentrado("No hay ejercicios en la cola.", ancho, alto, 0.5f, 0, InterfazConsola::colorRojo);
-			gotoxy(ancho / 2 - 10, alto * 0.5f + 2);
+			InterfazConsola::escribirCentrado("No hay ejercicios en la cola.", ancho, alto, 0.5f, 0, InterfazConsola::colorRojo);
+			InterfazConsola::gotoxy(ancho / 2 - 10, alto * 0.5f + 2);
 			system("pause");
 			return -1;
 		}
@@ -1035,18 +1035,18 @@ public:
 			Ejercicio temp = ejercicios.front();
 
 			// Título y Pregunta Centrados
-			escribirCentrado("--- EJERCICIO " + to_string(i + 1) + " ---", ancho, alto, propY, -2, InterfazConsola::colorAmarillo + textoNegrita);
-			escribirCentrado(temp.getPregunta(), ancho, alto, propY, 1, InterfazConsola::colorVerdeAgua);
+			InterfazConsola::escribirCentrado("--- EJERCICIO " + to_string(i + 1) + " ---", ancho, alto, propY, -2, InterfazConsola::colorAmarillo + InterfazConsola::textoNegrita);
+			InterfazConsola::escribirCentrado(temp.getPregunta(), ancho, alto, propY, 1, InterfazConsola::colorVerdeAgua);
 
 			// Opciones alineadas
 			vector<string>& temp_opciones = temp.getOpciones();
 			for (int j = 0; j < 3; j++) {
-				escribirEnPantalla(temp_opciones[j], ancho, alto, propX, propY, 4 + j);
+				InterfazConsola::escribirEnPantalla(temp_opciones[j], ancho, alto, propX, propY, 4 + j);
 			}
 
 			// Ingreso de respuesta
 			char op = ' ';
-			escribirEnPantalla("Escriba su respuesta (a/b/c): ", ancho, alto, propX, propY, 9, InterfazConsola::colorVerde);
+			InterfazConsola::escribirEnPantalla("Escriba su respuesta (a/b/c): ", ancho, alto, propX, propY, 9, InterfazConsola::colorVerde);
 			cin >> op;
 			// ---> CONVERSIÓN A MINÚSCULA AQUÍ <---
 			op = tolower(op);
@@ -1057,11 +1057,11 @@ public:
 			if (fallo == 0) {
 				exp_local += 10;
 				// Le mostramos al usuario que ganó 10 puntos por acertar a la primera
-				escribirCentrado("¡Correcto! (+10 EXP)", ancho, alto, propY, 11, InterfazConsola::colorVerde + textoNegrita);
+				InterfazConsola::escribirCentrado("¡Correcto! (+10 EXP)", ancho, alto, propY, 11, InterfazConsola::colorVerde + InterfazConsola::textoNegrita);
 				Sleep(800);
 			}
 			else {
-				escribirCentrado("Incorrecto. Se repetira al final.", ancho, alto, propY, 11, InterfazConsola::colorRojo + textoNegrita);
+				InterfazConsola::escribirCentrado("Incorrecto. Se repetira al final.", ancho, alto, propY, 11, InterfazConsola::colorRojo + InterfazConsola::textoNegrita);
 				Sleep(1200);
 			}
 		}
@@ -1069,9 +1069,9 @@ public:
 		// ================= PANTALLA DE REPASO =================
 		if (ejercicios_erroneos > 0) {
 			system("cls");
-			escribirCentrado("Has respondido mal " + to_string(ejercicios_erroneos) + " ejercicios.", ancho, alto, 0.4f, 0, InterfazConsola::colorRojo);
-			escribirCentrado("Tienes una segunda oportunidad para completarlos.", ancho, alto, 0.4f, 1, InterfazConsola::colorAmarillo);
-			gotoxy(ancho / 2 - 15, alto * 0.4f + 3);
+			InterfazConsola::escribirCentrado("Has respondido mal " + to_string(ejercicios_erroneos) + " ejercicios.", ancho, alto, 0.4f, 0, InterfazConsola::colorRojo);
+			InterfazConsola::escribirCentrado("Tienes una segunda oportunidad para completarlos.", ancho, alto, 0.4f, 1, InterfazConsola::colorAmarillo);
+			InterfazConsola::gotoxy(ancho / 2 - 15, alto * 0.4f + 3);
 			system("pause");
 		}
 
@@ -1081,16 +1081,16 @@ public:
 			system("cls");
 			Ejercicio temp = ejercicios.front();
 
-			escribirCentrado("--- REPASO " + to_string(intento_repaso) + " ---", ancho, alto, propY, -2, colorRosa + textoNegrita);
-			escribirCentrado(temp.getPregunta(), ancho, alto, propY, 1, InterfazConsola::colorVerdeAgua);
+			InterfazConsola::escribirCentrado("--- REPASO " + to_string(intento_repaso) + " ---", ancho, alto, propY, -2, InterfazConsola::colorRosa + InterfazConsola::textoNegrita);
+			InterfazConsola::escribirCentrado(temp.getPregunta(), ancho, alto, propY, 1, InterfazConsola::colorVerdeAgua);
 
 			vector<string>& temp_opciones = temp.getOpciones();
 			for (int j = 0; j < 3; j++) {
-				escribirEnPantalla(temp_opciones[j], ancho, alto, propX, propY, 4 + j);
+				InterfazConsola::escribirEnPantalla(temp_opciones[j], ancho, alto, propX, propY, 4 + j);
 			}
 
 			char op = ' ';
-			escribirEnPantalla("Escriba su respuesta (a/b/c): ", ancho, alto, propX, propY, 9, InterfazConsola::colorVerde);
+			InterfazConsola::escribirEnPantalla("Escriba su respuesta (a/b/c): ", ancho, alto, propX, propY, 9, InterfazConsola::colorVerde);
 			cin >> op;
 			// ---> CONVERSIÓN A MINÚSCULA AQUÍ <---
 			op = tolower(op);
@@ -1102,12 +1102,12 @@ public:
 				exp_local += 5;
 
 				// Y le mostramos visualmente que ganó la mitad de puntos
-				escribirCentrado("¡Bien hecho! (+5 EXP)", ancho, alto, propY, 11, InterfazConsola::colorVerde + textoNegrita);
+				InterfazConsola::escribirCentrado("¡Bien hecho! (+5 EXP)", ancho, alto, propY, 11, InterfazConsola::colorVerde + InterfazConsola::textoNegrita);
 				Sleep(800);
 				intento_repaso++;
 			}
 			else {
-				escribirCentrado("Incorrecto. Intentalo de nuevo.", ancho, alto, propY, 11, InterfazConsola::colorRojo + textoNegrita);
+				InterfazConsola::escribirCentrado("Incorrecto. Intentalo de nuevo.", ancho, alto, propY, 11, InterfazConsola::colorRojo + InterfazConsola::textoNegrita);
 				Sleep(1200);
 			}
 		}
@@ -1196,8 +1196,8 @@ void menu(string ventana) {
 	system("cls"); // Limpia la consola
 
 	// Obtenemos el tamaño de la pantalla una sola vez
-	int ancho = getConsoleWidth();
-	int alto = getConsoleHeight();
+	int ancho = InterfazConsola::getConsoleWidth();
+	int alto = InterfazConsola::getConsoleHeight();
 
 	// Definimos las proporciones base para ubicar el bloque de texto
 	float propX = 0.35f; // Mueve el bloque horizontalmente (35% de la pantalla)
@@ -1207,32 +1207,32 @@ void menu(string ventana) {
 	// =========================================================
 	int profundidad = historial_ventanas.contarElementos();
 	if (profundidad > 0) {
-		escribirEnPantalla("Profundidad de navegacion: Nivel " + to_string(profundidad), ancho, alto, propX, propY, -2, InterfazConsola::colorVerdeAgua);
+		InterfazConsola::escribirEnPantalla("Profundidad de navegacion: Nivel " + to_string(profundidad), ancho, alto, propX, propY, -2, InterfazConsola::colorVerdeAgua);
 	}
-	escribirEnPantalla("- - - - - - - - MENU DE OPCIONES - - - - - - - -", ancho, alto, propX, propY, 0, InterfazConsola::colorAmarillo);
+	InterfazConsola::escribirEnPantalla("- - - - - - - - MENU DE OPCIONES - - - - - - - -", ancho, alto, propX, propY, 0, InterfazConsola::colorAmarillo);
 
 	if (ventana == "v_main") {
-		escribirEnPantalla("Bienvenido(a), selecciona una opcion con el teclado para comenzar:", ancho, alto, propX - 0.05f, propY, 2);
-		escribirEnPantalla("[1] Aprender un idioma", ancho, alto, propX, propY, 4);
-		escribirEnPantalla("[0] Salir", ancho, alto, propX, propY, 5);
+		InterfazConsola::escribirEnPantalla("Bienvenido(a), selecciona una opcion con el teclado para comenzar:", ancho, alto, propX - 0.05f, propY, 2);
+		InterfazConsola::escribirEnPantalla("[1] Aprender un idioma", ancho, alto, propX, propY, 4);
+		InterfazConsola::escribirEnPantalla("[0] Salir", ancho, alto, propX, propY, 5);
 	}
 	else if (ventana == "v_idioma") {
-		escribirEnPantalla("Selecciona el idioma a aprender:", ancho, alto, propX, propY, 2);
-		escribirEnPantalla("[1] Ingles", ancho, alto, propX, propY, 4);
-		escribirEnPantalla("[2] Aleman", ancho, alto, propX, propY, 5);
-		escribirEnPantalla("Presiona ESPACIO para regresar.", ancho, alto, propX, propY, 7, colorPlomo);
+		InterfazConsola::escribirEnPantalla("Selecciona el idioma a aprender:", ancho, alto, propX, propY, 2);
+		InterfazConsola::escribirEnPantalla("[1] Ingles", ancho, alto, propX, propY, 4);
+		InterfazConsola::escribirEnPantalla("[2] Aleman", ancho, alto, propX, propY, 5);
+		InterfazConsola::escribirEnPantalla("Presiona ESPACIO para regresar.", ancho, alto, propX, propY, 7, InterfazConsola::colorPlomo);
 	}
 	else if (ventana == "v_unidad") {
-		escribirEnPantalla("Selecciona la unidad a aprender:", ancho, alto, propX, propY, 2);
-		escribirEnPantalla("[1] Unidad 1", ancho, alto, propX, propY, 4);
-		escribirEnPantalla("[2] Unidad 2", ancho, alto, propX, propY, 5);
-		escribirEnPantalla("Presiona ESPACIO para regresar.", ancho, alto, propX, propY, 7, colorPlomo);
+		InterfazConsola::escribirEnPantalla("Selecciona la unidad a aprender:", ancho, alto, propX, propY, 2);
+		InterfazConsola::escribirEnPantalla("[1] Unidad 1", ancho, alto, propX, propY, 4);
+		InterfazConsola::escribirEnPantalla("[2] Unidad 2", ancho, alto, propX, propY, 5);
+		InterfazConsola::escribirEnPantalla("Presiona ESPACIO para regresar.", ancho, alto, propX, propY, 7, InterfazConsola::colorPlomo);
 	}
 	else if (ventana == "v_leccion") {
-		escribirEnPantalla("Selecciona la leccion a aprender:", ancho, alto, propX, propY, 2);
-		escribirEnPantalla("[1] Leccion 1", ancho, alto, propX, propY, 4);
-		escribirEnPantalla("[2] Leccion 2", ancho, alto, propX, propY, 5);
-		escribirEnPantalla("Presiona ESPACIO para regresar.", ancho, alto, propX, propY, 7, colorPlomo);
+		InterfazConsola::escribirEnPantalla("Selecciona la leccion a aprender:", ancho, alto, propX, propY, 2);
+		InterfazConsola::escribirEnPantalla("[1] Leccion 1", ancho, alto, propX, propY, 4);
+		InterfazConsola::escribirEnPantalla("[2] Leccion 2", ancho, alto, propX, propY, 5);
+		InterfazConsola::escribirEnPantalla("Presiona ESPACIO para regresar.", ancho, alto, propX, propY, 7, InterfazConsola::colorPlomo);
 	}
 }
 void APRENDER_IDIOMA() {
@@ -1241,8 +1241,8 @@ void APRENDER_IDIOMA() {
 	int unidad_actual = 0;
 
 	// Obtenemos el tamaño para la interfaz visual
-	int ancho = getConsoleWidth();
-	int alto = getConsoleHeight();
+	int ancho = InterfazConsola::getConsoleWidth();
+	int alto = InterfazConsola::getConsoleHeight();
 	float propX = 0.35f;
 	float propY = 0.35f;
 
@@ -1268,7 +1268,7 @@ void APRENDER_IDIOMA() {
 					idioma_actual = "Ingles";
 				}
 				else {
-					escribirEnPantalla("[!] No estas inscrito en el curso de Ingles.", ancho, alto, propX, propY, 10, InterfazConsola::colorRojo);
+					InterfazConsola::escribirEnPantalla("[!] No estas inscrito en el curso de Ingles.", ancho, alto, propX, propY, 10, InterfazConsola::colorRojo);
 					Sleep(1500);
 				}
 			}
@@ -1280,7 +1280,7 @@ void APRENDER_IDIOMA() {
 					idioma_actual = "Aleman";
 				}
 				else {
-					escribirEnPantalla("[!] No estas inscrito en el curso de Aleman.", ancho, alto, propX, propY, 10, InterfazConsola::colorRojo);
+					InterfazConsola::escribirEnPantalla("[!] No estas inscrito en el curso de Aleman.", ancho, alto, propX, propY, 10, InterfazConsola::colorRojo);
 					Sleep(1500);
 				}
 			}
@@ -1300,7 +1300,7 @@ void APRENDER_IDIOMA() {
 					unidad_actual = uni_num - 1; // Para cálculos de índice (0 o 1)
 				}
 				else {
-					escribirEnPantalla("[CANDADO] Unidad bloqueada. Completa la anterior primero.", ancho, alto, propX, propY, 10, InterfazConsola::colorAmarillo);
+					InterfazConsola::escribirEnPantalla("[CANDADO] Unidad bloqueada. Completa la anterior primero.", ancho, alto, propX, propY, 10, InterfazConsola::colorAmarillo);
 					Sleep(1500);
 				}
 			}
@@ -1318,8 +1318,8 @@ void APRENDER_IDIOMA() {
 
 					// ==================== SISTEMA DE ENERGÍA ====================
 					if (PERSONA_actual->getEnergia() < 8) {
-						escribirEnPantalla("[!] ENERGIA INSUFICIENTE. La leccion cuesta 8 y tienes " + to_string(PERSONA_actual->getEnergia()) + ".", ancho, alto, propX, propY, 10, InterfazConsola::colorRojo);
-						escribirEnPantalla("Visita la Tienda en el Menu Principal.", ancho, alto, propX, propY, 11, colorPlomo);
+						InterfazConsola::escribirEnPantalla("[!] ENERGIA INSUFICIENTE. La leccion cuesta 8 y tienes " + to_string(PERSONA_actual->getEnergia()) + ".", ancho, alto, propX, propY, 10, InterfazConsola::colorRojo);
+						InterfazConsola::escribirEnPantalla("Visita la Tienda en el Menu Principal.", ancho, alto, propX, propY, 11, InterfazConsola::colorPlomo);
 						Sleep(2500);
 					}
 					else {
@@ -1341,11 +1341,11 @@ void APRENDER_IDIOMA() {
 
 							// PANTALLA DE VICTORIA REDISEÑADA
 							Console::Clear();
-							escribirCentrado("==============================================", ancho, alto, 0.4f, 0, InterfazConsola::colorVerde);
-							escribirCentrado("¡LECCION SUPERADA!", ancho, alto, 0.4f, 2, InterfazConsola::colorVerde + textoNegrita + InterfazConsola::textoParpadeo);
-							escribirCentrado("+ " + to_string(exp_ganada) + " EXP agregada a tu perfil.", ancho, alto, 0.4f, 4, InterfazConsola::colorVerdeAgua);
-							escribirCentrado("+ 5 KIWIS obtenidos.", ancho, alto, 0.4f, 5, InterfazConsola::colorAmarillo);
-							escribirCentrado("==============================================", ancho, alto, 0.4f, 7, InterfazConsola::colorVerde);
+							InterfazConsola::escribirCentrado("==============================================", ancho, alto, 0.4f, 0, InterfazConsola::colorVerde);
+							InterfazConsola::escribirCentrado("¡LECCION SUPERADA!", ancho, alto, 0.4f, 2, InterfazConsola::colorVerde + InterfazConsola::textoNegrita + InterfazConsola::textoParpadeo);
+							InterfazConsola::escribirCentrado("+ " + to_string(exp_ganada) + " EXP agregada a tu perfil.", ancho, alto, 0.4f, 4, InterfazConsola::colorVerdeAgua);
+							InterfazConsola::escribirCentrado("+ 5 KIWIS obtenidos.", ancho, alto, 0.4f, 5, InterfazConsola::colorAmarillo);
+							InterfazConsola::escribirCentrado("==============================================", ancho, alto, 0.4f, 7, InterfazConsola::colorVerde);
 
 							// LÓGICA DE PROGRESO (Desbloquear la siguiente y Medallas)
 							if (idioma_actual == "Ingles") {
@@ -1380,13 +1380,13 @@ void APRENDER_IDIOMA() {
 							}
 
 							// Acomodamos el cursor al centro para que el "Presione una tecla" de system("pause") se vea ordenado
-							gotoxy(ancho / 2 - 15, alto * 0.4f + 9);
+							InterfazConsola::gotoxy(ancho / 2 - 15, alto * 0.4f + 9);
 							system("pause");
 						}
 					}
 				}
 				else {
-					escribirEnPantalla("[CANDADO] No tienes acceso a esta leccion aun.", ancho, alto, propX, propY, 10, InterfazConsola::colorAmarillo);
+					InterfazConsola::escribirEnPantalla("[CANDADO] No tienes acceso a esta leccion aun.", ancho, alto, propX, propY, 10, InterfazConsola::colorAmarillo);
 					Sleep(1500);
 				}
 			}
@@ -1437,81 +1437,81 @@ void cargarPersonas() {
 
 
 static void DibujarLogoInicial() {
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                                                                                               "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                                                                                               "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                                                                                               "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                                                                                               "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                                                                   %                           "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                                 :-:.                        ==    .     @@:                   "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                    .+*########*******########**-        =*             @@@   @@               "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                               +**##**-                        +*###*+     .    .-=-    @@   @@*               "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                           **#**+         -+++++++++++++++=         =*****    ==:@@.=.   @   @@                "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                        ****.      =++++++==------------===++++++=    ..=-=+* =-@@@-==           -@-           "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                     ****     -++++==---------------------------==+-%=  +#* *  ==.:==                          "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                  :***     ++++=-----------::..........:----------=:#%   .@   .= ..     @#                     "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                +**+    +++=--====-----::. *@@@@@@@@@@@%...:-----===:.####-=*               @=@@@@@@           "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                              ***-   -*+==----=  =---::.@@@   -::--:::-- @@..::---  =------==+*-     @#     @%#####@           "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                            +**+   =+==-------====-::.@@  --======---===-- %@:::-====-----:--==.-*  @-      @@@@@@@@           "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                 ++        *++   ++==-------------:.+@  -=====..-====-===:==.@@.:---=.*---*#:=+..++*.                          "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                         *+*   =+==----=++==-----::@@ -====:.=====--===-.=     @::----:**-- ==+.:=-==+   -@@@     -            "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                        *++   +==------=  ==-----::@ ==-==.-=     .=-...=  +@@  @.:-------==..+=--:=--:##    :   -==           "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                      =+*   ++=--------=   =----- @.:==-=.-=   @@   ==-:=. @@@  @  .     ..:- ---#-= # --   ***                "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                           +         +++   +==---------=+=+=----:.@ ==--=.=.    @@@ .=: .- @@@@@@@@@@@@@@@@@@@=--..:.--:.=#  =+*               "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                    +++   +=--------------------:%@ =---=.-=  @@@@@  =.@@@                      @@@:.::-=-==   +*              "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                   +++   +=---=++=--------------:@@ =-=-==.=   @@@-  .@   :=@@@@#*-@@@@@@@@@@@@@@@@-@@@.::=+=   +*       +=:   "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                  +++   +=---=+..++=----------::.@@ -----=.==       =@@@#..  -@@@@ :....  ...-@@:. .  @@@:-=+=  .++      -=    "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                 =++   +=-----.:-. =----------:@@.@*----===:.-=====:--:@@@@@@=-:%%.---:. @@=.- --- @@=. .:--==+  -++           "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                 ++   +=-----+ . .+=-------::. @....@@@--:--==========--:-:--:--@@:::..@@=  ##@+#% : .@@ :----+.  +++          "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                ++   +=------=++++=------::.@@@@+@+....%@@@------:::::::::--=@@@..@  @=@--  ##--#  #  #+@ :---=+   ++          "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                               =+*  ==---------------::.:-@@..@....##-......@@@@@@@@@@@@@@@#.....@@ @@   -@@@@--@@@@@-   @.:---=+   ++         "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                               ++   +=--------==-::..--@@-..=:@@@+...:--==+.................-=:#.:@ @.####@ @@.-@@=-@@@@@@@.----+   ++.        "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                              =+*  ==--------=:..-@@@@-...#=+@  -@@@+#-..::::-==+=+======:::::...%@:@ . ..@:@@  ##@-####. @ ----=+   ++        "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                              ++   +=---------: @@.  ..-:#+@@ ------@@@@##*=....:::::::....-=*-@@@  @@@@##@-@@  ##@-...@@.@.-----+   ++        "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                              ++   +-----------@:@-. @-:*-#@ -@.=----:--@@@@@@%#########@@@@@@.@-#@%@ - -==---------+%=  @-:-----=+  +++       "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ==+  ==----------.@@-@.  ##.@@ -@ -==--=------:---+#%@%@%#-@.=-+..#@:@:@@ =@@  ##@-#.####@.+@ :------+   ++       "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ++=  +=----------:.@@@@# @@-@. @ -======-==---------------:@.::::: @:@:-#@.@@  =#@-######@@@.:-------+   ++       "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ++   +------------:.@@@%--. @#@ -=-======--:@%---===----=--@-:+@@@.@:@:---@@--@@@*:*-=+-@@ ::--------=-  ++       "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ++   +-------------:...:::.:@ :-==-=-----:-@@:-==---=-==--:@%%#    @-@:=+---*@@@@..@@@@ .::--===-----==  ++-      "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ++   +------=++=-------:: @@ ===--=-------@@:-=----=-------@   .:-.@@@:+++=--:::-*@...::---=++ +==---=+  ++=      "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ++   +------=  =-------:#@ ------------:@@*--------=--===-:@@@@@@@@+@=:::::---*@@*.:-------=     =---=+  +==      "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ++   +------=++=-------:@#----------:@@@:=--=-----==---==-%@:@-#@-@-@@@@@@@@@@  .::--------=++ +==---=+  ++:      "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ++   +-----------------: @@@@@@@@@@@@::-------------------------:--@ ... .....:-----===------===-----+:  ++       "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             +=+  +=-----------------::. . @=:::--+=--------=-==------------%=#@ :--------------=+==+=------------+   ++       "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ==+  ==------------=====-----:.@@---=+*@@#----------=-------%%--@@.:---------------=    =-----------=+  :++       "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                              ++   +------------=   =------:. @@-----=%@@@@---------@@@#---@@..:---======-------=+-=+=-----------=+  +++       "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                              ++:  +=-----------==++=--------:: @@@@@-*+++##==+%@@@*-:::@@@ .::---=--..:---------====------------+   ++        "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                              .+#  :+--------------------=+==--::. %@--+++=--@:----:@@@@@ ::------=.#. %+-=---------------------=+  =+*        "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                               *+   +=--------------------  #:----:.#@-:::-@@@@@@@@:::-@::--------=.@  .#-=---------------------+   ++         "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                         .      ++   +----------=========*@@#=+++++--.@@@@@+------@@@@#---=++++++++-*@@%-=++++=======----------=+  =+*         "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                @=+  +=---------.   .:::: @: :.    .: -@ @.   .:. -@.@    .:.      :..# --:::::::    ---------=+   ++          "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                 ++   -----***#+==#.      @@   . .:    @.@@@@-    .@.@@@@        .   @@.          #+*%####*=---   *++          "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                 -+* =#++-=*   #++%%@%@=.            @@.......@@ @@.......@@                 -%@###@.    .-#*=*@ -=+           "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                  =#+=---+@   **@:  :-++****#@@+@@@@@##@@@@@@@%%%%@@@@@@@@##@@@@@@@@@-=@**#%%#*==%.        .*--+*#@            "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                   ==-=-=+          +@   %@#=-::::::::::::::::::::::::::::::::::::::::-=+##.  -*=:   @##%*  .%=--*             "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                   =+--+@       =@%*%   -:  -+++@#+--=+*+-::==-==---=------=++=--=*%*+=#.     .++-.  #--=%  .-=--*             "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                   *+-=#   -@   +--*-   @:  -#%   -*+@  %+@@==+**+---=*%@**% -#+-#   ##.  -@@@@@%%.  *##*%  .*=--*             "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                   -*=*-   =*   @=-=   %%-  =@    -+*   #   -#   *=--+-   @.   #+%.  *%   @+     -@.        .*=-+@             "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                    %=-=*#*+*:   #@   -==-  #     =@   -@   +*   #-=-=+   @      @-  .@   %*- -  .@%-..... #++--=-      :      "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                    -==---==+#  .+    %=#-     @  -   -#%   @=   #----%   @%   .     .@-   =@@@   :=*##%##*+---=@              "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                     ##+===--=##+-*  %+-+-    @*     %#*=   @-   #--=:@   #@   @.    .-##.      .-**+*+*=-====+#               "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                      .@+---=*  %*%%@#==+=   #+#    -+=*-   %-   @###+@   @*  .%+%.   .*+#%%-=@%%##- =  +=-=+*@                "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                        =++-* - @ @ - %**#*#+=-%-  -#=--   -*-        @   ++  ..++*#..++-=++#**-== % *:  ==+@                  "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                          *%*###--@-      -%%%##*##*=--+@ -@*@........*-..@=#@@%*--=***-++*.- @@   -@#**##%                    "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                             -%*+=-=# = +#   -  *--*=+#*#%#+==***+*+*+=+#*+++=+ ###-@- +*    .  -=*=++#%.                      "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                .@**#***+=@ - @ -  *% %  ---* %=@#@@%@#@ =--  % -- @@ : #+-@##*++*##@                          "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                    -*##*++=*=*=#  #* - %  @ @ @   -  :   *@  *      =#%+==+*##%@                              "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                         -%%*##+**+==+*++*-#:  @:%:- # - .%#=#+*##*++++**#@-                                   "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                               .+@######*#+++*++==+******=-++#**###%@-                                         "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                         :-@%#+*#****++*%@@-.                                                  "<<colorReset;
-	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                                                                                               "<<colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                                                                                               "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                                                                                               "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                                                                                               "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                                                                                               "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                                                                   %                           "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                                 :-:.                        ==    .     @@:                   "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                    .+*########*******########**-        =*             @@@   @@               "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                               +**##**-                        +*###*+     .    .-=-    @@   @@*               "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                           **#**+         -+++++++++++++++=         =*****    ==:@@.=.   @   @@                "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                        ****.      =++++++==------------===++++++=    ..=-=+* =-@@@-==           -@-           "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                     ****     -++++==---------------------------==+-%=  +#* *  ==.:==                          "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                  :***     ++++=-----------::..........:----------=:#%   .@   .= ..     @#                     "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                +**+    +++=--====-----::. *@@@@@@@@@@@%...:-----===:.####-=*               @=@@@@@@           "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                              ***-   -*+==----=  =---::.@@@   -::--:::-- @@..::---  =------==+*-     @#     @%#####@           "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                            +**+   =+==-------====-::.@@  --======---===-- %@:::-====-----:--==.-*  @-      @@@@@@@@           "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                 ++        *++   ++==-------------:.+@  -=====..-====-===:==.@@.:---=.*---*#:=+..++*.                          "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                         *+*   =+==----=++==-----::@@ -====:.=====--===-.=     @::----:**-- ==+.:=-==+   -@@@     -            "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                        *++   +==------=  ==-----::@ ==-==.-=     .=-...=  +@@  @.:-------==..+=--:=--:##    :   -==           "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                      =+*   ++=--------=   =----- @.:==-=.-=   @@   ==-:=. @@@  @  .     ..:- ---#-= # --   ***                "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                           +         +++   +==---------=+=+=----:.@ ==--=.=.    @@@ .=: .- @@@@@@@@@@@@@@@@@@@=--..:.--:.=#  =+*               "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                    +++   +=--------------------:%@ =---=.-=  @@@@@  =.@@@                      @@@:.::-=-==   +*              "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                   +++   +=---=++=--------------:@@ =-=-==.=   @@@-  .@   :=@@@@#*-@@@@@@@@@@@@@@@@-@@@.::=+=   +*       +=:   "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                  +++   +=---=+..++=----------::.@@ -----=.==       =@@@#..  -@@@@ :....  ...-@@:. .  @@@:-=+=  .++      -=    "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                 =++   +=-----.:-. =----------:@@.@*----===:.-=====:--:@@@@@@=-:%%.---:. @@=.- --- @@=. .:--==+  -++           "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                 ++   +=-----+ . .+=-------::. @....@@@--:--==========--:-:--:--@@:::..@@=  ##@+#% : .@@ :----+.  +++          "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                ++   +=------=++++=------::.@@@@+@+....%@@@------:::::::::--=@@@..@  @=@--  ##--#  #  #+@ :---=+   ++          "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                               =+*  ==---------------::.:-@@..@....##-......@@@@@@@@@@@@@@@#.....@@ @@   -@@@@--@@@@@-   @.:---=+   ++         "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                               ++   +=--------==-::..--@@-..=:@@@+...:--==+.................-=:#.:@ @.####@ @@.-@@=-@@@@@@@.----+   ++.        "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                              =+*  ==--------=:..-@@@@-...#=+@  -@@@+#-..::::-==+=+======:::::...%@:@ . ..@:@@  ##@-####. @ ----=+   ++        "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                              ++   +=---------: @@.  ..-:#+@@ ------@@@@##*=....:::::::....-=*-@@@  @@@@##@-@@  ##@-...@@.@.-----+   ++        "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                              ++   +-----------@:@-. @-:*-#@ -@.=----:--@@@@@@%#########@@@@@@.@-#@%@ - -==---------+%=  @-:-----=+  +++       "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ==+  ==----------.@@-@.  ##.@@ -@ -==--=------:---+#%@%@%#-@.=-+..#@:@:@@ =@@  ##@-#.####@.+@ :------+   ++       "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ++=  +=----------:.@@@@# @@-@. @ -======-==---------------:@.::::: @:@:-#@.@@  =#@-######@@@.:-------+   ++       "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ++   +------------:.@@@%--. @#@ -=-======--:@%---===----=--@-:+@@@.@:@:---@@--@@@*:*-=+-@@ ::--------=-  ++       "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ++   +-------------:...:::.:@ :-==-=-----:-@@:-==---=-==--:@%%#    @-@:=+---*@@@@..@@@@ .::--===-----==  ++-      "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ++   +------=++=-------:: @@ ===--=-------@@:-=----=-------@   .:-.@@@:+++=--:::-*@...::---=++ +==---=+  ++=      "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ++   +------=  =-------:#@ ------------:@@*--------=--===-:@@@@@@@@+@=:::::---*@@*.:-------=     =---=+  +==      "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ++   +------=++=-------:@#----------:@@@:=--=-----==---==-%@:@-#@-@-@@@@@@@@@@  .::--------=++ +==---=+  ++:      "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ++   +-----------------: @@@@@@@@@@@@::-------------------------:--@ ... .....:-----===------===-----+:  ++       "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             +=+  +=-----------------::. . @=:::--+=--------=-==------------%=#@ :--------------=+==+=------------+   ++       "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                             ==+  ==------------=====-----:.@@---=+*@@#----------=-------%%--@@.:---------------=    =-----------=+  :++       "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                              ++   +------------=   =------:. @@-----=%@@@@---------@@@#---@@..:---======-------=+-=+=-----------=+  +++       "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                              ++:  +=-----------==++=--------:: @@@@@-*+++##==+%@@@*-:::@@@ .::---=--..:---------====------------+   ++        "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                              .+#  :+--------------------=+==--::. %@--+++=--@:----:@@@@@ ::------=.#. %+-=---------------------=+  =+*        "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                               *+   +=--------------------  #:----:.#@-:::-@@@@@@@@:::-@::--------=.@  .#-=---------------------+   ++         "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                         .      ++   +----------=========*@@#=+++++--.@@@@@+------@@@@#---=++++++++-*@@%-=++++=======----------=+  =+*         "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                @=+  +=---------.   .:::: @: :.    .: -@ @.   .:. -@.@    .:.      :..# --:::::::    ---------=+   ++          "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                 ++   -----***#+==#.      @@   . .:    @.@@@@-    .@.@@@@        .   @@.          #+*%####*=---   *++          "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                 -+* =#++-=*   #++%%@%@=.            @@.......@@ @@.......@@                 -%@###@.    .-#*=*@ -=+           "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                  =#+=---+@   **@:  :-++****#@@+@@@@@##@@@@@@@%%%%@@@@@@@@##@@@@@@@@@-=@**#%%#*==%.        .*--+*#@            "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                   ==-=-=+          +@   %@#=-::::::::::::::::::::::::::::::::::::::::-=+##.  -*=:   @##%*  .%=--*             "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                   =+--+@       =@%*%   -:  -+++@#+--=+*+-::==-==---=------=++=--=*%*+=#.     .++-.  #--=%  .-=--*             "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                   *+-=#   -@   +--*-   @:  -#%   -*+@  %+@@==+**+---=*%@**% -#+-#   ##.  -@@@@@%%.  *##*%  .*=--*             "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                   -*=*-   =*   @=-=   %%-  =@    -+*   #   -#   *=--+-   @.   #+%.  *%   @+     -@.        .*=-+@             "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                    %=-=*#*+*:   #@   -==-  #     =@   -@   +*   #-=-=+   @      @-  .@   %*- -  .@%-..... #++--=-      :      "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                    -==---==+#  .+    %=#-     @  -   -#%   @=   #----%   @%   .     .@-   =@@@   :=*##%##*+---=@              "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                     ##+===--=##+-*  %+-+-    @*     %#*=   @-   #--=:@   #@   @.    .-##.      .-**+*+*=-====+#               "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                      .@+---=*  %*%%@#==+=   #+#    -+=*-   %-   @###+@   @*  .%+%.   .*+#%%-=@%%##- =  +=-=+*@                "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                        =++-* - @ @ - %**#*#+=-%-  -#=--   -*-        @   ++  ..++*#..++-=++#**-== % *:  ==+@                  "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                          *%*###--@-      -%%%##*##*=--+@ -@*@........*-..@=#@@%*--=***-++*.- @@   -@#**##%                    "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                             -%*+=-=# = +#   -  *--*=+#*#%#+==***+*+*+=+#*+++=+ ###-@- +*    .  -=*=++#%.                      "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                .@**#***+=@ - @ -  *% %  ---* %=@#@@%@#@ =--  % -- @@ : #+-@##*++*##@                          "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                    -*##*++=*=*=#  #* - %  @ @ @   -  :   *@  *      =#%+==+*##%@                              "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                         -%%*##+**+==+*++*-#:  @:%:- # - .%#=#+*##*++++**#@-                                   "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                               .+@######*#+++*++==+******=-++#**###%@-                                         "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                         :-@%#+*#****++*%@@-.                                                  "<<InterfazConsola::colorReset;
+	cout << endl <<InterfazConsola::colorVerdeAgua<< InterfazConsola::textoParpadeo << "                                                                                                                                                                               "<<InterfazConsola::colorReset;
 }
 
 
 void menuInicial(int& opcion) {
 	Console::Clear();
 	// 1. Obtenemos las medidas reales de la pantalla actual
-	int ancho = getConsoleWidth();
-	int alto = getConsoleHeight();
+	int ancho = InterfazConsola::getConsoleWidth();
+	int alto = InterfazConsola::getConsoleHeight();
 	int indiceSeleccion = 1; // Para saber qué opción está seleccionada (1 = Iniciar Sesión, 2 = Registrarse, 3 = Salir)
 	vector <string> INICIAR_SESION = {
 		"  ___       _      _              ____            _             ",
@@ -1538,9 +1538,9 @@ void menuInicial(int& opcion) {
 
 	
 
-	dibujarArteASCII(INICIAR_SESION, InterfazConsola::colorVerde + InterfazConsola::textoParpadeo, 0, -10);
-	dibujarArteASCII(REGISTRARSE, "", 0, 0);
-	dibujarArteASCII(SALIR, "", 0, 10);
+	InterfazConsola::dibujarArteASCII(INICIAR_SESION, InterfazConsola::colorVerde + InterfazConsola::textoParpadeo, 0, -10,ancho, alto);
+	InterfazConsola::dibujarArteASCII(REGISTRARSE, "", 0, 0, ancho, alto);
+	InterfazConsola::dibujarArteASCII(SALIR, "", 0, 10, ancho, alto);
 	
 	
 	while (true)
@@ -1582,9 +1582,9 @@ void menuInicial(int& opcion) {
 					}
 				}
 
-				dibujarArteASCII(INICIAR_SESION, [&]() {return (indiceSeleccion == 1) ? InterfazConsola::colorVerde + InterfazConsola::textoParpadeo: ""; }(), 0, -10);
-				dibujarArteASCII(REGISTRARSE, [&]() {return (indiceSeleccion == 2) ? InterfazConsola::colorVerde + InterfazConsola::textoParpadeo: ""; }(), 0, 0);
-				dibujarArteASCII(SALIR, [&]() {return (indiceSeleccion == 3) ? InterfazConsola::colorVerde + InterfazConsola::textoParpadeo: ""; }(), 0, 10);
+				InterfazConsola::dibujarArteASCII(INICIAR_SESION, [&]() {return (indiceSeleccion == 1) ? InterfazConsola::colorVerde + InterfazConsola::textoParpadeo: ""; }(), 0, -10, ancho, alto);
+				InterfazConsola::dibujarArteASCII(REGISTRARSE, [&]() {return (indiceSeleccion == 2) ? InterfazConsola::colorVerde + InterfazConsola::textoParpadeo: ""; }(), 0, 0, ancho, alto);
+				InterfazConsola::dibujarArteASCII(SALIR, [&]() {return (indiceSeleccion == 3) ? InterfazConsola::colorVerde + InterfazConsola::textoParpadeo: ""; }(), 0, 10, ancho, alto);
 				
 
 
@@ -1612,11 +1612,11 @@ bool iniciar_sesion() {
 	float proporcionY = 0.4f; // Proporción vertical para el primer texto
 	float proposicionX = 0.45f;
 	// 1. Calculas el tamaño UNA SOLA VEZ al entrar a la pantalla
-	int anchoPantalla = getConsoleWidth();
-	int altoPantalla = getConsoleHeight();
+	int anchoPantalla = InterfazConsola::getConsoleWidth();
+	int altoPantalla = InterfazConsola::getConsoleHeight();
 	do {
 		Console::Clear();
-		escribirEnPantalla("INGRESE SU NOMBRE DE USUARIO: ", anchoPantalla, altoPantalla, proposicionX, proporcionY,0);
+		InterfazConsola::escribirEnPantalla("INGRESE SU NOMBRE DE USUARIO: ", anchoPantalla, altoPantalla, proposicionX, proporcionY,0);
 		string usuario;
 		getline(cin >> ws, usuario);
 
@@ -1630,7 +1630,7 @@ bool iniciar_sesion() {
 			Persona* temp = *resultadoBusqueda; // Ahora sí es seguro extraer a la Persona
 
 			while (true) {
-				escribirEnPantalla("INGRESE SU CONTRASENA: ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 1);
+				InterfazConsola::escribirEnPantalla("INGRESE SU CONTRASENA: ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 1);
 				string contrasena;
 				getline(cin >> ws, contrasena);
 				if (temp->getContrasena() == contrasena) {
@@ -1638,25 +1638,25 @@ bool iniciar_sesion() {
 					return true; // Éxito
 				}
 				else {
-					escribirEnPantalla("Contraseña incorrecta.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2);
-					escribirEnPantalla("[1]Inténtalo de nuevo.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
-					escribirEnPantalla("[0]SALIR.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 4);
+					InterfazConsola::escribirEnPantalla("Contraseña incorrecta.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2);
+					InterfazConsola::escribirEnPantalla("[1]Inténtalo de nuevo.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
+					InterfazConsola::escribirEnPantalla("[0]SALIR.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 4);
 					
 					if (_getch() == '0') return false;
 					else
 					{
 
 						Console::Clear();
-						escribirEnPantalla("INGRESE SU NOMBRE DE USUARIO: " + usuario, anchoPantalla, altoPantalla, proposicionX, proporcionY, 0);
+						InterfazConsola::escribirEnPantalla("INGRESE SU NOMBRE DE USUARIO: " + usuario, anchoPantalla, altoPantalla, proposicionX, proporcionY, 0);
 						
 					}
 				}
 			}
 		}
 		else {
-			escribirEnPantalla("Usuario no encontrado.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 1);
-			escribirEnPantalla("[1]Inténtalo de nuevo.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2);
-			escribirEnPantalla("[0]SALIR.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
+			InterfazConsola::escribirEnPantalla("Usuario no encontrado.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 1);
+			InterfazConsola::escribirEnPantalla("[1]Inténtalo de nuevo.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2);
+			InterfazConsola::escribirEnPantalla("[0]SALIR.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
 			
 			if (_getch() == '0') return false;
 			
@@ -1710,18 +1710,18 @@ bool registrarse() {
 	float proporcionY = 0.4f; // Proporción vertical para el primer texto
 	float proposicionX = 0.4f;
 	// 1. Calculas el tamaño UNA SOLA VEZ al entrar a la pantalla
-	int anchoPantalla = getConsoleWidth();
-	int altoPantalla = getConsoleHeight();
+	int anchoPantalla = InterfazConsola::getConsoleWidth();
+	int altoPantalla = InterfazConsola::getConsoleHeight();
 	string usuario;
 	while (true)
 	{
 		Console::Clear();
-		escribirEnPantalla("CREE SU NOMBRE DE USUARIO: ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 0);
+		InterfazConsola::escribirEnPantalla("CREE SU NOMBRE DE USUARIO: ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 0);
 		getline(cin >> ws, usuario);
 		if (PERSONAS_lista.buscar([usuario](Persona* p){ return p->getNombreUsuario() == usuario;}) != nullptr)
 		{
-			escribirEnPantalla("ESTE NOMBRE DE USUARIO YA ESTA EN USO", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2,InterfazConsola::colorRojo);
-			escribirEnPantalla("", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
+			InterfazConsola::escribirEnPantalla("ESTE NOMBRE DE USUARIO YA ESTA EN USO", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2,InterfazConsola::colorRojo);
+			InterfazConsola::escribirEnPantalla("", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
 			system("pause");
 		}
 		else
@@ -1731,17 +1731,17 @@ bool registrarse() {
 	}
 	
 	
-	escribirEnPantalla("CREE SU CONTRASENA: ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 1);
+	InterfazConsola::escribirEnPantalla("CREE SU CONTRASENA: ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 1);
 	string contrasena;
 	getline(cin >> ws, contrasena);
 	int opcion;
 	do
 	{
-		escribirEnPantalla("ELIJA EL IDIOMA QUE VA A APRENDER ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2);
-		escribirEnPantalla("[1] INGLES", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
-		escribirEnPantalla("[2] ALEMAN", anchoPantalla, altoPantalla, proposicionX, proporcionY, 4);
-		escribirEnPantalla("[3] INGLES Y ALEMAN ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 5);
-		escribirEnPantalla("Opcion: ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 6);
+		InterfazConsola::escribirEnPantalla("ELIJA EL IDIOMA QUE VA A APRENDER ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2);
+		InterfazConsola::escribirEnPantalla("[1] INGLES", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
+		InterfazConsola::escribirEnPantalla("[2] ALEMAN", anchoPantalla, altoPantalla, proposicionX, proporcionY, 4);
+		InterfazConsola::escribirEnPantalla("[3] INGLES Y ALEMAN ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 5);
+		InterfazConsola::escribirEnPantalla("Opcion: ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 6);
 		cin >> opcion;
 	} while (opcion < 1 || opcion >3);
 	
@@ -1768,10 +1768,10 @@ bool registrarse() {
 		nuevaPersona->setActivarLeccionAlemanPorNumero(1);
 	}
 	PERSONAS_lista.agregaFinal(nuevaPersona);
-	escribirEnPantalla("Registro exitoso!!! ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 7,InterfazConsola::colorVerde);
-	escribirEnPantalla(usuario + " Por tu registro ganaste 5 monedas kiwis!!", anchoPantalla, altoPantalla, proposicionX, proporcionY, 8);
-	escribirEnPantalla(" Lo necesitaras luego", anchoPantalla, altoPantalla, proposicionX, proporcionY, 9);
-	escribirEnPantalla(" ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 10);
+	InterfazConsola::escribirEnPantalla("Registro exitoso!!! ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 7,InterfazConsola::colorVerde);
+	InterfazConsola::escribirEnPantalla(usuario + " Por tu registro ganaste 5 monedas kiwis!!", anchoPantalla, altoPantalla, proposicionX, proporcionY, 8);
+	InterfazConsola::escribirEnPantalla(" Lo necesitaras luego", anchoPantalla, altoPantalla, proposicionX, proporcionY, 9);
+	InterfazConsola::escribirEnPantalla(" ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 10);
 	system("pause");
 	PERSONA_actual = nuevaPersona; // Iniciamos sesión automáticamente con el nuevo usuario
 	return true; // Simulamos que el registro fue exitoso
@@ -1780,8 +1780,8 @@ bool registrarse() {
 void menu_Principal() {
 	Console::Clear();
 	// 1. Obtenemos las medidas reales de la pantalla actual
-	int ancho = getConsoleWidth();
-	int alto = getConsoleHeight();
+	int ancho = InterfazConsola::getConsoleWidth();
+	int alto = InterfazConsola::getConsoleHeight();
 	int indiceSeleccionado = 1; // Para saber qué opción está seleccionada (1 = Iniciar Sesión, 2 = Registrarse, 3 = Salir)
 	int indiceBuscar = 1;
 	bool dentroDelTop = false;
@@ -1857,19 +1857,7 @@ void menu_Principal() {
 						"====================================================================="
 
 	};
-	//lambdas para dibujar el arte ascii, calcular origen y devolver vector con marco
-	auto dibujarArteASCII = [&](const vector<string>& arte, string color, int offsetX, int offsetY) {
-		for (size_t i = 0; i < arte.size(); i++)
-		{
-			// Calculamos la posición dinámica
-			int posX = (ancho - arte[i].length()) / 2 + offsetX;
-			int posY = (alto / 2) - (arte.size() / 2) + i + offsetY;
-
-			gotoxy(posX, posY);
-			// Tip: Quitamos el \'endl\' al final. Con gotoxy no es necesario y puede romper el formato.
-			cout << color << arte[i] << colorReset;
-		}
-		};
+	
 	auto dibujarOrigenX = [&](const vector<string>& arte) {
 		return  -((ancho - arte[0].length()) / 2);
 		};
@@ -1894,13 +1882,13 @@ void menu_Principal() {
 
 		
 		//dibujar menu abajo
-		dibujarArteASCII(APRENDER, [&]() { return (indiceBuscar == 1 && indiceSeleccionado != 1) ? colorRosa : (indiceSeleccionado == 1) ? InterfazConsola::colorVerde: ""; }(), -4 * ancho / 10, 9 * alto / 20);
-		dibujarArteASCII(RANKING, [&]() { return (indiceBuscar == 2 && indiceSeleccionado !=2) ? colorRosa : (indiceSeleccionado == 2) ? InterfazConsola::colorVerde: ""; }(), -2 * ancho / 10, 9 * alto / 20);
-		dibujarArteASCII(TIENDA, [&]() { return (indiceBuscar == 3 && indiceSeleccionado !=3) ? colorRosa : (indiceSeleccionado == 3) ? InterfazConsola::colorVerde: ""; }(), -ancho / 20, 9 * alto / 20);
-		dibujarArteASCII(PERFIL, [&]() { return (indiceBuscar == 4 && indiceSeleccionado !=4) ? colorRosa : (indiceSeleccionado == 4) ? InterfazConsola::colorVerde: ""; }(), 2 * ancho / 20, 9 * alto / 20);
-		dibujarArteASCII(CERRAR_SESION, [&]() { return (indiceBuscar == 5 && indiceSeleccionado != 5) ? colorRosa : (indiceSeleccionado == 5) ? InterfazConsola::colorVerde: ""; }(), ancho / 3, 9 * alto / 20);
-		dibujarArteASCII(LOGO, InterfazConsola::colorVerde, 2 * ancho / 6, -9*alto/20);
-		dibujarArteASCII(USUARIO, InterfazConsola::colorVerde, dibujarOrigenX(USUARIO) + 5, dibujarOrigenY(USUARIO) + 2);
+		InterfazConsola::dibujarArteASCII(APRENDER, [&]() { return (indiceBuscar == 1 && indiceSeleccionado != 1) ? InterfazConsola::colorRosa : (indiceSeleccionado == 1) ? InterfazConsola::colorVerde: ""; }(), -4 * ancho / 10, 9 * alto / 20,ancho,alto);
+		InterfazConsola::dibujarArteASCII(RANKING, [&]() { return (indiceBuscar == 2 && indiceSeleccionado !=2) ? InterfazConsola::colorRosa : (indiceSeleccionado == 2) ? InterfazConsola::colorVerde: ""; }(), -2 * ancho / 10, 9 * alto / 20, ancho, alto);
+		InterfazConsola::dibujarArteASCII(TIENDA, [&]() { return (indiceBuscar == 3 && indiceSeleccionado !=3) ? InterfazConsola::colorRosa : (indiceSeleccionado == 3) ? InterfazConsola::colorVerde: ""; }(), -ancho / 20, 9 * alto / 20, ancho, alto);
+		InterfazConsola::dibujarArteASCII(PERFIL, [&]() { return (indiceBuscar == 4 && indiceSeleccionado !=4) ? InterfazConsola::colorRosa : (indiceSeleccionado == 4) ? InterfazConsola::colorVerde: ""; }(), 2 * ancho / 20, 9 * alto / 20, ancho, alto);
+		InterfazConsola::dibujarArteASCII(CERRAR_SESION, [&]() { return (indiceBuscar == 5 && indiceSeleccionado != 5) ? InterfazConsola::colorRosa : (indiceSeleccionado == 5) ? InterfazConsola::colorVerde: ""; }(), ancho / 3, 9 * alto / 20, ancho, alto);
+		InterfazConsola::dibujarArteASCII(LOGO, InterfazConsola::colorVerde, 2 * ancho / 6, -9*alto/20, ancho, alto);
+		InterfazConsola::dibujarArteASCII(USUARIO, InterfazConsola::colorVerde, dibujarOrigenX(USUARIO) + 5, dibujarOrigenY(USUARIO) + 2, ancho, alto);
 		vector<string> energia_cantidad_marco;
 
 		string cantidad_Energia = "ENERGIA: " + to_string(PERSONA_actual->getEnergia());
@@ -1915,8 +1903,8 @@ void menu_Principal() {
 						"    |    "
 		};
 
-		dibujarArteASCII(Energia_user, InterfazConsola::colorVerde, 0, -18 * alto / 40);
-		dibujarArteASCII(energia_cantidad_marco, InterfazConsola::colorVerde, 3 * ancho / 40, -18 * alto / 40);
+		InterfazConsola::dibujarArteASCII(Energia_user, InterfazConsola::colorVerde, 0, -18 * alto / 40, ancho, alto);
+		InterfazConsola::dibujarArteASCII(energia_cantidad_marco, InterfazConsola::colorVerde, 3 * ancho / 40, -18 * alto / 40, ancho, alto);
 
 		
 		if (_kbhit())
@@ -1983,9 +1971,9 @@ void menu_Principal() {
 									dentroDelTop = true;
 								}
 
-								escribirEnPantalla("TOP <[ " + to_string(i + 1) + " ]> : " + actual->getNombreUsuario(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 0,InterfazConsola::colorVerdeAgua);
-								escribirEnPantalla("EXP : " + to_string(actual->getExperiencia()), ancho, alto, 0.45f, i * 0.1f + 0.25f, 1, InterfazConsola::colorVerdeAgua);
-								escribirEnPantalla("IDIOMA: " + actual->getIdiomas(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 2, InterfazConsola::colorVerdeAgua);
+								InterfazConsola::escribirEnPantalla("TOP <[ " + to_string(i + 1) + " ]> : " + actual->getNombreUsuario(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 0,InterfazConsola::colorVerdeAgua);
+								InterfazConsola::escribirEnPantalla("EXP : " + to_string(actual->getExperiencia()), ancho, alto, 0.45f, i * 0.1f + 0.25f, 1, InterfazConsola::colorVerdeAgua);
+								InterfazConsola::escribirEnPantalla("IDIOMA: " + actual->getIdiomas(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 2, InterfazConsola::colorVerdeAgua);
 							}
 						}
 
@@ -1996,12 +1984,12 @@ void menu_Principal() {
 
 							if (miPuesto != -1) {
 								// Dibujamos un separador para que se note que saltamos lugares en el ranking
-								escribirEnPantalla("-------------------------------------------------", ancho, alto, 0.40f, 5 * 0.1f + 0.25f, 0,InterfazConsola::colorAmarillo);
+								InterfazConsola::escribirEnPantalla("-------------------------------------------------", ancho, alto, 0.40f, 5 * 0.1f + 0.25f, 0,InterfazConsola::colorAmarillo);
 
 								// Dibujamos la posición actual del usuario (usamos el índice 6 para bajar más en la Y)
-								escribirEnPantalla("TU PUESTO <[ " + to_string(miPuesto) + " ]> : " + PERSONA_actual->getNombreUsuario(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 0);
-								escribirEnPantalla("EXP : " + to_string(PERSONA_actual->getExperiencia()), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 1);
-								escribirEnPantalla("IDIOMA: " + PERSONA_actual->getIdiomas(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 2);
+								InterfazConsola::escribirEnPantalla("TU PUESTO <[ " + to_string(miPuesto) + " ]> : " + PERSONA_actual->getNombreUsuario(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 0);
+								InterfazConsola::escribirEnPantalla("EXP : " + to_string(PERSONA_actual->getExperiencia()), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 1);
+								InterfazConsola::escribirEnPantalla("IDIOMA: " + PERSONA_actual->getIdiomas(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 2);
 							}
 						}
 					}
@@ -2020,7 +2008,7 @@ void menu_Principal() {
 					{
 						PERSONA_actual->setEnergiaInfinita();
 					}else{
-						escribirEnPantalla("No tienes suficientes KIWIS.", ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 0,InterfazConsola::colorRojo);
+						InterfazConsola::escribirEnPantalla("No tienes suficientes KIWIS.", ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 0,InterfazConsola::colorRojo);
 					}
 				}
 				else if (tecla=='2' && indiceSeleccionado==1)
@@ -2033,15 +2021,15 @@ void menu_Principal() {
 		// pantalla funcionamiento pestañas
 		if (indiceSeleccionado == 1)
 		{
-			escribirCentrado("Bienvenido a la seccion de APRENDER!", ancho, alto, 0.5f, 0, InterfazConsola::colorVerde);
-			escribirCentrado("[2] Para empezar", ancho, alto, 0.5f, 1, InterfazConsola::colorVerde);
+			InterfazConsola::escribirCentrado("Bienvenido a la seccion de APRENDER!", ancho, alto, 0.5f, 0, InterfazConsola::colorVerde);
+			InterfazConsola::escribirCentrado("[2] Para empezar", ancho, alto, 0.5f, 1, InterfazConsola::colorVerde);
 		}
 		else if (indiceSeleccionado == 2)
 		{
 			
 			
 
-			dibujarArteASCII(RANKING_TOP_5, InterfazConsola::colorAmarillo, 0, -14 * alto / 40);
+			InterfazConsola::dibujarArteASCII(RANKING_TOP_5, InterfazConsola::colorAmarillo, 0, -14 * alto / 40, ancho, alto);
 
 			
 
@@ -2054,9 +2042,9 @@ void menu_Principal() {
 			string cantidad_KIWIS = "KIWIS: "+ to_string(PERSONA_actual->getMonedaKiwi());
 			vector<string> KIWIS_user;
 			devolverVectorConMarco(KIWIS_user, cantidad_KIWIS, "-", "| ", " |");
-			dibujarArteASCII(KIWIS_user, InterfazConsola::colorVerde, dibujarOrigenX(KIWIS_user) + 5, dibujarOrigenY(KIWIS_user) + 6);
+			InterfazConsola::dibujarArteASCII(KIWIS_user, InterfazConsola::colorVerde, dibujarOrigenX(KIWIS_user) + 5, dibujarOrigenY(KIWIS_user) + 6, ancho, alto);
 	
-			dibujarArteASCII(TIENDA_Energia_Item, InterfazConsola::colorVerde, 0, 0);
+			InterfazConsola::dibujarArteASCII(TIENDA_Energia_Item, InterfazConsola::colorVerde, 0, 0, ancho, alto);
 			
 
 			// TIENDA
@@ -2095,15 +2083,15 @@ void menu_Principal() {
 			devolverVectorConMarco(medallaUNIDAD2_alem, medalla2U_alem, "~", "|| ", " ||");
 
 
-			dibujarArteASCII(nombreUSUARIO, InterfazConsola::colorVerde, 0, -5*alto/20);
-			dibujarArteASCII(idiomaUSUARIO, InterfazConsola::colorVerde, 0, -3 * alto / 20);
-			dibujarArteASCII(expUSUARIO, InterfazConsola::colorVerde, 0, 0);
+			InterfazConsola::dibujarArteASCII(nombreUSUARIO, InterfazConsola::colorVerde, 0, -5*alto/20, ancho, alto);
+			InterfazConsola::dibujarArteASCII(idiomaUSUARIO, InterfazConsola::colorVerde, 0, -3 * alto / 20, ancho, alto);
+			InterfazConsola::dibujarArteASCII(expUSUARIO, InterfazConsola::colorVerde, 0, 0, ancho, alto);
 
-			dibujarArteASCII(medallaUNIDAD1_igl, []() {return PERSONA_actual->getMedallaU1INGLES() ? colorAzul : colorPlomo; }(), -3 * ancho / 40, 2 * alto / 20);
-			dibujarArteASCII(medallaUNIDAD2_igl, []() {return PERSONA_actual->getMedallaU2INGLES()? colorAzul:colorPlomo; }(), 3 * ancho / 40, 2 * alto / 20);
+			InterfazConsola::dibujarArteASCII(medallaUNIDAD1_igl, []() {return PERSONA_actual->getMedallaU1INGLES() ? InterfazConsola::colorAzul : InterfazConsola::colorPlomo; }(), -3 * ancho / 40, 2 * alto / 20, ancho, alto);
+			InterfazConsola::dibujarArteASCII(medallaUNIDAD2_igl, []() {return PERSONA_actual->getMedallaU2INGLES()? InterfazConsola::colorAzul:InterfazConsola::colorPlomo; }(), 3 * ancho / 40, 2 * alto / 20, ancho, alto);
 
-			dibujarArteASCII(medallaUNIDAD1_alem, []() {return PERSONA_actual->getMedallaU1ALEMAN()? colorAzul:colorPlomo; }(), -3 * ancho / 40, 4 * alto / 20);
-			dibujarArteASCII(medallaUNIDAD2_alem, []() {return PERSONA_actual->getMedallaU2ALEMAN()? colorAzul:colorPlomo; }(), 3 * ancho / 40, 4 * alto / 20);
+			InterfazConsola::dibujarArteASCII(medallaUNIDAD1_alem, []() {return PERSONA_actual->getMedallaU1ALEMAN()? InterfazConsola::colorAzul:InterfazConsola::colorPlomo; }(), -3 * ancho / 40, 4 * alto / 20, ancho, alto);
+			InterfazConsola::dibujarArteASCII(medallaUNIDAD2_alem, []() {return PERSONA_actual->getMedallaU2ALEMAN()? InterfazConsola::colorAzul:InterfazConsola::colorPlomo; }(), 3 * ancho / 40, 4 * alto / 20, ancho, alto);
 
 
 			//PERFIL
@@ -2127,9 +2115,9 @@ void menu_Principal() {
 			"| 2 |  |\\| / \\",
 			"-----  | | \\_/"
 			};
-			dibujarArteASCII(ESTAS_S_D_C_SESION, InterfazConsola::colorVerde,0 , -alto/10);
-			dibujarArteASCII(SI, InterfazConsola::colorVerde,-ancho/20 , +alto/10);
-			dibujarArteASCII(NO, InterfazConsola::colorVerde, +ancho / 20, +alto / 10);
+			InterfazConsola::dibujarArteASCII(ESTAS_S_D_C_SESION, InterfazConsola::colorVerde,0 , -alto/10, ancho, alto);
+			InterfazConsola::dibujarArteASCII(SI, InterfazConsola::colorVerde,-ancho/20 , +alto/10, ancho, alto);
+			InterfazConsola::dibujarArteASCII(NO, InterfazConsola::colorVerde, +ancho / 20, +alto / 10, ancho, alto);
 
 			char opcionCerrar;
 			while (true)
@@ -2165,7 +2153,7 @@ int main()
 	
 	Console::CursorVisible = false;
 	// Llamar a la configuración ANTES de cualquier cout
-	ConfigurarConsola();
+	InterfazConsola::ConfigurarConsola();
 
 
 	// Limpiar pantalla por si la reconfiguración dejó algún rastro
@@ -2197,8 +2185,8 @@ int main()
 			break;
 		case 3:
 			Console::Clear();
-			escribirCentrado("Gracias por usar KiwiLingo!", getConsoleWidth(), getConsoleHeight(), 0.5f, 0, InterfazConsola::colorVerde);
-			escribirCentrado("Presiona cualquier tecla para continuar...", getConsoleWidth(), getConsoleHeight(), 0.5f, 1, colorPlomo);
+			InterfazConsola::escribirCentrado("Gracias por usar KiwiLingo!", InterfazConsola::getConsoleWidth(), InterfazConsola::getConsoleHeight(), 0.5f, 0, InterfazConsola::colorVerde);
+			InterfazConsola::escribirCentrado("Presiona cualquier tecla para continuar...", InterfazConsola::getConsoleWidth(), InterfazConsola::getConsoleHeight(), 0.5f, 1, InterfazConsola::colorPlomo);
 			system("pause>0");
 			exit(0);
 
