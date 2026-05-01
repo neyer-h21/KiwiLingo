@@ -391,6 +391,19 @@ public:
 
 };
 
+class Progreso {
+private:
+	vector<vector<bool>> matriz;
+public:
+	Progreso() {
+		// 2 idiomas, 6 estados por idioma
+		matriz = vector<vector<bool>>(2, vector<bool>(6, false));
+	}
+	bool get(int idioma, int index) { return matriz[idioma][index]; }
+	void set(int idioma, int index, bool val) { matriz[idioma][index] = val; }
+	vector<vector<bool>>& getMatriz() { return matriz; }
+};
+
 class Persona {
 private:
 	string nombre_usuario;
