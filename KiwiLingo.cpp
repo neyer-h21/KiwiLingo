@@ -5,7 +5,11 @@
 #include <string>
 #include <cstdlib>
 #include <windows.h>
+#include <fstream>
+#include <sstream>
+#include <cctype>
 #include <functional> 
+#include <random>
 
 // Le decimos explícitamente a Visual Studio que enlace la librería de interfaz de usuario
 #pragma comment(lib, "user32.lib")
@@ -22,6 +26,62 @@ const int DERECHA = 77;
 
 typedef unsigned int uint; // Para mantener la nomenclatura que prefieres
 
+// =============================
+//COLORES
+string colorVerde = "\x1b[38;2;88;204;2m";
+string colorRosa = "\x1b[38;2;255;105;180m";
+string colorAzul = "\x1b[38;2;70;130;180m";
+string colorAmarillo = "\x1b[38;2;215;219;75m";
+string colorRojo = "\x1b[38;2;255;0;0m";
+string colorPlomo = "\x1b[38;2;77;77;77m";
+string colorVerdeAgua = "\x1b[38;2;63;217;181m";
+// Definimos el código para resetear el color al final
+string colorReset = "\x1b[0m";
+
+// ESTILOS DE TEXTO
+string textoNegrita = "\x1b[1m";    // Hace el texto más grueso/brillante
+string textoSubrayado = "\x1b[4m";  // Subraya el texto
+string textoParpadeo = "\x1b[5m";   // Parpadeo lento (Blink)
+string textoInvertido = "\x1b[7m";  // Invierte el color de fondo y el de la letra
+// =============================
+void gotoxy(short x, short y) {
+	COORD pos = { x, y };
+	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+}
+
+int getConsoleWidth() {
+	CONSOLE_SCREEN_BUFFER_INFO csbi;
+	GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);
+	return csbi.srWindow.Right - csbi.srWindow.Left + 1;
+}
+
+int getConsoleHeight() {
+	CONSOLE_SCREEN_BUFFER_INFO csbi;
+	GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);
+	return csbi.srWindow.Bottom - csbi.srWindow.Top + 1;
+}
+
+void escribirCentrado(string texto, int anchoPantalla, int altoPantalla, float proporcionY, int ajusteY = 0, string color = "") {
+
+
+	// Centramos perfectamente restando la mitad de la longitud del texto
+	int posX = (anchoPantalla / 2) - (texto.length() / 2);
+	int posY = altoPantalla * proporcionY + ajusteY;
+
+	gotoxy(posX, posY);
+	cout << color << texto << colorReset;
+}
+
+void escribirEnPantalla(string texto, int anchoPantalla, int altoPantalla, float proporcionX, float proporcionY, int ajusteY = 0, string color = "") {
+
+
+	// Calculamos las posiciones usando la proporción de la pantalla
+	int posX = anchoPantalla * proporcionX;
+	int posY = altoPantalla * proporcionY + ajusteY;
+
+	gotoxy(posX, posY);
+	cout << color << texto << colorReset;
+}
 template <class T>
 class ListaDoble {
 private:
@@ -208,6 +268,7 @@ private:
 	int experiencia;
 	int monedaKiwi;
 	int energia;
+
 	vector < vector<bool >> progreso = {
 		// esta llevando el curso[0][0] / completo el curso[0][1] / Unidad_1_activo[0][2]/ Unidad_2_activo[0][3] / Leccion_1_activo [0][4]/ Leccion_2_activo[0][5]
 		/*Ingles*/	{false, false, false, false, false, false},
@@ -215,12 +276,19 @@ private:
 		/*Aleman*/	{false, false, false, false, false, false}
 	};
 public:
-	
+	Persona() {
+		nombre_usuario = "";
+		contrasena = "";
+		experiencia = 0;
+		monedaKiwi = 0;
+		energia = 0;
+		// El progreso ya se inicializa falso por defecto arriba
+	}
 	Persona(string nombre_usuario, string contrasena) {
 		this->nombre_usuario = nombre_usuario;
 		this->contrasena = contrasena;
 		this->experiencia = 0;
-		this->monedaKiwi = 5;
+		this->monedaKiwi = 5; // PRUEBA REALIDAD 5
 		this->energia = 15;
 	}
 	string getNombreUsuario() { return nombre_usuario; }
@@ -238,12 +306,25 @@ public:
 			return "Aleman";
 		}
 		
-	
+		return "Ninguno";
 	}
 	string getContrasena() { return contrasena; }
 	int getExperiencia() { return experiencia; }
 	int getMonedaKiwi() { return monedaKiwi; }
 	int getEnergia() { return energia; }
+
+	bool getMedallaU1INGLES() {
+		return progreso[0][3];
+	}
+	bool getMedallaU2INGLES() {
+		return progreso[0][1];
+	}
+	bool getMedallaU1ALEMAN() {
+		return progreso[1][3];
+	}
+	bool getMedallaU2ALEMAN() {
+		return progreso[1][1];
+	}
 	
 	void setAgregarExperiencia(int exp) { experiencia += exp; }
 	void setAgregarMonedaKiwi(int moneda) { monedaKiwi += moneda; }
@@ -291,7 +372,24 @@ public:
 			progreso[1][5] = true;
 		}
 	}
-	void setEnergiaInfinita() { energia = 9999; }
+	void setEnergiaInfinita() { energia = 9999; monedaKiwi -= 10; }
+
+	void gastarEnergia(int costo) {
+		if (energia < 9000) { // Si no compró la energía infinita
+			energia -= costo;
+		}
+	}
+
+	void setDesactivarLeccionInglesPorNumero(int leccion_numero) {
+		if (leccion_numero == 2) {
+			progreso[0][5] = false;
+		}
+	}
+	void setDesactivarLeccionAlemanPorNumero(int leccion_numero) {
+		if (leccion_numero == 2) {
+			progreso[1][5] = false;
+		}
+	}
 
 	bool getInglesActivo_o_no() { return progreso[0][0]; }
 	bool getAlemanActivo_o_no() { return progreso[1][0]; }
@@ -333,60 +431,846 @@ public:
 		}
 		return false; // Si el número de lección no es válido, devolvemos false
 	}
+	
+	// Convierte la Persona a una línea de texto con delimitador '|'
+	string serializar() {
+		stringstream ss;
+		ss << nombre_usuario << "|"
+			<< contrasena << "|"
+			<< experiencia << "|"
+			<< monedaKiwi << "|"
+			<< energia << "|";
 
+		// Guardamos el progreso linealmente (primero inglés, luego alemán)
+		for (int i = 0; i < progreso.size(); i++) {
+			for (int j = 0; j < progreso[i].size(); j++) {
+				// Escribimos 1 si es true, 0 si es false para ahorrar espacio
+				ss << (progreso[i][j] ? "1" : "0");
+				// No agregamos delimitador al último elemento
+				if (!(i == progreso.size() - 1 && j == progreso[i].size() - 1)) {
+					ss << "|";
+				}
+			}
+		}
+		return ss.str();
+	}
+
+	// Carga los datos de un vector de strings (resultado de leer el archivo)
+	void deserializar(vector<string>& datosLinea) {
+		if (datosLinea.size() >= 17) { // Asegurarnos de que tiene todas las columnas
+			nombre_usuario = datosLinea[0];
+			contrasena = datosLinea[1];
+			experiencia = stoi(datosLinea[2]);
+			monedaKiwi = stoi(datosLinea[3]);
+			energia = stoi(datosLinea[4]);
+
+			// Reconstruimos el progreso
+			int index = 5; // Empezamos en la columna 5
+			for (int i = 0; i < progreso.size(); i++) {
+				for (int j = 0; j < progreso[i].size(); j++) {
+					progreso[i][j] = (datosLinea[index] == "1");
+					index++;
+				}
+			}
+		}
+	}
 };
 
 
+
+
+//Nodo.h======================================================================000
+template <typename T>
+class Nodo {
+public:
+	T dato;
+	Nodo<T>* siguiente;
+
+	Nodo(T valor) {
+		dato = valor;
+		siguiente = nullptr;
+	}
+};
+//Nodo.h======================================================================000
+
+//pila.h======================================================================000
+template <typename T>
+class Pila {
+private:
+	Nodo<T>* cima;
+public:
+	Pila() {
+		cima = nullptr;
+	}
+	void push(T valor) {
+		Nodo<T>* nuevo = new Nodo<T>(valor);
+		nuevo->siguiente = cima;
+		cima = nuevo;
+	}
+	~Pila() {
+		while (cima != nullptr) {
+			pop();
+		}
+	}
+	void pop() {
+		if (cima == nullptr) return;
+		Nodo<T>* temp = cima;
+		cima = cima->siguiente;
+		delete temp;
+	}
+	T top() {
+		return cima ? cima->dato : T();
+	}
+	bool isEmpty() {
+		return cima == nullptr;
+	}
+};
+//pila.h======================================================================000
+
+//cola.h======================================================================000
+template <typename T>
+class Cola {
+private:
+	Nodo<T>* frente;
+	Nodo<T>* final;
+
+public:
+	Cola() {
+		frente = nullptr;
+		final = nullptr;
+	}
+	~Cola() {
+		while (frente != nullptr) {
+			dequeue();
+		}
+	}
+	void enqueue(T valor) {
+		Nodo<T>* nuevo = new Nodo<T>(valor);
+		if (final == nullptr) {
+			frente = final = nuevo;
+			return;
+		}
+		final->siguiente = nuevo;
+		final = nuevo;
+	}
+	void dequeue() {
+		if (frente == nullptr) return;
+		Nodo<T>* temp = frente;
+		frente = frente->siguiente;
+		if (frente == nullptr)
+			final = nullptr;
+		delete temp;
+	}
+	T front() {
+		return frente ? frente->dato : T();
+	}
+	bool isEmpty() {
+		return frente == nullptr;
+	}
+
+};
+//cola.h======================================================================000
+
+//GestorArchivo.h======================================================================000
+class GestorArchivoService {
+public:
+	// Constructor
+	GestorArchivoService() {};
+
+	// ===== GUARDAR archivo de TEXTO (una linea) =====
+	void guardar(string nombreArchivo, vector<int> datos, char delimitador) {
+		ofstream archivo(nombreArchivo);
+		if (archivo.is_open()) {
+			for (int i = 0; i < datos.size(); i++) {
+				archivo << datos[i];
+				if (i < datos.size() - 1) {
+					archivo << delimitador;
+				}
+			}
+			archivo.close();
+		}
+	};
+	void guardar(string nombreArchivo, vector<string> datos, char delimitador) {
+		ofstream archivo(nombreArchivo);
+		if (archivo.is_open()) {
+			for (int i = 0; i < datos.size(); i++) {
+				archivo << datos[i];
+				if (i < datos.size() - 1) {
+					archivo << delimitador;
+				}
+			}
+			archivo.close();
+		}
+	};
+
+	// ===== GUARDAR archivo de TEXTO (multiples lineas) =====
+	void guardarLineas(string nombreArchivo, vector<vector<int>> lineas, char delimitador) {
+		ofstream archivo(nombreArchivo);
+		if (archivo.is_open()) {
+			for (int i = 0; i < lineas.size(); i++) {
+				// Guardar cada linea (cada objeto)
+				for (int j = 0; j < lineas[i].size(); j++) {
+					archivo << lineas[i][j];
+					if (j < lineas[i].size() - 1) {
+						archivo << delimitador;
+					}
+				}
+				// Salto de linea al final de cada objeto
+				if (i < lineas.size() - 1) {
+					archivo << endl;
+				}
+			}
+			archivo.close();
+		}
+	};
+	void guardarLineas(string nombreArchivo, vector<vector<string>> lineas, char delimitador) {
+		ofstream archivo(nombreArchivo);
+		if (archivo.is_open()) {
+			for (int i = 0; i < lineas.size(); i++) {
+				for (int j = 0; j < lineas[i].size(); j++) {
+					archivo << lineas[i][j];
+					if (j < lineas[i].size() - 1) {
+						archivo << delimitador;
+					}
+				}
+				if (i < lineas.size() - 1) {
+					archivo << endl;
+				}
+			}
+			archivo.close();
+		}
+	};
+
+	// ===== LEER archivo de TEXTO (una linea) =====
+	vector<int> leerInt(string nombreArchivo, char delimitador) {
+		vector<int> datos;
+		ifstream archivo(nombreArchivo);
+
+		if (archivo.is_open()) {
+			string linea;
+			if (getline(archivo, linea)) {
+				stringstream ss(linea);
+				string valor;
+
+				while (getline(ss, valor, delimitador)) {
+					datos.push_back(stoi(valor));
+				}
+			}
+			archivo.close();
+		}
+
+		return datos;
+	}
+	vector<string> leerString(string nombreArchivo, char delimitador) {
+		vector<string> datos;
+		ifstream archivo(nombreArchivo);
+
+		if (archivo.is_open()) {
+			string linea;
+			if (getline(archivo, linea)) {
+				stringstream ss(linea);
+				string valor;
+
+				while (getline(ss, valor, delimitador)) {
+					datos.push_back(valor);
+				}
+			}
+			archivo.close();
+		}
+
+		return datos;
+	};
+
+	// ===== LEER archivo de TEXTO (multiples lineas) =====
+	vector<vector<int>> leerLineasInt(string nombreArchivo, char delimitador) {
+		vector<vector<int>> lineas;
+		ifstream archivo(nombreArchivo);
+
+		if (archivo.is_open()) {
+			string linea;
+			while (getline(archivo, linea)) {
+				vector<int> datosLinea;
+				stringstream ss(linea);
+				string valor;
+
+				while (getline(ss, valor, delimitador)) {
+					datosLinea.push_back(stoi(valor));
+				}
+				lineas.push_back(datosLinea);
+			}
+			archivo.close();
+		}
+
+		return lineas;
+	}
+	vector<vector<string>> leerLineasString(string nombreArchivo, char delimitador) {
+		vector<vector<string>> lineas;
+		ifstream archivo(nombreArchivo);
+
+		if (archivo.is_open()) {
+			string linea;
+			while (getline(archivo, linea)) {
+				vector<string> datosLinea;
+				stringstream ss(linea);
+				string valor;
+
+				while (getline(ss, valor, delimitador)) {
+					datosLinea.push_back(valor);
+				}
+				lineas.push_back(datosLinea);
+			}
+			archivo.close();
+		}
+		else {
+			// MENSAJE DE ERROR CLAVE
+			cout << "ERROR: No se pudo abrir el archivo '" << nombreArchivo << "'.\n";
+			cout << "Verifica que el archivo exista y este en el directorio correcto.\n";
+		}
+
+		return lineas;
+	};
+
+	// ===== LEER todas las lineas de un archivo (sin delimitador) =====
+	vector<string> leerTodasLineas(string nombreArchivo) {
+		vector<string> lineas;
+		ifstream archivo(nombreArchivo);
+
+		if (archivo.is_open()) {
+			string linea;
+			while (getline(archivo, linea)) {
+				lineas.push_back(linea);
+			}
+			archivo.close();
+		}
+
+		return lineas;
+	};
+
+	// ===== UTILIDADES =====
+	bool archivoExiste(string nombreArchivo) {
+		ifstream archivo(nombreArchivo);
+		return archivo.good();
+	};
+};
+//GestorArchivo.h======================================================================000
+
+//Ejercicio..h======================================================================000
+class Ejercicio {
+private:
+	string pregunta;
+	vector<string> opciones;
+	char respuesta;
+
+public:
+	Ejercicio() {
+		pregunta = "";
+		respuesta = ' ';
+	}
+
+	Ejercicio(string pregunta, vector<string> opciones, char respuesta, bool verdadero) {
+		this->pregunta = pregunta;
+		this->opciones = opciones;
+		this->respuesta = respuesta;
+	}
+
+	string getPregunta() { return pregunta; }
+	vector<string> getOpciones() { return opciones; }
+	char getRespuesta() { return respuesta; }
+
+	bool verificar_respuesta(char respuesta_usuario) {
+		if (respuesta_usuario == getRespuesta()) return true;
+		else { return false; };
+	}
+};
+//Ejercicio..h======================================================================000
+
+//Leccion.h======================================================================000
+class Leccion {
+private:
+	const int ejercicios_por_leccion = 4;
+	Cola<Ejercicio> ejercicios;
+
+	GestorArchivoService gestorArchivos;
+
+public:
+	Leccion() {}
+	~Leccion() {}
+
+	int getNum_ejercicios_por_leccion() { return ejercicios_por_leccion; }
+
+	void agregar_ejercicio_cola(vector<Ejercicio> banco_preguntas) {
+		if (banco_preguntas.empty()) {
+			return;
+		}
+
+		//inicializa el generador de números aleatorios
+		random_device rd;
+		mt19937 generador(rd());
+
+		//mezcla aleatoriamente el vector de preguntas
+		shuffle(banco_preguntas.begin(), banco_preguntas.end(), generador);
+
+		// FIX: Agregamos "&& i < banco_preguntas.size()" para no desbordar la memoria
+		for (int i = 0; i < ejercicios_por_leccion && i < banco_preguntas.size(); i++) {
+			ejercicios.enqueue(banco_preguntas[i]);
+		}
+	}
+
+	int administrar_cola(char respuesta_usuario) {
+		Ejercicio temp = ejercicios.front();
+
+		if (!temp.verificar_respuesta(respuesta_usuario)) {
+			ejercicios.enqueue(temp); //Si responde INCORRECTAMENTE, se vuelve a agregar el ejercicio al final de la cola
+			ejercicios.dequeue();
+			return 1;
+		}
+		else {
+			ejercicios.dequeue(); //Caso contrario, se elimina el ejercicio de la cola
+			return 0;
+		}
+	}
+
+	void cargar_leccion(int indice_leccion, vector<string> nombres_lecciones) {
+		vector<vector<string>> tempArchivo = gestorArchivos.leerLineasString(nombres_lecciones[indice_leccion], '|');
+		vector<Ejercicio> banco_preguntas;
+
+		if (tempArchivo.empty()) {
+			cout << "[SISTEMA] Oye, no pude cargar nada de: " << nombres_lecciones[indice_leccion] << endl;
+			system("pause");
+			return;
+		}
+
+		for (int j = 0; j < tempArchivo.size(); j++) {
+			vector<string> ejercicio = tempArchivo[j];
+
+			//Verificamos que la línea tenga la Pregunta + 3 Opciones + 1 Respuesta (5 partes)
+			if (ejercicio.size() >= 5 && !ejercicio[4].empty()) {
+				Ejercicio temp(ejercicio[0], { ejercicio[1], ejercicio[2], ejercicio[3] }, ejercicio[4][0], true);
+				banco_preguntas.push_back(temp);
+			}
+		}
+
+		agregar_ejercicio_cola(banco_preguntas);
+	}
+
+	int ejecutar_leccion() {
+		// Obtenemos las dimensiones de la pantalla para el centrado
+		int ancho = getConsoleWidth();
+		int alto = getConsoleHeight();
+		float propX = 0.35f;
+		float propY = 0.25f; // Empezamos a dibujar al 25% de altura
+
+		if (ejercicios.isEmpty()) {
+			escribirCentrado("No hay ejercicios en la cola.", ancho, alto, 0.5f, 0, colorRojo);
+			gotoxy(ancho / 2 - 10, alto * 0.5f + 2);
+			system("pause");
+			return -1;
+		}
+
+		int ejercicios_erroneos = 0;
+		int exp_local = 0;
+
+		// ================= PRIMERA RONDA =================
+		for (int i = 0; i < ejercicios_por_leccion; i++) {
+			system("cls");
+
+			Ejercicio temp = ejercicios.front();
+
+			// Título y Pregunta Centrados
+			escribirCentrado("--- EJERCICIO " + to_string(i + 1) + " ---", ancho, alto, propY, -2, colorAmarillo + textoNegrita);
+			escribirCentrado(temp.getPregunta(), ancho, alto, propY, 1, colorVerdeAgua);
+
+			// Opciones alineadas
+			vector<string>& temp_opciones = temp.getOpciones();
+			for (int j = 0; j < 3; j++) {
+				escribirEnPantalla(temp_opciones[j], ancho, alto, propX, propY, 4 + j);
+			}
+
+			// Ingreso de respuesta
+			char op = ' ';
+			escribirEnPantalla("Escriba su respuesta (a/b/c): ", ancho, alto, propX, propY, 9, colorVerde);
+			cin >> op;
+			// ---> CONVERSIÓN A MINÚSCULA AQUÍ <---
+			op = tolower(op);
+			int fallo = administrar_cola(op);
+			ejercicios_erroneos += fallo;
+
+			// Feedback visual instantáneo
+			if (fallo == 0) {
+				exp_local += 10;
+				// Le mostramos al usuario que ganó 10 puntos por acertar a la primera
+				escribirCentrado("¡Correcto! (+10 EXP)", ancho, alto, propY, 11, colorVerde + textoNegrita);
+				Sleep(800);
+			}
+			else {
+				escribirCentrado("Incorrecto. Se repetira al final.", ancho, alto, propY, 11, colorRojo + textoNegrita);
+				Sleep(1200);
+			}
+		}
+
+		// ================= PANTALLA DE REPASO =================
+		if (ejercicios_erroneos > 0) {
+			system("cls");
+			escribirCentrado("Has respondido mal " + to_string(ejercicios_erroneos) + " ejercicios.", ancho, alto, 0.4f, 0, colorRojo);
+			escribirCentrado("Tienes una segunda oportunidad para completarlos.", ancho, alto, 0.4f, 1, colorAmarillo);
+			gotoxy(ancho / 2 - 15, alto * 0.4f + 3);
+			system("pause");
+		}
+
+		// ================= SEGUNDA RONDA (REPASO) =================
+		int intento_repaso = 1;
+		while (!ejercicios.isEmpty()) {
+			system("cls");
+			Ejercicio temp = ejercicios.front();
+
+			escribirCentrado("--- REPASO " + to_string(intento_repaso) + " ---", ancho, alto, propY, -2, colorRosa + textoNegrita);
+			escribirCentrado(temp.getPregunta(), ancho, alto, propY, 1, colorVerdeAgua);
+
+			vector<string>& temp_opciones = temp.getOpciones();
+			for (int j = 0; j < 3; j++) {
+				escribirEnPantalla(temp_opciones[j], ancho, alto, propX, propY, 4 + j);
+			}
+
+			char op = ' ';
+			escribirEnPantalla("Escriba su respuesta (a/b/c): ", ancho, alto, propX, propY, 9, colorVerde);
+			cin >> op;
+			// ---> CONVERSIÓN A MINÚSCULA AQUÍ <---
+			op = tolower(op);
+			int fallo = administrar_cola(op);
+
+			if (fallo == 0) {
+				// ---> AQUI ESTÁ EL CAMBIO <---
+				// Sumamos 5 de EXP por lograrlo en el repaso
+				exp_local += 5;
+
+				// Y le mostramos visualmente que ganó la mitad de puntos
+				escribirCentrado("¡Bien hecho! (+5 EXP)", ancho, alto, propY, 11, colorVerde + textoNegrita);
+				Sleep(800);
+				intento_repaso++;
+			}
+			else {
+				escribirCentrado("Incorrecto. Intentalo de nuevo.", ancho, alto, propY, 11, colorRojo + textoNegrita);
+				Sleep(1200);
+			}
+		}
+
+		return exp_local;
+	}
+
+
+};
+//Leccion.h======================================================================000
+
+//Unidad.h======================================================================000
+class Unidad {
+private:
+	string idioma;
+	vector<bool> lecciones_acceso;
+	const int lecciones_por_unidad = 2;
+	bool unidad_acceso;
+
+public:
+	Unidad() {
+		idioma = "";
+	}
+	Unidad(string idioma, bool unidad_acceso) {
+		this->idioma = idioma;
+
+		this->lecciones_acceso.push_back(true);
+		for (int i = 0; i < this->lecciones_por_unidad; i++) {
+			this->lecciones_acceso.push_back(false);
+		}
+		this->unidad_acceso = unidad_acceso;
+
+	}
+	~Unidad() {}
+
+	string getIdioma() { return idioma; }
+
+	void set_leccion_acceso(int indice_leccion) {
+		lecciones_acceso[indice_leccion] = true;
+	}
+
+	bool get_leccion_acceso(int indice_leccion) {
+		return lecciones_acceso[indice_leccion];
+	}
+
+	bool get_unidad_acceso() { return unidad_acceso; }
+
+	bool verificar_todas_lecciones_completas() {
+		for (bool acceso : lecciones_acceso) {
+			if (!acceso) return false;
+		}
+		return true;
+	}
+};
+
+//Unidad.h======================================================================000
+
 ListaDoble<Persona*> PERSONAS_lista;
 Persona* PERSONA_actual = nullptr;
-// =============================
-//COLORES
-string colorVerde = "\x1b[38;2;88;204;2m";
-string colorRosa = "\x1b[38;2;255;105;180m";
-string colorAzul = "\x1b[38;2;70;130;180m";
-string colorAmarillo = "\x1b[38;2;255;255;0m";
-string colorRojo = "\x1b[38;2;255;0;0m";
-// Definimos el código para resetear el color al final
-string colorReset = "\x1b[0m";
-// =============================
-void gotoxy(short x, short y) {
-	COORD pos = { x, y };
-	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+//main.cpp======================================================================000
+vector<Unidad*> Ingles;
+vector<Unidad*> Aleman;
+
+vector<string> nombres_leccion_EN = { "EN_Leccion_1.1.txt" , "EN_Leccion_1.2.txt" , "EN_Leccion_2.1.txt", "EN_Leccion_2.2.txt" };
+vector<string> nombres_leccion_AL = { "AL_Leccion_1.1.txt" , "AL_Leccion_1.2.txt" , "AL_Leccion_2.1.txt", "AL_Leccion_2.2.txt" };
+
+Leccion* leccion = new Leccion();
+
+const int unidades_por_idioma = 2;
+
+void inicializar_unidades() {
+	Ingles.push_back(new Unidad("Ingles", true));
+	for (int i = 0; i < unidades_por_idioma; i++) {
+		Ingles.push_back(new Unidad("Ingles", false));
+	}
+
+	Aleman.push_back(new Unidad("Aleman", true));
+	for (int i = 0; i < unidades_por_idioma; i++) {
+		Aleman.push_back(new Unidad("Aleman", false));
+	}
 }
 
-int getConsoleWidth() {
-	CONSOLE_SCREEN_BUFFER_INFO csbi;
-	GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);
-	return csbi.srWindow.Right - csbi.srWindow.Left + 1;
+Pila<string> historial_ventanas;
+
+void menu(string ventana) {
+	system("cls"); // Limpia la consola
+
+	// Obtenemos el tamaño de la pantalla una sola vez
+	int ancho = getConsoleWidth();
+	int alto = getConsoleHeight();
+
+	// Definimos las proporciones base para ubicar el bloque de texto
+	float propX = 0.35f; // Mueve el bloque horizontalmente (35% de la pantalla)
+	float propY = 0.35f; // Mueve el bloque verticalmente (35% de la pantalla)
+
+	escribirEnPantalla("- - - - - - - - MENU DE OPCIONES - - - - - - - -", ancho, alto, propX, propY, 0, colorAmarillo);
+
+	if (ventana == "v_main") {
+		escribirEnPantalla("Bienvenido(a), selecciona una opcion con el teclado para comenzar:", ancho, alto, propX - 0.05f, propY, 2);
+		escribirEnPantalla("[1] Aprender un idioma", ancho, alto, propX, propY, 4);
+		escribirEnPantalla("[0] Salir", ancho, alto, propX, propY, 5);
+	}
+	else if (ventana == "v_idioma") {
+		escribirEnPantalla("Selecciona el idioma a aprender:", ancho, alto, propX, propY, 2);
+		escribirEnPantalla("[1] Ingles", ancho, alto, propX, propY, 4);
+		escribirEnPantalla("[2] Aleman", ancho, alto, propX, propY, 5);
+		escribirEnPantalla("Presiona ESPACIO para regresar.", ancho, alto, propX, propY, 7, colorPlomo);
+	}
+	else if (ventana == "v_unidad") {
+		escribirEnPantalla("Selecciona la unidad a aprender:", ancho, alto, propX, propY, 2);
+		escribirEnPantalla("[1] Unidad 1", ancho, alto, propX, propY, 4);
+		escribirEnPantalla("[2] Unidad 2", ancho, alto, propX, propY, 5);
+		escribirEnPantalla("Presiona ESPACIO para regresar.", ancho, alto, propX, propY, 7, colorPlomo);
+	}
+	else if (ventana == "v_leccion") {
+		escribirEnPantalla("Selecciona la leccion a aprender:", ancho, alto, propX, propY, 2);
+		escribirEnPantalla("[1] Leccion 1", ancho, alto, propX, propY, 4);
+		escribirEnPantalla("[2] Leccion 2", ancho, alto, propX, propY, 5);
+		escribirEnPantalla("Presiona ESPACIO para regresar.", ancho, alto, propX, propY, 7, colorPlomo);
+	}
+}
+void APRENDER_IDIOMA() {
+	string ventana_actual = "v_main";
+	string idioma_actual = " ";
+	int unidad_actual = 0;
+
+	// Obtenemos el tamaño para la interfaz visual
+	int ancho = getConsoleWidth();
+	int alto = getConsoleHeight();
+	float propX = 0.35f;
+	float propY = 0.35f;
+
+	char op;
+
+	do {
+		menu(ventana_actual);
+		op = _getch();
+
+		// ==================== LÓGICA DE NAVEGACIÓN Y VALIDACIONES ====================
+		if (ventana_actual == "v_main") {
+			if (op == '1') {
+				historial_ventanas.push(ventana_actual);
+				ventana_actual = "v_idioma";
+			}
+		}
+		else if (ventana_actual == "v_idioma") {
+			if (op == '1') {
+				// VALIDACIÓN: ¿Tiene el curso de Inglés activo?
+				if (PERSONA_actual->getInglesActivo_o_no()) {
+					historial_ventanas.push(ventana_actual);
+					ventana_actual = "v_unidad";
+					idioma_actual = "Ingles";
+				}
+				else {
+					escribirEnPantalla("[!] No estas inscrito en el curso de Ingles.", ancho, alto, propX, propY, 10, colorRojo);
+					Sleep(1500);
+				}
+			}
+			else if (op == '2') {
+				// VALIDACIÓN: ¿Tiene el curso de Alemán activo?
+				if (PERSONA_actual->getAlemanActivo_o_no()) {
+					historial_ventanas.push(ventana_actual);
+					ventana_actual = "v_unidad";
+					idioma_actual = "Aleman";
+				}
+				else {
+					escribirEnPantalla("[!] No estas inscrito en el curso de Aleman.", ancho, alto, propX, propY, 10, colorRojo);
+					Sleep(1500);
+				}
+			}
+		}
+		else if (ventana_actual == "v_unidad") {
+			int uni_num = (op == '1') ? 1 : ((op == '2') ? 2 : 0);
+			if (uni_num != 0) {
+				bool acceso_unidad = false;
+
+				// VALIDACIÓN: ¿Tiene la Unidad desbloqueada?
+				if (idioma_actual == "Ingles") acceso_unidad = PERSONA_actual->getUnidadInglesActivo_o_no(uni_num);
+				else if (idioma_actual == "Aleman") acceso_unidad = PERSONA_actual->getUnidadAlemanActivo_o_no(uni_num);
+
+				if (acceso_unidad) {
+					historial_ventanas.push(ventana_actual);
+					ventana_actual = "v_leccion";
+					unidad_actual = uni_num - 1; // Para cálculos de índice (0 o 1)
+				}
+				else {
+					escribirEnPantalla("[CANDADO] Unidad bloqueada. Completa la anterior primero.", ancho, alto, propX, propY, 10, colorAmarillo);
+					Sleep(1500);
+				}
+			}
+		}
+		else if (ventana_actual == "v_leccion") {
+			int lec_num = (op == '1') ? 1 : ((op == '2') ? 2 : 0);
+			if (lec_num != 0) {
+				bool acceso_leccion = false;
+
+				// VALIDACIÓN: ¿Tiene la Lección desbloqueada?
+				if (idioma_actual == "Ingles") acceso_leccion = PERSONA_actual->getLeccionInglesActivo_o_no(lec_num);
+				else if (idioma_actual == "Aleman") acceso_leccion = PERSONA_actual->getLeccionAlemanActivo_o_no(lec_num);
+
+				if (acceso_leccion) {
+
+					// ==================== SISTEMA DE ENERGÍA ====================
+					if (PERSONA_actual->getEnergia() < 8) {
+						escribirEnPantalla("[!] ENERGIA INSUFICIENTE. La leccion cuesta 8 y tienes " + to_string(PERSONA_actual->getEnergia()) + ".", ancho, alto, propX, propY, 10, colorRojo);
+						escribirEnPantalla("Visita la Tienda en el Menu Principal.", ancho, alto, propX, propY, 11, colorPlomo);
+						Sleep(2500);
+					}
+					else {
+						// 1. Descontar energía antes de entrar
+						PERSONA_actual->gastarEnergia(8);
+
+						// 2. Cargar el archivo correspondiente
+						int indice_global = (lec_num - 1) + (unidad_actual * unidades_por_idioma);
+						if (idioma_actual == "Ingles") leccion->cargar_leccion(indice_global, nombres_leccion_EN);
+						else leccion->cargar_leccion(indice_global, nombres_leccion_AL);
+
+						// 3. Ejecutar y recibir la experiencia
+						int exp_ganada = leccion->ejecutar_leccion();
+
+						// 4. Lógica post-lección (Recompensas y Desbloqueos)
+						if (exp_ganada >= 0) {
+							PERSONA_actual->setAgregarExperiencia(exp_ganada);
+							PERSONA_actual->setAgregarMonedaKiwi(5); // Recompensa de 5 kiwis
+
+							// PANTALLA DE VICTORIA REDISEÑADA
+							Console::Clear();
+							escribirCentrado("==============================================", ancho, alto, 0.4f, 0, colorVerde);
+							escribirCentrado("¡LECCION SUPERADA!", ancho, alto, 0.4f, 2, colorVerde + textoNegrita + textoParpadeo);
+							escribirCentrado("+ " + to_string(exp_ganada) + " EXP agregada a tu perfil.", ancho, alto, 0.4f, 4, colorVerdeAgua);
+							escribirCentrado("+ 5 KIWIS obtenidos.", ancho, alto, 0.4f, 5, colorAmarillo);
+							escribirCentrado("==============================================", ancho, alto, 0.4f, 7, colorVerde);
+
+							// LÓGICA DE PROGRESO (Desbloquear la siguiente y Medallas)
+							if (idioma_actual == "Ingles") {
+								if (unidad_actual == 0 && lec_num == 1) {
+									PERSONA_actual->setActivarLeccionInglesPorNumero(2); // Desbloquea U1-L2
+								}
+								else if (unidad_actual == 0 && lec_num == 2) {
+									PERSONA_actual->setActivarUnidadInglesPorNumero(2);  // Desbloquea U2 (Enciende Medalla 1)
+									PERSONA_actual->setDesactivarLeccionInglesPorNumero(2); // Bloquea la L2 para la nueva unidad
+								}
+								else if (unidad_actual == 1 && lec_num == 1) {
+									PERSONA_actual->setActivarLeccionInglesPorNumero(2); // Desbloquea U2-L2
+								}
+								else if (unidad_actual == 1 && lec_num == 2) {
+									PERSONA_actual->setCompletarCursoIngles(); // Completa el curso (Enciende Medalla 2)
+								}
+							}
+							else if (idioma_actual == "Aleman") {
+								if (unidad_actual == 0 && lec_num == 1) {
+									PERSONA_actual->setActivarLeccionAlemanPorNumero(2);
+								}
+								else if (unidad_actual == 0 && lec_num == 2) {
+									PERSONA_actual->setActivarUnidadAlemanPorNumero(2);
+									PERSONA_actual->setDesactivarLeccionAlemanPorNumero(2);
+								}
+								else if (unidad_actual == 1 && lec_num == 1) {
+									PERSONA_actual->setActivarLeccionAlemanPorNumero(2);
+								}
+								else if (unidad_actual == 1 && lec_num == 2) {
+									PERSONA_actual->setCompletarCursoAleman();
+								}
+							}
+
+							// Acomodamos el cursor al centro para que el "Presione una tecla" de system("pause") se vea ordenado
+							gotoxy(ancho / 2 - 15, alto * 0.4f + 9);
+							system("pause");
+						}
+					}
+				}
+				else {
+					escribirEnPantalla("[CANDADO] No tienes acceso a esta leccion aun.", ancho, alto, propX, propY, 10, colorAmarillo);
+					Sleep(1500);
+				}
+			}
+		}
+
+		// LÓGICA PARA REGRESAR CON SPACEBAR 
+		if (op == ' ' && ventana_actual != "v_main") {
+			if (!historial_ventanas.isEmpty()) {
+				ventana_actual = historial_ventanas.top();
+				historial_ventanas.pop();
+			}
+		}
+
+	} while (op != '0' || ventana_actual != "v_main");
 }
 
-int getConsoleHeight() {
-	CONSOLE_SCREEN_BUFFER_INFO csbi;
-	GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);
-	return csbi.srWindow.Bottom - csbi.srWindow.Top + 1;
+//main.cpp======================================================================000
+
+const string ARCHIVO_PERSONAS = "Personas.txt";
+
+void guardarPersonas() {
+	GestorArchivoService gestor;
+	vector<string> lineasGuardar;
+
+	// Recorremos la lista usando tu Iterador
+	for (auto persona : PERSONAS_lista) {
+		lineasGuardar.push_back(persona->serializar());
+	}
+
+	gestor.guardarLineas(ARCHIVO_PERSONAS, { lineasGuardar }, '\n');
 }
 
-void escribirCentrado(string texto, int anchoPantalla, int altoPantalla,float proporcionY, int ajusteY = 0) {
-	
+void cargarPersonas() {
+	GestorArchivoService gestor;
 
-	// Centramos perfectamente restando la mitad de la longitud del texto
-	int posX = (anchoPantalla / 2) - (texto.length() / 2);
-	int posY = altoPantalla * proporcionY + ajusteY;
+	if (gestor.archivoExiste(ARCHIVO_PERSONAS)) {
+		// Leemos todas las líneas separadas por el delimitador '|'
+		vector<vector<string>> datosArchivo = gestor.leerLineasString(ARCHIVO_PERSONAS, '|');
 
-	gotoxy(posX, posY);
-	cout << texto;
+		for (vector<string> fila : datosArchivo) {
+			Persona* nuevaPersona = new Persona();
+			nuevaPersona->deserializar(fila);
+			PERSONAS_lista.agregaFinal(nuevaPersona);
+		}
+	}
 }
 
-void escribirEnPantalla(string texto, int anchoPantalla, int altoPantalla, float proporcionX, float proporcionY, int ajusteY = 0) {
-	
 
-	// Calculamos las posiciones usando la proporción de la pantalla
-	int posX = anchoPantalla * proporcionX;
-	int posY = altoPantalla * proporcionY + ajusteY;
-
-	gotoxy(posX, posY);
-	cout << texto;
-}
 // Función para configurar la consola antes de dibujar
 static void ConfigurarConsola() {
 	// 1. Obtener el manejador de la ventana de la consola
@@ -431,73 +1315,73 @@ static void ConfigurarConsola() {
 	SetConsoleMode(hOut, dwMode);
 }
 static void DibujarLogoInicial() {
-	cout << endl << "                                                                                                                                                                                              ";
-	cout << endl << "                                                                                                                                                                                              ";
-	cout << endl << "                                                                                                                                                                                              ";
-	cout << endl << "                                                                                                                                                                                              ";
-	cout << endl << "                                                                                                                                                                  %                           ";
-	cout << endl << "                                                                                                                                :-:.                        ==    .     @@:                   ";
-	cout << endl << "                                                                                                                   .+*########*******########**-        =*             @@@   @@               ";
-	cout << endl << "                                                                                                              +**##**-                        +*###*+     .    .-=-    @@   @@*               ";
-	cout << endl << "                                                                                                          **#**+         -+++++++++++++++=         =*****    ==:@@.=.   @   @@                ";
-	cout << endl << "                                                                                                       ****.      =++++++==------------===++++++=    ..=-=+* =-@@@-==           -@-           ";
-	cout << endl << "                                                                                                    ****     -++++==---------------------------==+-%=  +#* *  ==.:==                          ";
-	cout << endl << "                                                                                                 :***     ++++=-----------::..........:----------=:#%   .@   .= ..     @#                     ";
-	cout << endl << "                                                                                               +**+    +++=--====-----::. *@@@@@@@@@@@%...:-----===:.####-=*               @=@@@@@@           ";
-	cout << endl << "                                                                                             ***-   -*+==----=  =---::.@@@   -::--:::-- @@..::---  =------==+*-     @#     @%#####@           ";
-	cout << endl << "                                                                                           +**+   =+==-------====-::.@@  --======---===-- %@:::-====-----:--==.-*  @-      @@@@@@@@           ";
-	cout << endl << "                                                                                ++        *++   ++==-------------:.+@  -=====..-====-===:==.@@.:---=.*---*#:=+..++*.                          ";
-	cout << endl << "                                                                                        *+*   =+==----=++==-----::@@ -====:.=====--===-.=     @::----:**-- ==+.:=-==+   -@@@     -            ";
-	cout << endl << "                                                                                       *++   +==------=  ==-----::@ ==-==.-=     .=-...=  +@@  @.:-------==..+=--:=--:##    :   -==           ";
-	cout << endl << "                                                                                     =+*   ++=--------=   =----- @.:==-=.-=   @@   ==-:=. @@@  @  .     ..:- ---#-= # --   ***                ";
-	cout << endl << "                                                                          +         +++   +==---------=+=+=----:.@ ==--=.=.    @@@ .=: .- @@@@@@@@@@@@@@@@@@@=--..:.--:.=#  =+*               ";
-	cout << endl << "                                                                                   +++   +=--------------------:%@ =---=.-=  @@@@@  =.@@@                      @@@:.::-=-==   +*              ";
-	cout << endl << "                                                                                  +++   +=---=++=--------------:@@ =-=-==.=   @@@-  .@   :=@@@@#*-@@@@@@@@@@@@@@@@-@@@.::=+=   +*       +=:   ";
-	cout << endl << "                                                                                 +++   +=---=+..++=----------::.@@ -----=.==       =@@@#..  -@@@@ :....  ...-@@:. .  @@@:-=+=  .++      -=    ";
-	cout << endl << "                                                                                =++   +=-----.:-. =----------:@@.@*----===:.-=====:--:@@@@@@=-:%%.---:. @@=.- --- @@=. .:--==+  -++           ";
-	cout << endl << "                                                                                ++   +=-----+ . .+=-------::. @....@@@--:--==========--:-:--:--@@:::..@@=  ##@+#% : .@@ :----+.  +++          ";
-	cout << endl << "                                                                               ++   +=------=++++=------::.@@@@+@+....%@@@------:::::::::--=@@@..@  @=@--  ##--#  #  #+@ :---=+   ++          ";
-	cout << endl << "                                                                              =+*  ==---------------::.:-@@..@....##-......@@@@@@@@@@@@@@@#.....@@ @@   -@@@@--@@@@@-   @.:---=+   ++         ";
-	cout << endl << "                                                                              ++   +=--------==-::..--@@-..=:@@@+...:--==+.................-=:#.:@ @.####@ @@.-@@=-@@@@@@@.----+   ++.        ";
-	cout << endl << "                                                                             =+*  ==--------=:..-@@@@-...#=+@  -@@@+#-..::::-==+=+======:::::...%@:@ . ..@:@@  ##@-####. @ ----=+   ++        ";
-	cout << endl << "                                                                             ++   +=---------: @@.  ..-:#+@@ ------@@@@##*=....:::::::....-=*-@@@  @@@@##@-@@  ##@-...@@.@.-----+   ++        ";
-	cout << endl << "                                                                             ++   +-----------@:@-. @-:*-#@ -@.=----:--@@@@@@%#########@@@@@@.@-#@%@ - -==---------+%=  @-:-----=+  +++       ";
-	cout << endl << "                                                                            ==+  ==----------.@@-@.  ##.@@ -@ -==--=------:---+#%@%@%#-@.=-+..#@:@:@@ =@@  ##@-#.####@.+@ :------+   ++       ";
-	cout << endl << "                                                                            ++=  +=----------:.@@@@# @@-@. @ -======-==---------------:@.::::: @:@:-#@.@@  =#@-######@@@.:-------+   ++       ";
-	cout << endl << "                                                                            ++   +------------:.@@@%--. @#@ -=-======--:@%---===----=--@-:+@@@.@:@:---@@--@@@*:*-=+-@@ ::--------=-  ++       ";
-	cout << endl << "                                                                            ++   +-------------:...:::.:@ :-==-=-----:-@@:-==---=-==--:@%%#    @-@:=+---*@@@@..@@@@ .::--===-----==  ++-      ";
-	cout << endl << "                                                                            ++   +------=++=-------:: @@ ===--=-------@@:-=----=-------@   .:-.@@@:+++=--:::-*@...::---=++ +==---=+  ++=      ";
-	cout << endl << "                                                                            ++   +------=  =-------:#@ ------------:@@*--------=--===-:@@@@@@@@+@=:::::---*@@*.:-------=     =---=+  +==      ";
-	cout << endl << "                                                                            ++   +------=++=-------:@#----------:@@@:=--=-----==---==-%@:@-#@-@-@@@@@@@@@@  .::--------=++ +==---=+  ++:      ";
-	cout << endl << "                                                                            ++   +-----------------: @@@@@@@@@@@@::-------------------------:--@ ... .....:-----===------===-----+:  ++       ";
-	cout << endl << "                                                                            +=+  +=-----------------::. . @=:::--+=--------=-==------------%=#@ :--------------=+==+=------------+   ++       ";
-	cout << endl << "                                                                            ==+  ==------------=====-----:.@@---=+*@@#----------=-------%%--@@.:---------------=    =-----------=+  :++       ";
-	cout << endl << "                                                                             ++   +------------=   =------:. @@-----=%@@@@---------@@@#---@@..:---======-------=+-=+=-----------=+  +++       ";
-	cout << endl << "                                                                             ++:  +=-----------==++=--------:: @@@@@-*+++##==+%@@@*-:::@@@ .::---=--..:---------====------------+   ++        ";
-	cout << endl << "                                                                             .+#  :+--------------------=+==--::. %@--+++=--@:----:@@@@@ ::------=.#. %+-=---------------------=+  =+*        ";
-	cout << endl << "                                                                              *+   +=--------------------  #:----:.#@-:::-@@@@@@@@:::-@::--------=.@  .#-=---------------------+   ++         ";
-	cout << endl << "                                                                        .      ++   +----------=========*@@#=+++++--.@@@@@+------@@@@#---=++++++++-*@@%-=++++=======----------=+  =+*         ";
-	cout << endl << "                                                                               @=+  +=---------.   .:::: @: :.    .: -@ @.   .:. -@.@    .:.      :..# --:::::::    ---------=+   ++          ";
-	cout << endl << "                                                                                ++   -----***#+==#.      @@   . .:    @.@@@@-    .@.@@@@        .   @@.          #+*%####*=---   *++          ";
-	cout << endl << "                                                                                -+* =#++-=*   #++%%@%@=.            @@.......@@ @@.......@@                 -%@###@......-#*=*@ -=+           ";
-	cout << endl << "                                                                                 =#+=---+@   **@:  :-++****#@@+@@@@@##@@@@@@@%%%%@@@@@@@@##@@@@@@@@@-=@**#%%#*==%..........*--+*#@            ";
-	cout << endl << "                                                                                  ==-=-=+          +@   %@#=-::::::::::::::::::::::::::::::::::::::::-=+##...-*=:.:.@##%*.:.%=--*             ";
-	cout << endl << "                                                                                  =+--+@       =@%*%   -:  -+++@#+--=+*+-::==-==---=------=++=--=*%*+=#.......++-.:.#--=%.-.-=--*             ";
-	cout << endl << "                                                                                  *+-=#   -@   +--*-   @:  -#%   -*+@  %+@@==+**+---=*%@**% -#+-#...##.:.-@@@@@%%...*##*%.-.*=--*             ";
-	cout << endl << "                                                                                  -*=*-   =*   @=-=   %%-  =@    -+*   #   -#...*=--+-...@....#+%.:.*%.-.@+.....-@..........*=-+@             ";
-	cout << endl << "                                                                                   %=-=*#*+*:   #@   -==-  #     =@   -@   +*.=.#-=-=+.-.@ .:...@-:..@.:.%*- -.:.@%-..... #++--=-      :      ";
-	cout << endl << "                                                                                   -==---==+#  .+    %=#-     @  -   -#%   @=.-.#----%.-.@%.-.....::.@-...=@@@.:.:=*##%##*+---=@              ";
-	cout << endl << "                                                                                    ##+===--=##+-*  %+-+-    @*     %#*=   @-.-.#--=:@.-.#@.-.@...-:.-##........-**+*+*=-====+#               ";
-	cout << endl << "                                                                                     .@+---=*  %*%%@#==+=   #+#    -+=*-   %-.-.@###+@.-.@*.:.%+%..:..*+#%%-=@%%##- =  +=-=+*@                ";
-	cout << endl << "                                                                                       =++-* - @ @ - %**#*#+=-%-  -#=--   -*-.-:.....@.:.++-...++*#..++-=++#**-== % *:  ==+@                  ";
-	cout << endl << "                                                                                         *%*###--@-      -%%%##*##*=--+@ -@*@........*-..@=#@@%*--=***-++*.- @@   -@#**##%                    ";
-	cout << endl << "                                                                                            -%*+=-=# = +#   -  *--*=+#*#%#+==***+*+*+=+#*+++=+ ###-@- +*    .  -=*=++#%.                      ";
-	cout << endl << "                                                                                               .@**#***+=@ - @ -  *% %  ---* %=@#@@%@#@ =--  % -- @@ : #+-@##*++*##@                          ";
-	cout << endl << "                                                                                                   -*##*++=*=*=#  #* - %  @ @ @   -  :   *@  *      =#%+==+*##%@                              ";
-	cout << endl << "                                                                                                        -%%*##+**+==+*++*-#:  @:%:- # - .%#=#+*##*++++**#@-                                   ";
-	cout << endl << "                                                                                                              .+@######*#+++*++==+******=-++#**###%@-                                         ";
-	cout << endl << "                                                                                                                        :-@%#+*#****++*%@@-.                                                  ";
-	cout << endl << "                                                                                                                                                                                              ";
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                                                                                                               "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                                                                                                               "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                                                                                                               "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                                                                                                               "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                                                                                   %                           "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                                                 :-:.                        ==    .     @@:                   "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                                    .+*########*******########**-        =*             @@@   @@               "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                               +**##**-                        +*###*+     .    .-=-    @@   @@*               "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                           **#**+         -+++++++++++++++=         =*****    ==:@@.=.   @   @@                "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                        ****.      =++++++==------------===++++++=    ..=-=+* =-@@@-==           -@-           "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                     ****     -++++==---------------------------==+-%=  +#* *  ==.:==                          "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                  :***     ++++=-----------::..........:----------=:#%   .@   .= ..     @#                     "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                +**+    +++=--====-----::. *@@@@@@@@@@@%...:-----===:.####-=*               @=@@@@@@           "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                              ***-   -*+==----=  =---::.@@@   -::--:::-- @@..::---  =------==+*-     @#     @%#####@           "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                            +**+   =+==-------====-::.@@  --======---===-- %@:::-====-----:--==.-*  @-      @@@@@@@@           "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                 ++        *++   ++==-------------:.+@  -=====..-====-===:==.@@.:---=.*---*#:=+..++*.                          "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                         *+*   =+==----=++==-----::@@ -====:.=====--===-.=     @::----:**-- ==+.:=-==+   -@@@     -            "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                        *++   +==------=  ==-----::@ ==-==.-=     .=-...=  +@@  @.:-------==..+=--:=--:##    :   -==           "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                      =+*   ++=--------=   =----- @.:==-=.-=   @@   ==-:=. @@@  @  .     ..:- ---#-= # --   ***                "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                           +         +++   +==---------=+=+=----:.@ ==--=.=.    @@@ .=: .- @@@@@@@@@@@@@@@@@@@=--..:.--:.=#  =+*               "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                    +++   +=--------------------:%@ =---=.-=  @@@@@  =.@@@                      @@@:.::-=-==   +*              "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                   +++   +=---=++=--------------:@@ =-=-==.=   @@@-  .@   :=@@@@#*-@@@@@@@@@@@@@@@@-@@@.::=+=   +*       +=:   "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                  +++   +=---=+..++=----------::.@@ -----=.==       =@@@#..  -@@@@ :....  ...-@@:. .  @@@:-=+=  .++      -=    "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                 =++   +=-----.:-. =----------:@@.@*----===:.-=====:--:@@@@@@=-:%%.---:. @@=.- --- @@=. .:--==+  -++           "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                 ++   +=-----+ . .+=-------::. @....@@@--:--==========--:-:--:--@@:::..@@=  ##@+#% : .@@ :----+.  +++          "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                ++   +=------=++++=------::.@@@@+@+....%@@@------:::::::::--=@@@..@  @=@--  ##--#  #  #+@ :---=+   ++          "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                               =+*  ==---------------::.:-@@..@....##-......@@@@@@@@@@@@@@@#.....@@ @@   -@@@@--@@@@@-   @.:---=+   ++         "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                               ++   +=--------==-::..--@@-..=:@@@+...:--==+.................-=:#.:@ @.####@ @@.-@@=-@@@@@@@.----+   ++.        "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                              =+*  ==--------=:..-@@@@-...#=+@  -@@@+#-..::::-==+=+======:::::...%@:@ . ..@:@@  ##@-####. @ ----=+   ++        "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                              ++   +=---------: @@.  ..-:#+@@ ------@@@@##*=....:::::::....-=*-@@@  @@@@##@-@@  ##@-...@@.@.-----+   ++        "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                              ++   +-----------@:@-. @-:*-#@ -@.=----:--@@@@@@%#########@@@@@@.@-#@%@ - -==---------+%=  @-:-----=+  +++       "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                             ==+  ==----------.@@-@.  ##.@@ -@ -==--=------:---+#%@%@%#-@.=-+..#@:@:@@ =@@  ##@-#.####@.+@ :------+   ++       "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                             ++=  +=----------:.@@@@# @@-@. @ -======-==---------------:@.::::: @:@:-#@.@@  =#@-######@@@.:-------+   ++       "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                             ++   +------------:.@@@%--. @#@ -=-======--:@%---===----=--@-:+@@@.@:@:---@@--@@@*:*-=+-@@ ::--------=-  ++       "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                             ++   +-------------:...:::.:@ :-==-=-----:-@@:-==---=-==--:@%%#    @-@:=+---*@@@@..@@@@ .::--===-----==  ++-      "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                             ++   +------=++=-------:: @@ ===--=-------@@:-=----=-------@   .:-.@@@:+++=--:::-*@...::---=++ +==---=+  ++=      "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                             ++   +------=  =-------:#@ ------------:@@*--------=--===-:@@@@@@@@+@=:::::---*@@*.:-------=     =---=+  +==      "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                             ++   +------=++=-------:@#----------:@@@:=--=-----==---==-%@:@-#@-@-@@@@@@@@@@  .::--------=++ +==---=+  ++:      "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                             ++   +-----------------: @@@@@@@@@@@@::-------------------------:--@ ... .....:-----===------===-----+:  ++       "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                             +=+  +=-----------------::. . @=:::--+=--------=-==------------%=#@ :--------------=+==+=------------+   ++       "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                             ==+  ==------------=====-----:.@@---=+*@@#----------=-------%%--@@.:---------------=    =-----------=+  :++       "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                              ++   +------------=   =------:. @@-----=%@@@@---------@@@#---@@..:---======-------=+-=+=-----------=+  +++       "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                              ++:  +=-----------==++=--------:: @@@@@-*+++##==+%@@@*-:::@@@ .::---=--..:---------====------------+   ++        "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                              .+#  :+--------------------=+==--::. %@--+++=--@:----:@@@@@ ::------=.#. %+-=---------------------=+  =+*        "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                               *+   +=--------------------  #:----:.#@-:::-@@@@@@@@:::-@::--------=.@  .#-=---------------------+   ++         "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                         .      ++   +----------=========*@@#=+++++--.@@@@@+------@@@@#---=++++++++-*@@%-=++++=======----------=+  =+*         "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                @=+  +=---------.   .:::: @: :.    .: -@ @.   .:. -@.@    .:.      :..# --:::::::    ---------=+   ++          "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                 ++   -----***#+==#.      @@   . .:    @.@@@@-    .@.@@@@        .   @@.          #+*%####*=---   *++          "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                 -+* =#++-=*   #++%%@%@=.            @@.......@@ @@.......@@                 -%@###@.    .-#*=*@ -=+           "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                  =#+=---+@   **@:  :-++****#@@+@@@@@##@@@@@@@%%%%@@@@@@@@##@@@@@@@@@-=@**#%%#*==%.        .*--+*#@            "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                   ==-=-=+          +@   %@#=-::::::::::::::::::::::::::::::::::::::::-=+##.  -*=:   @##%*  .%=--*             "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                   =+--+@       =@%*%   -:  -+++@#+--=+*+-::==-==---=------=++=--=*%*+=#.     .++-.  #--=%  .-=--*             "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                   *+-=#   -@   +--*-   @:  -#%   -*+@  %+@@==+**+---=*%@**% -#+-#   ##.  -@@@@@%%.  *##*%  .*=--*             "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                   -*=*-   =*   @=-=   %%-  =@    -+*   #   -#   *=--+-   @.   #+%.  *%   @+     -@.        .*=-+@             "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                    %=-=*#*+*:   #@   -==-  #     =@   -@   +*   #-=-=+   @      @-  .@   %*- -  .@%-..... #++--=-      :      "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                    -==---==+#  .+    %=#-     @  -   -#%   @=   #----%   @%   .     .@-   =@@@   :=*##%##*+---=@              "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                     ##+===--=##+-*  %+-+-    @*     %#*=   @-   #--=:@   #@   @.    .-##.      .-**+*+*=-====+#               "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                      .@+---=*  %*%%@#==+=   #+#    -+=*-   %-   @###+@   @*  .%+%.   .*+#%%-=@%%##- =  +=-=+*@                "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                        =++-* - @ @ - %**#*#+=-%-  -#=--   -*-        @   ++  ..++*#..++-=++#**-== % *:  ==+@                  "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                          *%*###--@-      -%%%##*##*=--+@ -@*@........*-..@=#@@%*--=***-++*.- @@   -@#**##%                    "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                             -%*+=-=# = +#   -  *--*=+#*#%#+==***+*+*+=+#*+++=+ ###-@- +*    .  -=*=++#%.                      "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                .@**#***+=@ - @ -  *% %  ---* %=@#@@%@#@ =--  % -- @@ : #+-@##*++*##@                          "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                    -*##*++=*=*=#  #* - %  @ @ @   -  :   *@  *      =#%+==+*##%@                              "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                         -%%*##+**+==+*++*-#:  @:%:- # - .%#=#+*##*++++**#@-                                   "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                               .+@######*#+++*++==+******=-++#**###%@-                                         "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                                         :-@%#+*#****++*%@@-.                                                  "<<colorReset;
+	cout << endl <<colorVerdeAgua<< textoParpadeo << "                                                                                                                                                                               "<<colorReset;
 }
 
 
@@ -543,10 +1427,11 @@ void menuInicial(int& opcion) {
 		}
 		};
 
-	dibujarArteASCII(INICIAR_SESION, colorVerde, 0, -10);
+	dibujarArteASCII(INICIAR_SESION, colorVerde + textoParpadeo, 0, -10);
 	dibujarArteASCII(REGISTRARSE, "", 0, 0);
 	dibujarArteASCII(SALIR, "", 0, 10);
-
+	
+	
 	while (true)
 	{
 		if (_kbhit())
@@ -586,24 +1471,10 @@ void menuInicial(int& opcion) {
 					}
 				}
 
-				if (indiceSeleccion == 1)
-				{
-					dibujarArteASCII(INICIAR_SESION, colorVerde, 0, -10);
-					dibujarArteASCII(REGISTRARSE, "", 0, 0);
-					dibujarArteASCII(SALIR, "", 0, 10);
-				}
-				else if (indiceSeleccion == 2)
-				{
-					dibujarArteASCII(INICIAR_SESION, "", 0, -10);
-					dibujarArteASCII(REGISTRARSE, colorVerde, 0, 0);
-					dibujarArteASCII(SALIR, "", 0, 10);
-				}
-				else if (indiceSeleccion == 3)
-				{
-					dibujarArteASCII(INICIAR_SESION, "", 0, -10);
-					dibujarArteASCII(REGISTRARSE, "", 0, 0);
-					dibujarArteASCII(SALIR, colorVerde, 0, 10);
-				}
+				dibujarArteASCII(INICIAR_SESION, [&]() {return (indiceSeleccion == 1) ? colorVerde + textoParpadeo: ""; }(), 0, -10);
+				dibujarArteASCII(REGISTRARSE, [&]() {return (indiceSeleccion == 2) ? colorVerde + textoParpadeo: ""; }(), 0, 0);
+				dibujarArteASCII(SALIR, [&]() {return (indiceSeleccion == 3) ? colorVerde + textoParpadeo: ""; }(), 0, 10);
+				
 
 
 			}
@@ -621,19 +1492,22 @@ void menuInicial(int& opcion) {
 				}
 			}
 		}
+		
 	}
 
 }
 
 bool iniciar_sesion() {
+	float proporcionY = 0.4f; // Proporción vertical para el primer texto
+	float proposicionX = 0.45f;
 	// 1. Calculas el tamaño UNA SOLA VEZ al entrar a la pantalla
 	int anchoPantalla = getConsoleWidth();
 	int altoPantalla = getConsoleHeight();
 	do {
 		Console::Clear();
-		escribirEnPantalla("INGRESE SU NOMBRE DE USUARIO: ", anchoPantalla, altoPantalla,0.45f, 0.1,0);
+		escribirEnPantalla("INGRESE SU NOMBRE DE USUARIO: ", anchoPantalla, altoPantalla, proposicionX, proporcionY,0);
 		string usuario;
-		cin >> usuario;
+		getline(cin >> ws, usuario);
 
 		// 1. Guardamos el puntero al puntero sin desreferenciar aún
 		Persona** resultadoBusqueda = PERSONAS_lista.buscar([&](Persona* persona) {
@@ -645,40 +1519,36 @@ bool iniciar_sesion() {
 			Persona* temp = *resultadoBusqueda; // Ahora sí es seguro extraer a la Persona
 
 			while (true) {
-				escribirEnPantalla("INGRESE SU CONTRASENA: ", anchoPantalla, altoPantalla, 0.45f, 0.1f, 1);
+				escribirEnPantalla("INGRESE SU CONTRASENA: ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 1);
 				string contrasena;
-				cin >> contrasena;
+				getline(cin >> ws, contrasena);
 				if (temp->getContrasena() == contrasena) {
 					PERSONA_actual = temp; // Asignamos la Persona encontrada a la variable global
 					return true; // Éxito
 				}
 				else {
-					escribirEnPantalla("Contraseña incorrecta.", anchoPantalla, altoPantalla, 0.45f, 0.1f, 2);
-					escribirEnPantalla("[1]Inténtalo de nuevo.", anchoPantalla, altoPantalla, 0.45f, 0.1f, 3);
-					escribirEnPantalla("[0]SALIR.", anchoPantalla, altoPantalla, 0.45f, 0.1f, 4);
+					escribirEnPantalla("Contraseña incorrecta.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2);
+					escribirEnPantalla("[1]Inténtalo de nuevo.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
+					escribirEnPantalla("[0]SALIR.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 4);
 					
 					if (_getch() == '0') return false;
 					else
 					{
-						escribirEnPantalla("                       ", anchoPantalla, altoPantalla, 0.45f, 0.1f, 2);
-						escribirEnPantalla("                        ", anchoPantalla, altoPantalla, 0.45f, 0.1f, 3);
-						escribirEnPantalla("          ", anchoPantalla, altoPantalla, 0.45f, 0.1f, 4);
+
+						Console::Clear();
+						escribirEnPantalla("INGRESE SU NOMBRE DE USUARIO: " + usuario, anchoPantalla, altoPantalla, proposicionX, proporcionY, 0);
+						
 					}
 				}
 			}
 		}
 		else {
-			escribirEnPantalla("Usuario no encontrado.", anchoPantalla, altoPantalla, 0.45f, 0.1f, 1);
-			escribirEnPantalla("[1]Inténtalo de nuevo.", anchoPantalla, altoPantalla, 0.45f, 0.1f, 2);
-			escribirEnPantalla("[0]SALIR.", anchoPantalla, altoPantalla, 0.45f, 0.1f, 3);
+			escribirEnPantalla("Usuario no encontrado.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 1);
+			escribirEnPantalla("[1]Inténtalo de nuevo.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2);
+			escribirEnPantalla("[0]SALIR.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
 			
 			if (_getch() == '0') return false;
-			else
-			{
-				escribirEnPantalla("                       ", anchoPantalla, altoPantalla, 0.45f, 0.1f, 1);
-				escribirEnPantalla("                       ", anchoPantalla, altoPantalla, 0.45f, 0.1f, 2);
-				escribirEnPantalla("           ", anchoPantalla, altoPantalla, 0.45f, 0.1f, 3);
-			}
+			
 		}
 	} while (true);
 }
@@ -686,26 +1556,27 @@ bool iniciar_sesion() {
 void inyectarUsuariosPruebsa() {
 
 	vector<string> usuariosBase = {
-				"NEYER",
-		"JUAN",
-		"MARIA",
-		"SATO",
-		"PEPE",
-		"ANITA",
-		"CARLOS",
-		"LAURA",
-		"JULIAN",
-		"SOFIA",
-		"MATHEO",
-		"ROBERTO"
+		"NEYER", "JUAN", "MARIA", "SATO", "PEPE", "ANITA",
+		"CARLOS", "LAURA", "JULIAN", "SOFIA", "MATHEO", "ROBERTO"
 	};
+
 	
-	for (uint i = 0; i < 10; i++)
+	std::random_device rd;
+	std::mt19937 generador(rd());
+	std::uniform_int_distribution<int> distribucionNombres(0, usuariosBase.size() - 1);
+	std::uniform_int_distribution<int> distribucionExp(10, 90);
+
+	for (uint i = 0; i < 20; i++)
 	{
 		
-
-		
-		Persona* nuevaPersona = new Persona(usuariosBase[(rand() % (usuariosBase.size() - 1 - 0 + 1))], "12345");
+		int indiceAleatorio = distribucionNombres(generador);
+		if (usuariosBase[indiceAleatorio].empty())
+		{
+			continue;
+		}
+		Persona* nuevaPersona = new Persona(usuariosBase[indiceAleatorio], "12345");
+		//cambiar usuarioBase
+		usuariosBase[indiceAleatorio] = "";
 
 		nuevaPersona->setActivarIngles();
 		nuevaPersona->setActivarUnidadInglesPorNumero(1);
@@ -713,7 +1584,9 @@ void inyectarUsuariosPruebsa() {
 		nuevaPersona->setActivarAleman();
 		nuevaPersona->setActivarUnidadAlemanPorNumero(1);
 		nuevaPersona->setActivarLeccionAlemanPorNumero(1);
-		nuevaPersona->setAgregarExperiencia(10*i);
+
+		// Le asignamos la experiencia aleatoria 
+		nuevaPersona->setAgregarExperiencia(distribucionExp(generador));
 
 		PERSONAS_lista.agregaFinal(nuevaPersona);
 	}
@@ -722,25 +1595,42 @@ void inyectarUsuariosPruebsa() {
 }
 
 bool registrarse() {
+
+	float proporcionY = 0.4f; // Proporción vertical para el primer texto
+	float proposicionX = 0.4f;
 	// 1. Calculas el tamaño UNA SOLA VEZ al entrar a la pantalla
 	int anchoPantalla = getConsoleWidth();
 	int altoPantalla = getConsoleHeight();
-	Console::Clear();
-	escribirCentrado("CREE SU NOMBRE DE USUARIO: ", anchoPantalla, altoPantalla, 0.1f,0);
 	string usuario;
-	getline(cin>>ws, usuario);
+	while (true)
+	{
+		Console::Clear();
+		escribirEnPantalla("CREE SU NOMBRE DE USUARIO: ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 0);
+		getline(cin >> ws, usuario);
+		if (PERSONAS_lista.buscar([usuario](Persona* p){ return p->getNombreUsuario() == usuario;}) != nullptr)
+		{
+			escribirEnPantalla("ESTE NOMBRE DE USUARIO YA ESTA EN USO", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2,colorRojo);
+			escribirEnPantalla("", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
+			system("pause");
+		}
+		else
+		{
+			break;
+		}
+	}
 	
-	escribirCentrado("CREE SU CONTRASEÑA: ", anchoPantalla, altoPantalla, 0.1f, 1);
+	
+	escribirEnPantalla("CREE SU CONTRASENA: ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 1);
 	string contrasena;
-	getline(cin>>ws,contrasena);
+	getline(cin >> ws, contrasena);
 	int opcion;
 	do
 	{
-		escribirCentrado("ELIJA EL IDIOMA QUE VA A APRENDER ", anchoPantalla, altoPantalla, 0.1f, 2);
-		escribirEnPantalla("[1] INGLES", anchoPantalla, altoPantalla,0.4f, 0.1f, 3);
-		escribirEnPantalla("[2] ALEMAN", anchoPantalla, altoPantalla, 0.4f, 0.1f, 4);
-		escribirEnPantalla("[3] INGLES Y ALEMAN ", anchoPantalla, altoPantalla, 0.4f, 0.1f, 5);
-		escribirEnPantalla("Opcion: ", anchoPantalla, altoPantalla, 0.4f, 0.1f, 6);
+		escribirEnPantalla("ELIJA EL IDIOMA QUE VA A APRENDER ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2);
+		escribirEnPantalla("[1] INGLES", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
+		escribirEnPantalla("[2] ALEMAN", anchoPantalla, altoPantalla, proposicionX, proporcionY, 4);
+		escribirEnPantalla("[3] INGLES Y ALEMAN ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 5);
+		escribirEnPantalla("Opcion: ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 6);
 		cin >> opcion;
 	} while (opcion < 1 || opcion >3);
 	
@@ -767,10 +1657,10 @@ bool registrarse() {
 		nuevaPersona->setActivarLeccionAlemanPorNumero(1);
 	}
 	PERSONAS_lista.agregaFinal(nuevaPersona);
-	escribirCentrado("¡Registro exitoso! ", anchoPantalla, altoPantalla, 0.1f, 7);
-	escribirCentrado(usuario + " Por tu registro ganaste 5 monedas kiwis!!", anchoPantalla, altoPantalla, 0.1f, 8);
-	escribirCentrado(" Lo necesitarás luego", anchoPantalla, altoPantalla, 0.1f, 9);
-	escribirCentrado(" ", anchoPantalla, altoPantalla, 0.1f, 10);
+	escribirEnPantalla("Registro exitoso!!! ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 7,colorVerde);
+	escribirEnPantalla(usuario + " Por tu registro ganaste 5 monedas kiwis!!", anchoPantalla, altoPantalla, proposicionX, proporcionY, 8);
+	escribirEnPantalla(" Lo necesitaras luego", anchoPantalla, altoPantalla, proposicionX, proporcionY, 9);
+	escribirEnPantalla(" ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 10);
 	system("pause");
 	PERSONA_actual = nuevaPersona; // Iniciamos sesión automáticamente con el nuevo usuario
 	return true; // Simulamos que el registro fue exitoso
@@ -841,6 +1731,21 @@ void menu_Principal() {
 	USUARIO.push_back("| " + nombreUsuario + " |");
 	USUARIO.push_back(marco);
 
+
+	
+	vector<string> TIENDA_Energia_Item = {
+						"=====================================================================",
+						"||        |                                                         ||",
+						"||      \\ | /     ___ _     ___ __  __ ___ _____  _    ____   ___   ||",
+						"||       \\*/     |_ _| |   |_ _|  \\/  |_ _|_   _|/ \\  |  _ \\ / _ \\  ||",
+						"||    --**O**--   | || |    | || |\\/| || |  | | / _ \\ | | | | | | | ||",
+						"||       /*\\      | || |___ | || |  | || |  | |/ ___ \\| |_| | |_| | ||",
+						"||      / | \\    |___|_____|___|_|  |_|___| |_/_/   \\_\\____/ \\___/  ||",
+						"||        |	                                                     ||",
+						"||                  [8] PARA COMPRAR       {10 KIWIS}                     ||",
+						"====================================================================="
+
+	};
 	//lambdas para dibujar el arte ascii, calcular origen y devolver vector con marco
 	auto dibujarArteASCII = [&](const vector<string>& arte, string color, int offsetX, int offsetY) {
 		for (size_t i = 0; i < arte.size(); i++)
@@ -900,7 +1805,7 @@ void menu_Principal() {
 		};
 
 		dibujarArteASCII(Energia_user, colorVerde, 0, -18 * alto / 40);
-		dibujarArteASCII(energia_cantidad_marco, colorVerde, 2 * ancho / 40, -18 * alto / 40);
+		dibujarArteASCII(energia_cantidad_marco, colorVerde, 3 * ancho / 40, -18 * alto / 40);
 
 		
 		if (_kbhit())
@@ -949,6 +1854,45 @@ void menu_Principal() {
 						PERSONAS_lista.ordenar([](Persona* a, Persona* b) {
 							return a->getExperiencia() < b->getExperiencia(); // Cambia el < para invertir orden
 							});
+
+						bool dentroDelTop = false;
+
+						// 1. Mostrar el TOP 5
+						// Agregamos la validación i < PERSONAS_lista.longitud() por si hay menos de 5 personas registradas
+						for (uint i = 0; i < 5 && i < PERSONAS_lista.longitud(); i++)
+						{
+							Persona** temp = PERSONAS_lista.obtenerPos(i);
+							if (temp != nullptr)
+							{
+								Persona* actual = *temp;
+
+								// ¡Truco Pro! Comparamos directamente los punteros en lugar de los strings
+								if (actual == PERSONA_actual)
+								{
+									dentroDelTop = true;
+								}
+
+								escribirEnPantalla("TOP <[ " + to_string(i + 1) + " ]> : " + actual->getNombreUsuario(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 0,colorVerdeAgua);
+								escribirEnPantalla("EXP : " + to_string(actual->getExperiencia()), ancho, alto, 0.45f, i * 0.1f + 0.25f, 1, colorVerdeAgua);
+								escribirEnPantalla("IDIOMA: " + actual->getIdiomas(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 2, colorVerdeAgua);
+							}
+						}
+
+						// 2. Si no está en el Top 5, lo mostramos abajo
+						if (!dentroDelTop && PERSONA_actual != nullptr)
+						{
+							int miPuesto = PERSONAS_lista.obtenerPuesto(PERSONA_actual);
+
+							if (miPuesto != -1) {
+								// Dibujamos un separador para que se note que saltamos lugares en el ranking
+								escribirEnPantalla("-------------------------------------------------", ancho, alto, 0.40f, 5 * 0.1f + 0.25f, 0,colorAmarillo);
+
+								// Dibujamos la posición actual del usuario (usamos el índice 6 para bajar más en la Y)
+								escribirEnPantalla("TU PUESTO <[ " + to_string(miPuesto) + " ]> : " + PERSONA_actual->getNombreUsuario(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 0);
+								escribirEnPantalla("EXP : " + to_string(PERSONA_actual->getExperiencia()), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 1);
+								escribirEnPantalla("IDIOMA: " + PERSONA_actual->getIdiomas(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 2);
+							}
+						}
 					}
 					
 					
@@ -959,89 +1903,48 @@ void menu_Principal() {
 					break;
 					//salir
 				}
+				else if (tecla == '8' && indiceSeleccionado == 3)
+				{
+					if (PERSONA_actual->getMonedaKiwi() >= 10) // precio de kiwis
+					{
+						PERSONA_actual->setEnergiaInfinita();
+					}else{
+						escribirEnPantalla("No tienes suficientes KIWIS.", ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 0,colorRojo);
+					}
+				}
+				else if (tecla=='2' && indiceSeleccionado==1)
+				{
+					APRENDER_IDIOMA();
+					Console::Clear();
+				}
 			}
 		}
 		// pantalla funcionamiento pestañas
 		if (indiceSeleccionado == 1)
 		{
-			
+			escribirCentrado("Bienvenido a la seccion de APRENDER!", ancho, alto, 0.5f, 0, colorVerde);
+			escribirCentrado("[2] Para empezar", ancho, alto, 0.5f, 1, colorVerde);
 		}
 		else if (indiceSeleccionado == 2)
 		{
 			
 			
 
-			dibujarArteASCII(RANKING_TOP_5, colorVerde, 0, -14 * alto / 40);
+			dibujarArteASCII(RANKING_TOP_5, colorAmarillo, 0, -14 * alto / 40);
 
-			bool dentroDelTop = false;
-
-			// 1. Mostrar el TOP 5
-			// Agregamos la validación i < PERSONAS_lista.longitud() por si hay menos de 5 personas registradas
-			for (uint i = 0; i < 5 && i < PERSONAS_lista.longitud(); i++)
-			{
-				Persona** temp = PERSONAS_lista.obtenerPos(i);
-				if (temp != nullptr)
-				{
-					Persona* actual = *temp;
-
-					// ¡Truco Pro! Comparamos directamente los punteros en lugar de los strings
-					if (actual == PERSONA_actual)
-					{
-						dentroDelTop = true;
-					}
-
-					escribirEnPantalla("TOP <[ " + to_string(i + 1) + " ]> : " + actual->getNombreUsuario(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 0);
-					escribirEnPantalla("EXP : " + to_string(actual->getExperiencia()), ancho, alto, 0.45f, i * 0.1f + 0.25f, 1);
-					escribirEnPantalla("IDIOMA: " + actual->getIdiomas(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 2);
-				}
-			}
-
-			// 2. Si no está en el Top 5, lo mostramos abajo
-			if (!dentroDelTop && PERSONA_actual != nullptr)
-			{
-				int miPuesto = PERSONAS_lista.obtenerPuesto(PERSONA_actual);
-
-				if (miPuesto != -1) {
-					// Dibujamos un separador para que se note que saltamos lugares en el ranking
-					escribirEnPantalla("-------------------------------------------------", ancho, alto, 0.35f, 5 * 0.1f + 0.25f, 0);
-
-					// Dibujamos la posición actual del usuario (usamos el índice 6 para bajar más en la Y)
-					escribirEnPantalla("TU PUESTO <[ " + to_string(miPuesto) + " ]> : " + PERSONA_actual->getNombreUsuario(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 0);
-					escribirEnPantalla("EXP : " + to_string(PERSONA_actual->getExperiencia()), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 1);
-					escribirEnPantalla("IDIOMA: " + PERSONA_actual->getIdiomas(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 2);
-				}
-			}
+			
 
 
 
 		}
 		else if (indiceSeleccionado == 3)
 		{
+			
+			string cantidad_KIWIS = "KIWIS: "+ to_string(PERSONA_actual->getMonedaKiwi());
 			vector<string> KIWIS_user;
-			string cantidad_KIWIS = "KIWIS: 5";
-
 			devolverVectorConMarco(KIWIS_user, cantidad_KIWIS, "-", "| ", " |");
 			dibujarArteASCII(KIWIS_user, colorVerde, dibujarOrigenX(KIWIS_user) + 5, dibujarOrigenY(KIWIS_user) + 6);
 	
-			
-			
-
-
-			vector<string> TIENDA_Energia_Item = {
-						"=====================================================================",
-						"||        |                                                         ||",
-						"||      \\ | /     ___ _     ___ __  __ ___ _____  _    ____   ___   ||",
-						"||       \\*/     |_ _| |   |_ _|  \\/  |_ _|_   _|/ \\  |  _ \\ / _ \\  ||",
-						"||    --**O**--   | || |    | || |\\/| || |  | | / _ \\ | | | | | | | ||",
-						"||       /*\\      | || |___ | || |  | || |  | |/ ___ \\| |_| | |_| | ||",
-						"||      / | \\    |___|_____|___|_|  |_|___| |_/_/   \\_\\____/ \\___/  ||",
-						"||        |	                                                     ||",
-						"||                  [8] PARA COMPRAR                                ||",
-						"====================================================================="
-
-			};
-
-
 			dibujarArteASCII(TIENDA_Energia_Item, colorVerde, 0, 0);
 			
 
@@ -1053,32 +1956,43 @@ void menu_Principal() {
 			
 
 			vector<string> nombreUSUARIO;
-			string nombreUsuario = "USUARIO: ELEM NEYER MORALES PENADILLO PENADILLO PENADILLO"; // aqui se define el nobre de usuario
+			string nombreUsuario = "USUARIO: " + PERSONA_actual->getNombreUsuario(); // aqui se define el nobre de usuario
 			devolverVectorConMarco(nombreUSUARIO, nombreUsuario,"=", "|| "," ||");
 			
 			vector<string> idiomaUSUARIO;
-			string nombreIdioma = "IDIOMA: INGLES Y ALEMAN"; // aqui se define el nobre de usuario
+			string nombreIdioma = "IDIOMA: " + PERSONA_actual->getIdiomas(); // aqui se define el nobre de usuario
 			devolverVectorConMarco(idiomaUSUARIO, nombreIdioma, "=", "|| ", " ||");
 
 			vector<string> expUSUARIO;
-			string cantidadExp = "EXP: +100"; // aqui se define el nobre de usuario
+			string cantidadExp = "EXP: +"+ to_string(PERSONA_actual->getExperiencia()); // aqui se define el nobre de usuario
 			devolverVectorConMarco(expUSUARIO, cantidadExp, "=", "|| ", " ||");
 
-			vector<string> medallaUNIDAD1;
-			string medalla1U= "___/<^ MEDALLA U1 ^>\___"; // aqui se define el nobre de usuario
-			devolverVectorConMarco(medallaUNIDAD1, medalla1U, "~", "|| ", " ||");
+			vector<string> medallaUNIDAD1_igl;
+			string medalla1U_igl = "___/<^ MEDALLA U1 IGL ^>\\___"; 
+			devolverVectorConMarco(medallaUNIDAD1_igl, medalla1U_igl, "~", "|| ", " ||");
 			
-			vector<string> medallaUNIDAD2;
-			string medalla2U= "___/<^ MEDALLA U2 ^>\___"; // aqui se define el nobre de usuario
-			devolverVectorConMarco(medallaUNIDAD2, medalla2U, "~", "|| ", " ||");
+			vector<string> medallaUNIDAD2_igl;
+			string medalla2U_igl= "___/<^ MEDALLA U2 IGL ^>\\___"; 
+			devolverVectorConMarco(medallaUNIDAD2_igl, medalla2U_igl, "~", "|| ", " ||");
+
+			vector<string> medallaUNIDAD1_alem;
+			string medalla1U_alem = "___/<^ MEDALLA U1 ALEM ^>\\___"; 
+			devolverVectorConMarco(medallaUNIDAD1_alem, medalla1U_alem, "~", "|| ", " ||");
+			
+			vector<string> medallaUNIDAD2_alem;
+			string medalla2U_alem= "___/<^ MEDALLA U2 ALEM ^>\\___"; 
+			devolverVectorConMarco(medallaUNIDAD2_alem, medalla2U_alem, "~", "|| ", " ||");
 
 
 			dibujarArteASCII(nombreUSUARIO, colorVerde, 0, -5*alto/20);
 			dibujarArteASCII(idiomaUSUARIO, colorVerde, 0, -3 * alto / 20);
 			dibujarArteASCII(expUSUARIO, colorVerde, 0, 0);
 
-			dibujarArteASCII(medallaUNIDAD1, colorVerde, -3*ancho/40, 2 * alto / 20);
-			dibujarArteASCII(medallaUNIDAD2, colorVerde, 3 * ancho / 40, 2 * alto / 20);
+			dibujarArteASCII(medallaUNIDAD1_igl, []() {return PERSONA_actual->getMedallaU1INGLES() ? colorAzul : colorPlomo; }(), -3 * ancho / 40, 2 * alto / 20);
+			dibujarArteASCII(medallaUNIDAD2_igl, []() {return PERSONA_actual->getMedallaU2INGLES()? colorAzul:colorPlomo; }(), 3 * ancho / 40, 2 * alto / 20);
+
+			dibujarArteASCII(medallaUNIDAD1_alem, []() {return PERSONA_actual->getMedallaU1ALEMAN()? colorAzul:colorPlomo; }(), -3 * ancho / 40, 4 * alto / 20);
+			dibujarArteASCII(medallaUNIDAD2_alem, []() {return PERSONA_actual->getMedallaU2ALEMAN()? colorAzul:colorPlomo; }(), 3 * ancho / 40, 4 * alto / 20);
 
 
 			//PERFIL
@@ -1111,8 +2025,9 @@ void menu_Principal() {
 			{
 				opcionCerrar = _getch();
 				if (opcionCerrar == '1') {
-					// guardar progreso de usuario,
-
+					//GUARDAMOS EL PROGRESO AL CERRAR SESION 
+					guardarPersonas();
+					PERSONA_actual = nullptr; // Limpiamos la sesion actual
 					return;
 				}
 				else if (opcionCerrar == '2' || opcionCerrar == ESC)
@@ -1136,7 +2051,7 @@ void menu_Principal() {
 
 int main()
 {
-
+	
 	Console::CursorVisible = false;
 	// Llamar a la configuración ANTES de cualquier cout
 	ConfigurarConsola();
@@ -1144,11 +2059,14 @@ int main()
 
 	// Limpiar pantalla por si la reconfiguración dejó algún rastro
 	system("cls");
+	inicializar_unidades();
 	
-	inyectarUsuariosPruebsa();
-
+	cargarPersonas(); //desde txt, pero si no hay, inyectamos usuarios de prueba para no entrar con un usuario vacío
+	if (PERSONAS_lista.esVacia()) {
+		inyectarUsuariosPruebsa();
+	}
 	DibujarLogoInicial();
-	Sleep(3000);
+	Sleep(4000);
 	Console::Clear();
 
 	int opcion = -1;
@@ -1168,6 +2086,9 @@ int main()
 			break;
 		case 3:
 			Console::Clear();
+			escribirCentrado("Gracias por usar KiwiLingo!", getConsoleWidth(), getConsoleHeight(), 0.5f, 0, colorVerde);
+			escribirCentrado("Presiona cualquier tecla para continuar...", getConsoleWidth(), getConsoleHeight(), 0.5f, 1, colorPlomo);
+			system("pause>0");
 			exit(0);
 
 		}
@@ -1180,7 +2101,15 @@ int main()
 
 	}
 
-
+	//borrarr memoria de unidades
+	for (Unidad* unidad : Ingles) {
+		delete unidad;
+	}
+	Ingles.clear(); // Vaciamos el vector de punteros muertos
+	for (Unidad* unidad : Aleman) {
+		delete unidad;
+	}
+	Aleman.clear(); // Vaciamos el vector de punteros muertos
 
 	return 0;
 }

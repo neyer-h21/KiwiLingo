@@ -147,6 +147,17 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="AL_Leccion_1.1.txt" />
+    <Text Include="AL_Leccion_1.2.txt" />
+    <Text Include="AL_Leccion_2.1.txt" />
+    <Text Include="AL_Leccion_2.2.txt" />
+    <Text Include="EN_Leccion_1.1.txt" />
+    <Text Include="EN_Leccion_1.2.txt" />
+    <Text Include="EN_Leccion_2.1.txt" />
+    <Text Include="EN_Leccion_2.2.txt" />
+    <Text Include="Personas.txt" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
