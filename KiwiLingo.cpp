@@ -90,6 +90,10 @@ public:
 
 		ShowWindow(consoleWindow, SW_MAXIMIZE);
 		HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+
+		// ---> MAGIA AQUÍ: Forzamos la consola a leer caracteres especiales UTF-8 <---
+		SetConsoleOutputCP(CP_UTF8);
+
 		CONSOLE_FONT_INFOEX cfi = { 0 };
 		cfi.cbSize = sizeof(cfi);
 		cfi.nFont = 0;
