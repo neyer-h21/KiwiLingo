@@ -26,9 +26,9 @@ Para que el arte ASCII y los colores se visualicen correctamente en la consola, 
 ---
 
 ## 🎮 Cómo usar el programa (Manual de Usuario)
-
+![Registro](imagen/INICIO_LOGO.png)
 La navegación de KiwiLingo está diseñada para ser intuitiva y fluida. 
-
+![Menu](imagen/MENU_REGISTRO.png)
 ### 1. Navegación Básica
 * Usa las **Flechas del teclado (Izquierda `<-` y Derecha `->`)** o **(Arriba y Abajo)** para moverte entre las opciones de los menús.
 * Presiona **`ENTER`** para confirmar tu selección.
@@ -37,20 +37,34 @@ La navegación de KiwiLingo está diseñada para ser intuitiva y fluida.
 
 ### 2. Inicio de Sesión y Registro
 * Al iniciar, puedes registrar un usuario nuevo. Se te pedirá elegir qué idioma deseas aprender (Inglés, Alemán o Ambos).
-![Registro](imagen/MENU_REGISTRO.png)
+![CrearCuenta](imagen/CREAR CUENTA.png)
 * Si ya tienes una cuenta, simplemente ingresa tus credenciales. Los datos son validados desde el archivo `Personas.txt`.
+![IniciarSesion](imagen/INICIAR_SESION.png)
 * *Nota:* Si el archivo está vacío, el sistema inyectará automáticamente 50 usuarios de prueba para que puedas probar los filtros del Ranking.
 
 ### 3. El Menú Principal
 Una vez dentro, tendrás 5 pestañas principales:
 
 * 📖 **APRENDER:** El núcleo del juego. Navega por los niveles (Idioma -> Unidad -> Lección). Cada lección cuesta 8 de Energía. Responde con `a`, `b` o `c`. Los fallos se mandan a una ronda de repaso al final.
-* 🏆 **RANKING:** Mira el Top 5 de usuarios. 
+![Aprender](imagen/APRENDER.png)
+![eJERCICIO BIEN](imagen/EJERCICIO_GOOD.png)
+![EJERCICIO MAL](imagen/EJERCICIO_BAD.png)
+   * Cuando haces algun ejercicio mal, te sale al final de la lección el repaso de ese ejercicio.
+![REPASO](imagen/REPASO.png)
+* 🏆 **RANKING:** Mira el Top 5 de usuarios.
+  ![Aprender](imagen/RANKING.png)
     * Presiona `7` en esta pantalla para entrar a las **Listas Personalizadas**, donde podrás filtrar a los usuarios usando las flechas direccionales para paginar los resultados.
-* 🛒 **TIENDA:** Revisa tu saldo de Kiwis. Presiona la tecla `8` para comprar Energía Infinita por 10 Kiwis.
-* 👤 **PERFIL:** Visualiza tus estadísticas personales, tu experiencia total y las **Medallas** que has desbloqueado en tus cursos.
-* 🚪 **CERRAR SESIÓN:** Guarda tu progreso de forma segura y regresa a la pantalla de inicio.
+![lISTA](imagen/LISTAR_MENU.png)
+![LISTA ALEATORIO](imagen/LISTAR_ALEATORIO.png)
+![LISTA ORDEN ALFABETICO](imagen/LISTAR_ORDEN_ALF.png)
 
+* 🛒 **TIENDA:** Revisa tu saldo de Kiwis. Presiona la tecla `8` para comprar Energía Infinita por 10 Kiwis.
+![TIENDA](imagen/TIENDA.png)
+* 👤 **PERFIL:** Visualiza tus estadísticas personales, tu experiencia total y las **Medallas** que has desbloqueado en tus cursos.
+![PERFIL](imagen/PERFIL.png)
+* 🚪 **CERRAR SESIÓN:** Guarda tu progreso de forma segura y regresa a la pantalla de inicio.
+![CERRAR_SESION](imagen/CERRAR_SESION.png)
+![CERRAR_SESION](imagen/AGRADECIMIENTO_EXIT.png)
 ---
 
 ## 🧠 Arquitectura y Tecnología
