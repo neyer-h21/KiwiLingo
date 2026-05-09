@@ -11,6 +11,7 @@
 #include <functional> 
 #include <random>
 
+
 // Le decimos explícitamente a Visual Studio que enlace la librería de interfaz de usuario
 #pragma comment(lib, "user32.lib")
 
@@ -43,6 +44,7 @@ public:
 	static string textoNegrita ;
 	static string textoSubrayado ;
 	static string textoParpadeo ;
+	
 
 	// Estilos
 	static const string tNegrita;
@@ -124,7 +126,7 @@ public:
 			int posY = (alto / 2) - (arte.size() / 2) + i + offsetY;
 
 			gotoxy(posX, posY);
-			// Tip: Quitamos el \'endl\' al final. Con gotoxy no es necesario y puede romper el formato.
+			
 			cout << color << arte[i] << colorReset;
 		}
 	};
@@ -255,6 +257,34 @@ private:
 
 		// El último nodo que visitamos se convierte en el nuevo 'fin'
 		fin = actual;
+	}
+	// Funciones auxiliares para QuickSort
+	void quickSortAux(Nodo* low, Nodo* high, function<bool(T, T)> criterio) {
+		if (high != nullptr && low != high && low != high->sig) {
+			Nodo* p = particion(low, high, criterio);
+			quickSortAux(low, p->ant, criterio);
+			quickSortAux(p->sig, high, criterio);
+		}
+	}
+
+	Nodo* particion(Nodo* low, Nodo* high, function<bool(T, T)> criterio) {
+		T pivot = high->elemento;
+		Nodo* i = low->ant;
+
+		for (Nodo* j = low; j != high; j = j->sig) {
+			if (criterio(j->elemento, pivot)) {
+				i = (i == nullptr) ? low : i->sig;
+				// Intercambiamos la data
+				T temp = i->elemento;
+				i->elemento = j->elemento;
+				j->elemento = temp;
+			}
+		}
+		i = (i == nullptr) ? low : i->sig;
+		T temp = i->elemento;
+		i->elemento = high->elemento;
+		high->elemento = temp;
+		return i;
 	}
 public:
 	// 2. CONSTRUCTOR Y DESTRUCTOR
@@ -397,6 +427,42 @@ public:
 		reconstruirPunteros();
 	}
 
+	// ==========================================================
+	// ALGORITMO AVANZADO 2: QUICK SORT O(n log n) - Estudiante 2
+	// ==========================================================
+	void ordenarQuick(function<bool(T, T)> criterio) {
+		if (lon < 2) return;
+		quickSortAux(ini, fin, criterio);
+	}
+
+	// ==========================================================
+	// ALGORITMO AVANZADO 3: SHELL SORT O(n log^2 n) - Estudiante 3
+	// ==========================================================
+	void ordenarShell(function<bool(T, T)> criterio) {
+		if (lon < 2) return;
+
+		// Convertimos temporalmente a un vector para poder hacer saltos (Gaps) eficientemente
+		vector<Nodo*> nodos;
+		Nodo* actual = ini;
+		while (actual != nullptr) {
+			nodos.push_back(actual);
+			actual = actual->sig;
+		}
+
+		int n = nodos.size();
+		for (int gap = n / 2; gap > 0; gap /= 2) {
+			for (int i = gap; i < n; i += 1) {
+				T temp = nodos[i]->elemento;
+				int j;
+				for (j = i; j >= gap && criterio(temp, nodos[j - gap]->elemento); j -= gap) {
+					nodos[j]->elemento = nodos[j - gap]->elemento;
+				}
+				nodos[j]->elemento = temp;
+			}
+		}
+	}
+
+
 };
 
 
@@ -425,6 +491,8 @@ private:
 	string nombre_usuario;
 	string contrasena;
 	int experiencia;
+	int experienciaIngles;
+	int experienciaAleman;
 	int monedaKiwi;
 	int energia;
 	Progreso miProgreso;
@@ -442,6 +510,8 @@ public:
 		this->nombre_usuario = nombre_usuario;
 		this->contrasena = contrasena;
 		this->experiencia = 0;
+		this->experienciaIngles = 0;
+		this->experienciaAleman = 0;
 		this->monedaKiwi = 5; // PRUEBA REALIDAD 5
 		this->energia = 15;
 	}
@@ -454,6 +524,8 @@ public:
 	}
 	string getContrasena() { return contrasena; }
 	int getExperiencia() { return experiencia; }
+	int getExperienciaIngles() { return experienciaIngles; }
+	int getExperienciaAleman() { return experienciaAleman; }
 	int getMonedaKiwi() { return monedaKiwi; }
 	int getEnergia() { return energia; }
 
@@ -462,7 +534,8 @@ public:
 	bool getMedallaU1ALEMAN() { return miProgreso.getValor(1, 3); }
 	bool getMedallaU2ALEMAN() { return miProgreso.getValor(1, 1); }
 	
-	void setAgregarExperiencia(int exp) { experiencia += exp; }
+	void setAgregarExperienciaIngles(int exp) { experienciaIngles += exp; experiencia += exp; }
+	void setAgregarExperienciaAleman(int exp) { experienciaAleman += exp; experiencia += exp; }
 	void setAgregarMonedaKiwi(int moneda) { monedaKiwi += moneda; }
 	void setActivarIngles() { miProgreso.setValor(0, 0, true); }
 	void setActivarAleman() { miProgreso.setValor(1, 0, true); }
@@ -496,7 +569,7 @@ public:
 	
 	string serializar() {
 		stringstream ss;
-		ss << nombre_usuario << "|" << contrasena << "|" << experiencia << "|" << monedaKiwi << "|" << energia << "|";
+		ss << nombre_usuario << "|" << contrasena << "|" << experienciaIngles<< "|" << experienciaAleman << "|" << experiencia << "|" << monedaKiwi << "|" << energia << "|";
 		auto& matriz = miProgreso.getMatriz();
 		for (int i = 0; i < matriz.size(); i++) {
 			for (int j = 0; j < matriz[i].size(); j++) {
@@ -508,13 +581,17 @@ public:
 	}
 
 	void deserializar(vector<string>& datosLinea) {
-		if (datosLinea.size() >= 17) {
+		// 7 atributos base + 12 celdas booleanas de progreso = 19
+		if (datosLinea.size() >= 19) {
 			nombre_usuario = datosLinea[0];
 			contrasena = datosLinea[1];
-			experiencia = stoi(datosLinea[2]);
-			monedaKiwi = stoi(datosLinea[3]);
-			energia = stoi(datosLinea[4]);
-			int index = 5;
+			experienciaIngles = stoi(datosLinea[2]);
+			experienciaAleman = stoi(datosLinea[3]);
+			experiencia = stoi(datosLinea[4]);
+			monedaKiwi = stoi(datosLinea[5]);
+			energia = stoi(datosLinea[6]);
+
+			int index = 7; // <--- CORRECCIÓN VITAL: Ahora la matriz empieza en la posición 7
 			auto& matriz = miProgreso.getMatriz();
 			for (int i = 0; i < matriz.size(); i++) {
 				for (int j = 0; j < matriz[i].size(); j++) {
@@ -1115,8 +1192,205 @@ public:
 	}
 };
 
+class Ranking {
+public:
+	// Algoritmo de desordenamiento de Fisher-Yates (Para la opción aleatoria)
+	static void fisherYates(vector<Persona*>& A) {
+		int n = A.size();
+		for (int i = n - 1; i > 0; i--) {
+			int j = rand() % (i + 1);
+			swap(A[i], A[j]);
+		}
+	}
+	static void mostrarRanking(ListaDoble<Persona*>& PERSONAS_lista, Persona*& PERSONA_actual, int  ancho, int alto) {
+		// 1. Para ordenar a los usuarios de MAYOR a MENOR experiencia:
+		PERSONAS_lista.ordenar([](Persona* a, Persona* b) {
+			return a->getExperiencia() > b->getExperiencia(); // Cambia el < para invertir orden
+			});
+
+		bool dentroDelTop = false;
+
+		// 1. Mostrar el TOP 5
+		// Agregamos la validación i < PERSONAS_lista.longitud() por si hay menos de 5 personas registradas
+		for (uint i = 0; i < 5 && i < PERSONAS_lista.longitud(); i++)
+		{
+			Persona** temp = PERSONAS_lista.obtenerPos(i);
+			if (temp != nullptr)
+			{
+				Persona* actual = *temp;
+
+				// ¡Truco Pro! Comparamos directamente los punteros en lugar de los strings
+				if (actual == PERSONA_actual)
+				{
+					dentroDelTop = true;
+
+					InterfazConsola::escribirEnPantalla("TU PUESTO <[ " + to_string(i + 1) + " ]> : " + actual->getNombreUsuario(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 0, InterfazConsola::colorAzul);
+					InterfazConsola::escribirEnPantalla("EXP : " + to_string(actual->getExperiencia()), ancho, alto, 0.45f, i * 0.1f + 0.25f, 1, InterfazConsola::colorAzul);
+					InterfazConsola::escribirEnPantalla("IDIOMA: " + actual->getIdiomas(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 2, InterfazConsola::colorAzul);
+				}
+				else
+				{
+					InterfazConsola::escribirEnPantalla("TOP <[ " + to_string(i + 1) + " ]> : " + actual->getNombreUsuario(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 0, InterfazConsola::colorVerdeAgua);
+					InterfazConsola::escribirEnPantalla("EXP : " + to_string(actual->getExperiencia()), ancho, alto, 0.45f, i * 0.1f + 0.25f, 1, InterfazConsola::colorVerdeAgua);
+					InterfazConsola::escribirEnPantalla("IDIOMA: " + actual->getIdiomas(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 2, InterfazConsola::colorVerdeAgua);
+				}
 
 
+			}
+		}
+
+		// 2. Si no está en el Top 5, lo mostramos abajo
+		if (!dentroDelTop && PERSONA_actual != nullptr)
+		{
+			int miPuesto = PERSONAS_lista.obtenerPuesto(PERSONA_actual);
+
+			if (miPuesto != -1) {
+				// Dibujamos un separador para que se note que saltamos lugares en el ranking
+				InterfazConsola::escribirEnPantalla("-------------------------------------------------", ancho, alto, 0.40f, 5 * 0.1f + 0.25f, 0, InterfazConsola::colorAmarillo);
+
+				// Dibujamos la posición actual del usuario (usamos el índice 6 para bajar más en la Y)
+				InterfazConsola::escribirEnPantalla("TU PUESTO <[ " + to_string(miPuesto) + " ]> : " + PERSONA_actual->getNombreUsuario(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 0);
+				InterfazConsola::escribirEnPantalla("EXP : " + to_string(PERSONA_actual->getExperiencia()), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 1);
+				InterfazConsola::escribirEnPantalla("IDIOMA: " + PERSONA_actual->getIdiomas(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 2);
+			}
+		}
+
+		InterfazConsola::escribirEnPantalla("PRESIONE [7] PARA LISTA PERSONALIZADA", ancho, alto, 0.1f, 0.5f, 0, InterfazConsola::colorPlomo);
+	}
+	static void listarPersonalizado(ListaDoble<Persona*>& PERSONAS_lista, int ancho, int alto) {
+		Console::Clear();
+		int op = -1;
+
+		float propX = 0.35f;
+		float propY = 0.3f;
+		// =========================================================================
+		// NUEVA FUNCIÓN LAMBDA: Paginación Inteligente
+		// =========================================================================
+		auto imprimirPaginado = [&](string titulo, vector<Persona*>& resultados, int tipoExp) {
+			int totalResultados = resultados.size();
+			int pageSize = 20; // Límite de usuarios por página
+
+			// Si no hay resultados, asumimos 1 página vacía. Si hay, dividimos y redondeamos hacia arriba
+			int totalPaginas = (totalResultados == 0) ? 1 : (totalResultados + pageSize - 1) / pageSize;
+			int paginaActual = 1;
+
+			while (true) {
+				Console::Clear();
+				InterfazConsola::escribirCentrado("=== " + titulo + " ===", ancho, alto, 0.10f, 0, InterfazConsola::colorRosa);
+
+				if (totalResultados == 0) {
+					InterfazConsola::escribirCentrado("No hay usuarios que cumplan el filtro.", ancho, alto, 0.3f, 0, InterfazConsola::colorRojo);
+				}
+				else {
+					// Calculamos qué usuarios mostrar en esta página específica
+					int inicio = (paginaActual - 1) * pageSize;
+					int fin = min(inicio + pageSize, totalResultados);
+					int lineaY = 0;
+
+					for (int i = inicio; i < fin; i++) {
+						Persona* p = resultados[i];
+						int expMostrar = (tipoExp == 1) ? p->getExperienciaIngles() : (tipoExp == 2) ? p->getExperienciaAleman() : p->getExperiencia();
+
+						string texto = to_string(i + 1) + ". " + p->getNombreUsuario() + " | EXP: " + to_string(expMostrar) + " | Cursos: " + p->getIdiomas();
+
+						// Imprimimos con espacio simple (lineaY) para que quepan 20 usuarios sin deformar la pantalla
+						InterfazConsola::escribirEnPantalla(texto, ancho, alto, 0.25f, 0.15f, lineaY, InterfazConsola::colorVerdeAgua);
+						lineaY++;
+					}
+				}
+
+				// ================= PIE DE PÁGINA DINÁMICO =================
+				if (totalPaginas > 1) {
+					// Si hay MÁS de 20, habilitamos la información de navegación
+					InterfazConsola::escribirCentrado("< Pagina " + to_string(paginaActual) + " de " + to_string(totalPaginas) + " >", ancho, alto, 0.85f, 0, InterfazConsola::colorAmarillo);
+					InterfazConsola::escribirCentrado("Usa <- IZQ y DER -> para navegar | ESC para volver", ancho, alto, 0.90f, 0, InterfazConsola::colorPlomo);
+				}
+				else {
+					// Si hay 20 o MENOS, solo mostramos la opción de salir
+					InterfazConsola::escribirCentrado("Presiona ESC para volver", ancho, alto, 0.90f, 0, InterfazConsola::colorPlomo);
+				}
+
+				// ================= CAPTURA DE TECLAS =================
+				int tecla = _getch();
+				if (tecla == 224 || tecla == 0) {
+					tecla = _getch(); // Captura de tecla extendida (Flechas)
+					// SOLO permitimos navegar si hay más de 1 página
+					if (totalPaginas > 1) {
+						if (tecla == DERECHA && paginaActual < totalPaginas) paginaActual++;
+						else if (tecla == IZQUIERDA && paginaActual > 1) paginaActual--;
+					}
+				}
+				else if (tecla == ESC) {
+					Console::Clear();
+					break; // Salimos de la paginación y volvemos al sub-menú
+				}
+			}
+			};
+
+		// Función Lambda auxiliar para guardar los usuarios en un vector antes de enviarlos a paginar
+		auto filtrarUsuarios = [&](function<bool(Persona*)> filtro) {
+			vector<Persona*> temp;
+			for (auto p : PERSONAS_lista) {
+				if (filtro(p)) temp.push_back(p);
+			}
+			return temp;
+			};
+
+		auto menu = [&]() {
+			InterfazConsola::escribirEnPantalla("[1] LISTAR TODOS LOS USUARIOS ALEATORIOS:", ancho, alto, propX, propY, 0, InterfazConsola::colorAmarillo);
+			InterfazConsola::escribirEnPantalla("[2] LISTAR POR EXP E IDIOMA ALEMAN:", ancho, alto, propX, propY, 1, InterfazConsola::colorAmarillo);
+			InterfazConsola::escribirEnPantalla("[3] LISTAR POR EXP E IDIOMA INGLES:", ancho, alto, propX, propY, 2, InterfazConsola::colorAmarillo);
+			InterfazConsola::escribirEnPantalla("[4] LISTAR POR EXP E IDIOMA INGLES/ALEMAN:", ancho, alto, propX, propY, 3, InterfazConsola::colorAmarillo);
+			InterfazConsola::escribirEnPantalla("[5] LISTAR POR ORDEN ALFABETICO:", ancho, alto, propX, propY, 4, InterfazConsola::colorAmarillo);
+			InterfazConsola::escribirEnPantalla("[0] VOLVER ATRAS/EXIT:", ancho, alto, propX, propY, 5, InterfazConsola::colorAmarillo);
+			InterfazConsola::escribirEnPantalla("SELECCIONA UNA OPCION: ", ancho, alto, propX, propY, 6, InterfazConsola::colorAmarillo);
+			do
+			{
+				cin >> op;
+			} while (op < 0 || op > 5);
+			return op;
+			};
+
+		while (true) {
+			Console::Clear(); // Limpiamos la pantalla siempre que volvemos al menú de listas
+			switch (menu()) {
+			case 0:
+				return;
+			case 1: { // Aleatorio
+				// Obtenemos todos, desordenamos, e imprimimos
+				vector<Persona*> temp = filtrarUsuarios([](Persona* p) { return true; });
+				fisherYates(temp);
+				imprimirPaginado("LISTA ALEATORIA", temp, 0);
+				break;
+			}
+			case 2: { // QuickSort + Alemán
+				PERSONAS_lista.ordenarQuick([](Persona* a, Persona* b) { return a->getExperienciaAleman() > b->getExperienciaAleman(); });
+				vector<Persona*> temp = filtrarUsuarios([](Persona* p) { return p->getAlemanActivo_o_no(); });
+				imprimirPaginado("TOPS EN ALEMAN", temp, 2);
+				break;
+			}
+			case 3: { // ShellSort + Inglés
+				PERSONAS_lista.ordenarShell([](Persona* a, Persona* b) { return a->getExperienciaIngles() > b->getExperienciaIngles(); });
+				vector<Persona*> temp = filtrarUsuarios([](Persona* p) { return p->getInglesActivo_o_no(); });
+				imprimirPaginado("TOPS EN INGLES", temp, 1);
+				break;
+			}
+			case 4: { // MergeSort + Ambos
+				PERSONAS_lista.ordenar([](Persona* a, Persona* b) { return a->getExperiencia() > b->getExperiencia(); });
+				vector<Persona*> temp = filtrarUsuarios([](Persona* p) { return p->getAlemanActivo_o_no() && p->getInglesActivo_o_no(); });
+				imprimirPaginado("TOPS BILINGUES (AMBOS IDIOMAS)", temp, 0);
+				break;
+			}
+			case 5: { // Alfabético
+				PERSONAS_lista.ordenarQuick([](Persona* a, Persona* b) { return a->getNombreUsuario() < b->getNombreUsuario(); });
+				vector<Persona*> temp = filtrarUsuarios([](Persona* p) { return true; });
+				imprimirPaginado("ORDEN ALFABETICO (A-Z)", temp, 0);
+				break;
+			}
+			}
+		}
+	};
+};
 class KiwilingoApp {
 private:
 	ListaDoble<Persona*> PERSONAS_lista;
@@ -1158,34 +1432,44 @@ private:
 
 		vector<string> usuariosBase = {
 			"NEYER", "JUAN", "MARIA", "SATO", "PEPE", "ANITA",
-			"CARLOS", "LAURA", "JULIAN", "SOFIA", "MATHEO", "ROBERTO"
+			"CARLOS", "LAURA", "JULIAN", "SOFIA", "MATHEO", "ROBERTO",
+			"DIEGO", "VALENTINA", "LUCAS", "CAMILA"
 		};
-
 
 		random_device rd;
 		mt19937 generador(rd());
 		uniform_int_distribution<int> distribucionNombres(0, usuariosBase.size() - 1);
-		uniform_int_distribution<int> distribucionExp(10, 90);
+		// Aumentamos el rango de experiencia para que el ranking sea más variado
+		uniform_int_distribution<int> distribucionExp(10, 500);
+		// Generador para elegir el idioma al azar (1: Inglés, 2: Alemán, 3: Ambos)
+		uniform_int_distribution<int> distribucionIdiomas(1, 3);
 
-		for (uint i = 0; i < 20; i++)
+		// Bucle de exactamente 50 usuarios
+		for (uint i = 1; i <= 50; i++)
 		{
 			int indiceAleatorio = distribucionNombres(generador);
-			if (usuariosBase[indiceAleatorio].empty())
-			{
-				continue;
+
+			// Creamos un nombre ÚNICO combinando el nombre base con el número de iteración
+			string nombreUnico = usuariosBase[indiceAleatorio] + "_" + to_string(i);
+
+			Persona* nuevaPersona = new Persona(nombreUnico, "12345");
+
+			int opcionIdioma = distribucionIdiomas(generador);
+
+			// Dependiendo de la suerte, el usuario de prueba tendrá Inglés, Alemán o ambos
+			if (opcionIdioma == 1 || opcionIdioma == 3) {
+				nuevaPersona->setActivarIngles();
+				nuevaPersona->setActivarUnidadInglesPorNumero(1);
+				nuevaPersona->setActivarLeccionInglesPorNumero(1);
+				nuevaPersona->setAgregarExperienciaIngles(distribucionExp(generador));
 			}
-			Persona* nuevaPersona = new Persona(usuariosBase[indiceAleatorio], "12345");
-			usuariosBase[indiceAleatorio] = "";
-
-			nuevaPersona->setActivarIngles();
-			nuevaPersona->setActivarUnidadInglesPorNumero(1);
-			nuevaPersona->setActivarLeccionInglesPorNumero(1);
-			nuevaPersona->setActivarAleman();
-			nuevaPersona->setActivarUnidadAlemanPorNumero(1);
-			nuevaPersona->setActivarLeccionAlemanPorNumero(1);
-
-			// Le asignamos la experiencia aleatoria 
-			nuevaPersona->setAgregarExperiencia(distribucionExp(generador));
+			if (opcionIdioma == 2 || opcionIdioma == 3) {
+				nuevaPersona->setActivarAleman();
+				nuevaPersona->setActivarUnidadAlemanPorNumero(1);
+				nuevaPersona->setActivarLeccionAlemanPorNumero(1);
+				// Le damos un multiplicador aleatorio para que la experiencia no sea simétrica
+				nuevaPersona->setAgregarExperienciaAleman(distribucionExp(generador) + 40);
+			}
 
 			PERSONAS_lista.agregaFinal(nuevaPersona);
 		}
@@ -1333,7 +1617,13 @@ private:
 
 							// 4. Lógica post-lección (Recompensas y Desbloqueos)
 							if (exp_ganada >= 0) {
-								PERSONA_actual->setAgregarExperiencia(exp_ganada);
+								if (idioma_actual == "Ingles") {
+									PERSONA_actual->setAgregarExperienciaIngles(exp_ganada);
+								}
+								else if (idioma_actual == "Aleman") {
+									PERSONA_actual->setAgregarExperienciaAleman(exp_ganada);
+								}
+								
 								PERSONA_actual->setAgregarMonedaKiwi(5); // Recompensa de 5 kiwis
 
 								// PANTALLA DE VICTORIA REDISEÑADA
@@ -1399,6 +1689,10 @@ private:
 
 		} while (op != '0' || ventana_actual != "v_main");
 	}
+
+	
+
+	
 
 public:
 	KiwilingoApp() {
@@ -1482,6 +1776,7 @@ public:
 		cout << endl << InterfazConsola::colorVerdeAgua << InterfazConsola::textoParpadeo << "                                                                                                         :-@%#+*#****++*%@@-.                                                  " << InterfazConsola::colorReset;
 		cout << endl << InterfazConsola::colorVerdeAgua << InterfazConsola::textoParpadeo << "                                                                                                                                                                               " << InterfazConsola::colorReset;
 	}
+
 	void Empezar() {
 		Console::CursorVisible = false;
 		InterfazConsola::ConfigurarConsola();
@@ -1490,12 +1785,10 @@ public:
 		cargarPersonas();
 		if (PERSONAS_lista.esVacia()) inyectarUsuariosPrueba();
 
-
-
+		
+	
 		DibujarLogoInicial();
 		Sleep(4000);
-
-
 		Console::Clear();
 
 		int opcion = -1;
@@ -1923,49 +2216,7 @@ private:
 						if (indiceSeleccionado == 2)
 						{
 
-							// 1. Para ordenar a los usuarios de MAYOR a MENOR experiencia:
-							PERSONAS_lista.ordenar([](Persona* a, Persona* b) {
-								return a->getExperiencia() > b->getExperiencia(); // Cambia el < para invertir orden
-								});
-
-							bool dentroDelTop = false;
-
-							// 1. Mostrar el TOP 5
-							// Agregamos la validación i < PERSONAS_lista.longitud() por si hay menos de 5 personas registradas
-							for (uint i = 0; i < 5 && i < PERSONAS_lista.longitud(); i++)
-							{
-								Persona** temp = PERSONAS_lista.obtenerPos(i);
-								if (temp != nullptr)
-								{
-									Persona* actual = *temp;
-
-									// ¡Truco Pro! Comparamos directamente los punteros en lugar de los strings
-									if (actual == PERSONA_actual)
-									{
-										dentroDelTop = true;
-									}
-
-									InterfazConsola::escribirEnPantalla("TOP <[ " + to_string(i + 1) + " ]> : " + actual->getNombreUsuario(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 0, InterfazConsola::colorVerdeAgua);
-									InterfazConsola::escribirEnPantalla("EXP : " + to_string(actual->getExperiencia()), ancho, alto, 0.45f, i * 0.1f + 0.25f, 1, InterfazConsola::colorVerdeAgua);
-									InterfazConsola::escribirEnPantalla("IDIOMA: " + actual->getIdiomas(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 2, InterfazConsola::colorVerdeAgua);
-								}
-							}
-
-							// 2. Si no está en el Top 5, lo mostramos abajo
-							if (!dentroDelTop && PERSONA_actual != nullptr)
-							{
-								int miPuesto = PERSONAS_lista.obtenerPuesto(PERSONA_actual);
-
-								if (miPuesto != -1) {
-									// Dibujamos un separador para que se note que saltamos lugares en el ranking
-									InterfazConsola::escribirEnPantalla("-------------------------------------------------", ancho, alto, 0.40f, 5 * 0.1f + 0.25f, 0, InterfazConsola::colorAmarillo);
-
-									// Dibujamos la posición actual del usuario (usamos el índice 6 para bajar más en la Y)
-									InterfazConsola::escribirEnPantalla("TU PUESTO <[ " + to_string(miPuesto) + " ]> : " + PERSONA_actual->getNombreUsuario(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 0);
-									InterfazConsola::escribirEnPantalla("EXP : " + to_string(PERSONA_actual->getExperiencia()), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 1);
-									InterfazConsola::escribirEnPantalla("IDIOMA: " + PERSONA_actual->getIdiomas(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 2);
-								}
-							}
+							Ranking::mostrarRanking(PERSONAS_lista, PERSONA_actual, ancho, alto);
 						}
 
 
@@ -1985,6 +2236,13 @@ private:
 						APRENDER_IDIOMA();
 						Console::Clear();
 					}
+					else if (tecla == '7' && indiceSeleccionado == 2)
+					{
+						//LISTAR(ancho, alto);
+						Ranking::listarPersonalizado(PERSONAS_lista, ancho, alto);
+						Console::Clear();
+						Ranking::mostrarRanking(PERSONAS_lista, PERSONA_actual, ancho, alto);
+					}
 				}
 			}
 			// pantalla funcionamiento pestañas
@@ -1996,7 +2254,7 @@ private:
 			else if (indiceSeleccionado == 2)
 			{
 				InterfazConsola::dibujarArteASCII(RANKING_TOP_5, InterfazConsola::colorAmarillo, 0, -14 * alto / 40, ancho, alto);
-
+				
 			}
 			else if (indiceSeleccionado == 3)
 			{
