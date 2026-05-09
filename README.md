@@ -37,7 +37,7 @@ La navegación de KiwiLingo está diseñada para ser intuitiva y fluida.
 
 ### 2. Inicio de Sesión y Registro
 * Al iniciar, puedes registrar un usuario nuevo. Se te pedirá elegir qué idioma deseas aprender (Inglés, Alemán o Ambos).
-  ![Registro](imagen/MENU_REGISTRO.png)
+![Registro](imagen/MENU_REGISTRO.png)
 * Si ya tienes una cuenta, simplemente ingresa tus credenciales. Los datos son validados desde el archivo `Personas.txt`.
 * *Nota:* Si el archivo está vacío, el sistema inyectará automáticamente 50 usuarios de prueba para que puedas probar los filtros del Ranking.
 
