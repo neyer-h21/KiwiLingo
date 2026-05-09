@@ -150,9 +150,11 @@ string InterfazConsola::textoNegrita = "\x1b[1m";
 string InterfazConsola::textoSubrayado = "\x1b[4m";
 string InterfazConsola::textoParpadeo = "\x1b[5m";
 
-static string colorMorado = "\x1b[38;2;128;0;128m";
-static string colorCian = "\x1b[38;2;0;255;255m";
-static string colorNaranja = "\x1b[38;2;255;165;0m";
+
+string InterfazConsola::colorMorado = "\x1b[38;2;180;80;255m";
+string InterfazConsola::colorCian = "\x1b[38;2;0;255;255m";
+string InterfazConsola::colorNaranja = "\x1b[38;2;255;150;40m";
+
 
 // ---> ¡AGREGA ESTAS 3 LÍNEAS PARA SOLUCIONAR EL ERROR! <---
 const string InterfazConsola::tNegrita = "\x1b[1m";
@@ -1783,8 +1785,7 @@ public:
 		cout << endl << InterfazConsola::colorVerdeAgua << InterfazConsola::textoParpadeo << "                                                                                               .+@######*#+++*++==+******=-++#**###%@-                                         " << InterfazConsola::colorReset;
 		cout << endl << InterfazConsola::colorVerdeAgua << InterfazConsola::textoParpadeo << "                                                                                                         :-@%#+*#****++*%@@-.                                                  " << InterfazConsola::colorReset;
 		cout << endl << InterfazConsola::colorVerdeAgua << InterfazConsola::textoParpadeo << "                                                                                                                                                                               " << InterfazConsola::colorReset;
-		cout << endl << InterfazConsola::colorVerdeAgua << InterfazConsola::textoParpadeo << "                                                                                                                                                                               " << InterfazConsola::colorReset;
-		cout << endl << InterfazConsola::colorVerdeAgua << InterfazConsola::textoParpadeo << "                                                                                                    DERECHOS DE AUTOR 2026-1 UPC                                               " << InterfazConsola::colorReset;
+		cout << endl << InterfazConsola::colorVerdeAgua << InterfazConsola::textoParpadeo << "                                                                                                 DERECHOS DE AUTOR 2026-1 UPC                                                  " << InterfazConsola::colorReset;
 	}
 
 	void Empezar() {
@@ -1794,9 +1795,33 @@ public:
 		
 		cargarPersonas();
 		if (PERSONAS_lista.esVacia()) inyectarUsuariosPrueba();
-
+		int ancho = InterfazConsola::getConsoleWidth();
+		int alto = InterfazConsola::getConsoleHeight();
 		
-	
+		vector<string> agradecimiento = {
+" ..|\'\'\'.|                           ||                                                                                   \'||\'  |\'   ||               ||  \'||\'       ||                           .|. ",
+".|\'     \'  ... ..   ....     ....  ...   ....    ....     ... ...    ...   ... ..     ... ...   ....   ....   ... ..      || .\'    ...  ... ... ... ...   ||       ...  .. ...     ... .   ...   ||| ",
+"||    ....  ||\' \'\' \'\' .||  .|   \'\'  ||  \'\' .||  ||. \'      ||\'  || .|  \'|.  ||\' \'\'     ||  ||  ||. \'  \'\' .||   ||\' \'\'     ||\'|.     ||   ||  ||  |   ||   ||        ||   ||  ||   || ||  .|  \'|. \'|\' ",
+"\'|.    ||   ||     .|\' ||  ||       ||  .|\' ||  . \'|..     ||    | ||   ||  ||         ||  ||  . \'|.. .|\' ||   ||         ||  ||    ||    ||| |||    ||   ||        ||   ||  ||    |\'\'   ||   ||  |  ",
+" \'\'|...\'|  .||.    \'|..\'|\'  \'|...\' .||. \'|..\'|\' |\'..|\'     ||...\'   \'|..|\' .||.        \'|..\'|. |\'..|\' \'|..\'|\' .||.       .||.  ||. .||.    |   |    .||. .||.....| .||. .||. ||.  \'||||.  \'|..|\'  .  ",
+"                                                           ||                                                                                                                    .|....\'         \'|\' ",
+"                                                          \'\'\'\'                                                                                                                                       "
+		};
+		auto Creditos = [&]() {
+			float posicionY = 0.4f;
+			InterfazConsola::dibujarArteASCII(agradecimiento, InterfazConsola::colorAmarillo, 0, -0.3f*alto, ancho, alto);
+			InterfazConsola::escribirCentrado("DESARROLLADORES", ancho, alto, posicionY, 0, InterfazConsola::colorCian);
+			InterfazConsola::escribirCentrado("Abril Abigail Cirineo Sanchez", ancho, alto, posicionY, 3, InterfazConsola::colorAmarillo);
+			InterfazConsola::escribirCentrado("Elem Neyer Morales Penadillo", ancho, alto, posicionY, 5, InterfazConsola::colorAmarillo);
+			InterfazConsola::escribirCentrado("Matheo Fabian Anthony Astudillo Oliva", ancho, alto, posicionY, 7, InterfazConsola::colorAmarillo);
+
+
+			InterfazConsola::escribirCentrado("Estructura de datos avanzados", ancho, alto, 0.7f, 0, InterfazConsola::colorVerde);
+
+			InterfazConsola::escribirCentrado("2026-1", ancho, alto, 0.8f, 0, InterfazConsola::colorMorado);
+
+			};
+
 		DibujarLogoInicial();
 		Sleep(4000);
 		Console::Clear();
@@ -1816,8 +1841,8 @@ public:
 				break;
 			case 3:
 				Console::Clear();
-				InterfazConsola::escribirCentrado("Gracias por usar KiwiLingo!", InterfazConsola::getConsoleWidth(), InterfazConsola::getConsoleHeight(), 0.5f, 0, InterfazConsola::colorVerde);
-				InterfazConsola::escribirCentrado("Presiona cualquier tecla para continuar...", InterfazConsola::getConsoleWidth(), InterfazConsola::getConsoleHeight(), 0.5f, 1, InterfazConsola::colorPlomo);
+				Creditos();
+				InterfazConsola::escribirCentrado("Presiona cualquier tecla para continuar...", InterfazConsola::getConsoleWidth(), InterfazConsola::getConsoleHeight(), 0.9f, 0, InterfazConsola::colorPlomo);
 				system("pause>0");
 				exit(0);
 
@@ -1867,13 +1892,69 @@ private:
 			InterfazConsola::dibujarArteASCII(SALIR, [&]() {return (indiceSeleccion == 3) ? InterfazConsola::colorVerde + InterfazConsola::textoParpadeo : ""; }(), 0, 10, ancho, alto);
 			};
 
+		vector<string> qrInstruccion = {
 
+
+
+				 "@@@@@@@@@@@@@@@@@@@@@@    @@@@@@@@@      @@@@@@@@@#      @@@@@@       @@@@@@@@@@@@@@@@@@@@@@    ",
+				 "@@@@               @@@    @@@@@@@@@      @@@@                         @@@-               @@@    ",
+				 "@@@                @@@    @@@@@@@@@   @@@@@@       @@@          @@-   @@@                @@@    ",
+				 "@@@    @@@@@@@@%   @@@          @@@@@@             @@@    @@@@@@@@-   @@@    @@@@@@@@*   @@@    ",
+				 "@@@    @@@@@@@@@   @@@          @@@@@@             @@@   @@@@@@@@@-   @@@   #@@@@@@@@@   @@@    ",
+				 "@@@    @@@@@@@@@   @@@    @@@@@@@@@@@@      +@@@@@%             @@-   @@@   #@@@@@@@@@   @@@    ",
+				 "@@@    @@@@@@@@@   @@@    @@@@@@@@@@@@      *@@@@@-             @@    @@@   #@@@@@@@@@   @@@    ",
+				 "@@@    @@@@@@@@@   @@@          @@@@@@      *@@    @@@@@@   #@@       @@@   #@@@@@@@@@   @@@    ",
+				 "@@@                @@@                            %@@@@@@             @@@                @@@    ",
+				 "@@@                @@@       @@@      @@@@@@    @@@@@@@@@             @@@                @@@    ",
+				 "@@@@@@@@@@@@@@@@@@@@@@    @@%   @@@   @@@   :@@    @@@   @@@    @@    @@@@@@@@@@@@@@@@@@@@@@    ",
+				 "+@@@@@@@@@@@@@@@@@@@@@    @@@   @@@   @@@    @@    @@@   @@@    @@-   @@@@@@@@@@@@@@@@@@@@@@    ",
+				 "                          @@@@@@   @@@          @@@@@@@@@@@@@@@@@@-                             ",
+				 "                          @@@@@@   @@@          @@@@@@@@@@@@@@@@@@                              ",
+				 "@@@    @@@@@@   @@@@@@@@@    @@@   @@@@@@@@@    @@#   @@@   #@@       @@@       @@+   @@@@@@    ",
+				 "@@@@%%@@@@   @%@@@@   @@@@%%             @@@@%%@@@#                      -%%%%@@@@+   @@@       ",
+				 "@@@@@@@@@@   @@@@@@   :@@@@@@            @@@@@@@@@#                      @@@@@@@@@+   @@@       ",
+				 "@@@             @@@@@@          @@@      @@@       @@@@@@@@@       @@@   @@@@@@@@@+   @@@       ",
+				 "-@@             @@@@@@          @@@      @@@       @@@@@@@@@       @@@   @@@@@@@@@    @@@       ",
+				 "       @@@@@@@@@      :@@             @@@          @@@          @@@@@@   @@@          @@@       ",
+				 "      %@@@@@@+-        --             @@@          .-           @@@=-    @@@          :-        ",
+				 "@@@@@@@@@@@@@   @@@@@@    @@@@@@@@@@@@@@@   *@@@@@#      @@@    @@-      @@@@@@                 ",
+				 "@@@@@@.      @@@@@@       @@@         @@@   *@@.   @@@@@@@@@@@@    @@@@@@@@@@@@@@@@@@@          ",
+				 "@@@@@@       @@@@@@       @@@         @@@   -@@    @@@@@@@@@@@@    @@@@@@@@@@@@@@@@@@@          ",
+				 "@@@       @@@   @@@@@@    @@@@@@   @@@   @@@    @@@@@@   @@@          @@@   %@@    @@@          ",
+				 "#@@       @@@   @@@@@@    @@@@@@   @@@   @@@    @@@@@@   @@@          @@@   @@@    @@@          ",
+				 "          @@@@@@@@@   :@@@@@@@@@      @@@   *@@    @@@@@@   #@@    @@@@@@@@@@@@       @@@@@@    ",
+				 "             @@@     :@@@@  .@@@     .@@@   *@@@: @@@@@@@          @@@@@@@@@@@@      @@@@       ",
+				 "@@@@@@       @@@   @@@@@@    @@@   @@@@@@   *@@@@@@@@@@@@          @@@@@@@@@@@@    @@@@@@       ",
+				 "       @@@@@@   @@@   =@@       @@@         *@@:   @@@       @@@@@.      @@@                    ",
+				 "       @@@@@@   @@@   -@@       @@@         *@@    @@@      -@@@@@.      @@@                    ",
+				 "@@@    @@@@@@      @@@@@@@@@@@@@         @@@@@@@@@@@@@@@@                @@@    @@@@@@@@@@@@    ",
+				 " @@    @@@@@@      -@@@@@@@@@@@@         @@@@@@@@@@@@@@@@                +@+    @@@@@@@@@@@%    ",
+				 "          @@@@@@@@@   :@@    @@@@@@      @@@@@@          @@@@@@    @@@@@@          @@@@@@       ",
+				 "    @@    @@@@@@@@@@@@@@@@@@@@@@@@@   @@@@@@@@@    %@@@@@   @@@@@@@@@@@@@@@@@@@    @@@   @@%    ",
+				 "    @@    @@@@@@@@@@@@@@@@@@@@@@@@@   @@@@@@@@@    @@@@@@   %@@@@@@@@@@@@@@@@@@    @@@   @@@    ",
+				 "                          @@@   @@@@@@@@@       @@@@@@   @@@@@@@@@+         @@@       @@@       ",
+				 "                          @@@   @@@@@@@@@       @@@@@@   @@@@@@@@@-         *@@       @@@       ",
+				 "@@@@@@@@@@@@@@@@@@@@@@    @@@   @@@         *@@@@@#   @@@   #@@@@@-   @@@   *@@@@@+   @@@       ",
+				 "@@@@               @@@    @@@   @@@         @@@@@@#            @@@-         *@@@@@@             ",
+				 "@@@                @@@    @@@   @@@@@@   @@@@@@@@@#             @@-         *@@@@@@@@@          ",
+				 "@@@    @@@@@@@@@   @@@       @@@@@@   @@@          @@*    @@    @@@@@@@@@@@@@@@-   @@@@@@@@@    ",
+				 "@@@    @@@@@@@@@   @@@       @@@@@@   @@@          @@@   @@@    @@@@@@@@@@@@@@@    @@@@@@@@@    ",
+				 "@@@    @@@@@@@@@   @@@    @@@@@@      @@@                                   %@@    @@@@@@       ",
+				 "@@@    @@@@@@@@@   @@@    @@@@@@      @@@                                   @@@.   @@@@@@       ",
+				 "@@@    @@@@@@@@@   @@@    @@@@@@@@@      @@@          @@@@@@          @@@@@@@@@@@@@@@@   @@@    ",
+				 "@@@                @@@      -@@@@@@      @@@          @@@@@@@                  @@@@@@@   @@@    ",
+				 "@@@                @@@       @@@@@@   @@@@@@    @@#   @@@@@@@@@                 @@@@@@   @@@    ",
+				 "@@@@@@@@@@@@@@@@@@@@@@    @@-   @@@   @@@   :@@       @@@@@@    @@    @@@@@@    @@@   @@@       ",
+				 "@@@@@@@@@@@@@@@@@@@@@@    @@@   @@@   @@@   +@@       @@@@@@    @@:   @@@@@@    @@-   @@@       "
+
+
+		};
 		
 
 		dibujarMenu();
 		while (true)
 		{
-			InterfazConsola::escribirCentrado("PRESIONE [5] PARA APRENDER A USAR EL PROGRAMA", ancho, alto, 0.5f, 0.9f, InterfazConsola::colorMorado);
+			InterfazConsola::escribirCentrado("PRESIONE [5] PARA APRENDER A USAR EL PROGRAMA", ancho, alto, 0.9f, 0, InterfazConsola::colorMorado);
 			if (_kbhit())
 			{
 				// 1. Guardamos la tecla presionada
@@ -1932,6 +2013,7 @@ private:
 					{
 						Console::Clear();
 						//mostrar QR del readme de github
+						InterfazConsola::dibujarArteASCII(qrInstruccion, "", 0, 0, ancho, alto);
 						system("pause>0");
 						Console::Clear();
 						dibujarMenu();
