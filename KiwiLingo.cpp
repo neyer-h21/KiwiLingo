@@ -44,6 +44,10 @@ public:
 	static string textoNegrita ;
 	static string textoSubrayado ;
 	static string textoParpadeo ;
+
+	static string colorMorado;
+	static string colorCian;
+	static string colorNaranja;
 	
 
 	// Estilos
@@ -145,6 +149,10 @@ string InterfazConsola::colorReset = "\x1b[0m";
 string InterfazConsola::textoNegrita = "\x1b[1m";
 string InterfazConsola::textoSubrayado = "\x1b[4m";
 string InterfazConsola::textoParpadeo = "\x1b[5m";
+
+static string colorMorado = "\x1b[38;2;128;0;128m";
+static string colorCian = "\x1b[38;2;0;255;255m";
+static string colorNaranja = "\x1b[38;2;255;165;0m";
 
 // ---> ¡AGREGA ESTAS 3 LÍNEAS PARA SOLUCIONAR EL ERROR! <---
 const string InterfazConsola::tNegrita = "\x1b[1m";
@@ -1775,6 +1783,8 @@ public:
 		cout << endl << InterfazConsola::colorVerdeAgua << InterfazConsola::textoParpadeo << "                                                                                               .+@######*#+++*++==+******=-++#**###%@-                                         " << InterfazConsola::colorReset;
 		cout << endl << InterfazConsola::colorVerdeAgua << InterfazConsola::textoParpadeo << "                                                                                                         :-@%#+*#****++*%@@-.                                                  " << InterfazConsola::colorReset;
 		cout << endl << InterfazConsola::colorVerdeAgua << InterfazConsola::textoParpadeo << "                                                                                                                                                                               " << InterfazConsola::colorReset;
+		cout << endl << InterfazConsola::colorVerdeAgua << InterfazConsola::textoParpadeo << "                                                                                                                                                                               " << InterfazConsola::colorReset;
+		cout << endl << InterfazConsola::colorVerdeAgua << InterfazConsola::textoParpadeo << "                                                                                                    DERECHOS DE AUTOR 2026-1 UPC                                               " << InterfazConsola::colorReset;
 	}
 
 	void Empezar() {
@@ -1851,15 +1861,19 @@ private:
 			" |____/ \\__,_|_|_|_|   "
 		};
 
+		auto dibujarMenu = [&]() {
+			InterfazConsola::dibujarArteASCII(INICIAR_SESION, [&]() {return (indiceSeleccion == 1) ? InterfazConsola::colorVerde + InterfazConsola::textoParpadeo : ""; }(), 0, -10, ancho, alto);
+			InterfazConsola::dibujarArteASCII(REGISTRARSE, [&]() {return (indiceSeleccion == 2) ? InterfazConsola::colorVerde + InterfazConsola::textoParpadeo : ""; }(), 0, 0, ancho, alto);
+			InterfazConsola::dibujarArteASCII(SALIR, [&]() {return (indiceSeleccion == 3) ? InterfazConsola::colorVerde + InterfazConsola::textoParpadeo : ""; }(), 0, 10, ancho, alto);
+			};
 
 
-		InterfazConsola::dibujarArteASCII(INICIAR_SESION, InterfazConsola::colorVerde + InterfazConsola::textoParpadeo, 0, -10, ancho, alto);
-		InterfazConsola::dibujarArteASCII(REGISTRARSE, "", 0, 0, ancho, alto);
-		InterfazConsola::dibujarArteASCII(SALIR, "", 0, 10, ancho, alto);
+		
 
-
+		dibujarMenu();
 		while (true)
 		{
+			InterfazConsola::escribirCentrado("PRESIONE [5] PARA APRENDER A USAR EL PROGRAMA", ancho, alto, 0.5f, 0.9f, InterfazConsola::colorMorado);
 			if (_kbhit())
 			{
 				// 1. Guardamos la tecla presionada
@@ -1897,9 +1911,7 @@ private:
 						}
 					}
 
-					InterfazConsola::dibujarArteASCII(INICIAR_SESION, [&]() {return (indiceSeleccion == 1) ? InterfazConsola::colorVerde + InterfazConsola::textoParpadeo : ""; }(), 0, -10, ancho, alto);
-					InterfazConsola::dibujarArteASCII(REGISTRARSE, [&]() {return (indiceSeleccion == 2) ? InterfazConsola::colorVerde + InterfazConsola::textoParpadeo : ""; }(), 0, 0, ancho, alto);
-					InterfazConsola::dibujarArteASCII(SALIR, [&]() {return (indiceSeleccion == 3) ? InterfazConsola::colorVerde + InterfazConsola::textoParpadeo : ""; }(), 0, 10, ancho, alto);
+					dibujarMenu();
 
 
 
@@ -1915,6 +1927,14 @@ private:
 					else if (tecla == ESC) {
 						opcion = 3; // Guardamos la opción seleccionada
 						break; // Rompe el while y sale
+					}
+					else if (tecla == '5')
+					{
+						Console::Clear();
+						//mostrar QR del readme de github
+						system("pause>0");
+						Console::Clear();
+						dibujarMenu();
 					}
 				}
 			}
