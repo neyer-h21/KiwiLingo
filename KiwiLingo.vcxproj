@@ -127,18 +127,49 @@
     <ResourceCompile Include="app.rc" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Cola.h" />
+    <ClInclude Include="Curso.h" />
+    <ClInclude Include="Ejercicio.h" />
+    <ClInclude Include="GestorArchivoService.h" />
+    <ClInclude Include="InterfazConsola.h" />
+    <ClInclude Include="Iterador.h" />
+    <ClInclude Include="KiwilingoApp.h" />
+    <ClInclude Include="Leccion.h" />
+    <ClInclude Include="ListaDoble.h" />
+    <ClInclude Include="Nodo.h" />
+    <ClInclude Include="NodoDoble.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="Persona.h" />
+    <ClInclude Include="Pila.h" />
+    <ClInclude Include="Progreso.h" />
+    <ClInclude Include="Ranking.h" />
     <ClInclude Include="Resource.h" />
+    <ClInclude Include="Tienda.h" />
+    <ClInclude Include="Unidad.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AssemblyInfo.cpp" />
+    <ClCompile Include="Curso.cpp" />
+    <ClCompile Include="Ejercicio.cpp" />
+    <ClCompile Include="GestorArchivoService.cpp" />
+    <ClCompile Include="InterfazConsola.cpp" />
+    <ClCompile Include="Iterador.cpp" />
     <ClCompile Include="KiwiLingo.cpp" />
+    <ClCompile Include="KiwilingoApp.cpp" />
+    <ClCompile Include="Leccion.cpp" />
+    <ClCompile Include="ListaDoble.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="Persona.cpp" />
+    <ClCompile Include="Pila.cpp" />
+    <ClCompile Include="Progreso.cpp" />
+    <ClCompile Include="Ranking.cpp" />
+    <ClCompile Include="Tienda.cpp" />
+    <ClCompile Include="Unidad.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="app.ico" />
