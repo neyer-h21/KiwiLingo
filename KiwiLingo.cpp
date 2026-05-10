@@ -161,46 +161,58 @@ const string InterfazConsola::tNegrita = "\x1b[1m";
 const string InterfazConsola::tSubrayado = "\x1b[4m";
 const string InterfazConsola::tParpadeo = "\x1b[5m";
 
+template <typename T>
+class NodoDoble {
+public: // <-- DEBE SER PUBLIC PARA QUE LA LISTA PUEDA CONECTARLOS
+	T elemento;
+	NodoDoble<T>* sig; // Puntero al siguiente
+	NodoDoble<T>* ant; // Puntero al anterior
 
+	// Constructor del nodo
+	NodoDoble(T e, NodoDoble<T>* s = nullptr, NodoDoble<T>* a = nullptr) : elemento(e), sig(s), ant(a) {}
+};
 
-template <class T>
+template <typename T>
+class Iterador {
+private:
+	NodoDoble<T>* actual;
+public:
+	Iterador(NodoDoble<T>* nodo) : actual(nodo) {}
+
+	// Sobrecarga del operador ++ (Avanzar)
+	Iterador<T>& operator++() {
+		if (actual) actual = actual->sig;
+		return *this;
+	}
+
+	// Sobrecarga del operador * (Obtener valor)
+	T& operator*() { return actual->elemento; }
+
+	// Sobrecarga del operador != (Comparar fin)
+	bool operator!=(const Iterador<T>& otro) const { return actual != otro.actual; }
+};
+
+template <typename T>
 class ListaDoble {
 private:
-	// 1. EL NODO (Doble Enlace)
-	struct Nodo {
-		T elemento;
-		Nodo* sig; // Puntero al siguiente
-		Nodo* ant; // Puntero al anterior
-
-		// Constructor del nodo
-		Nodo(T e, Nodo* s = nullptr, Nodo* a = nullptr) : elemento(e), sig(s), ant(a) {}
-	};
-
-	Nodo* ini; // Apunta al primer elemento
-	Nodo* fin; // Apunta al último elemento (Permite inserción O(1))
+	Iterador<T>* iterador; // Para permitir iteración externa
+	NodoDoble<T>* ini; // Apunta al primer elemento
+	NodoDoble<T>* fin; // Apunta al último elemento
 	uint lon;  // Cantidad de elementos
+
 	// Función auxiliar privada que hace el trabajo recursivo
-	T* buscarRecursivoAux(Nodo* nodoActual, function<bool(T)> criterio) {
-		// Caso Base 1: Llegamos al final de la lista sin encontrarlo
-		if (nodoActual == nullptr) {
-			return nullptr;
-		}
-		// Caso Base 2: ¡Lo encontramos!
-		if (criterio(nodoActual->elemento)) {
-			return &(nodoActual->elemento);
-		}
-		// Caso Recursivo: Buscamos en el siguiente nodo
+	T* buscarRecursivoAux(NodoDoble<T>* nodoActual, function<bool(T)> criterio) {
+		if (nodoActual == nullptr) return nullptr;
+		if (criterio(nodoActual->elemento)) return &(nodoActual->elemento);
 		return buscarRecursivoAux(nodoActual->sig, criterio);
 	}
 
-	// 1. DIVIDIR: Encuentra el punto medio de la lista usando el algoritmo de "Liebre y Tortuga"
-	Nodo* obtenerMitad(Nodo* cabeza) {
+	NodoDoble<T>* obtenerMitad(NodoDoble<T>* cabeza) {
 		if (cabeza == nullptr || cabeza->sig == nullptr) return cabeza;
 
-		Nodo* lento = cabeza;
-		Nodo* rapido = cabeza->sig;
+		NodoDoble<T>* lento = cabeza;
+		NodoDoble<T>* rapido = cabeza->sig;
 
-		// El rápido avanza 2 pasos, el lento 1. Cuando el rápido llega al final, el lento está en medio.
 		while (rapido != nullptr && rapido->sig != nullptr) {
 			lento = lento->sig;
 			rapido = rapido->sig->sig;
@@ -208,83 +220,66 @@ private:
 		return lento;
 	}
 
-	// 2. MEZCLAR: Toma dos sub-listas ordenadas y las une en una sola lista ordenada
-	Nodo* unirListas(Nodo* izq, Nodo* der, function<bool(T, T)> criterio) {
-		// Casos base: si una lista está vacía, retornamos la otra
+	NodoDoble<T>* unirListas(NodoDoble<T>* izq, NodoDoble<T>* der, function<bool(T, T)> criterio) {
 		if (izq == nullptr) return der;
 		if (der == nullptr) return izq;
 
-		Nodo* resultado = nullptr;
+		NodoDoble<T>* resultado = nullptr;
 
-		// Evaluamos el criterio (la lambda). Ej: si izq < der
 		if (criterio(izq->elemento, der->elemento)) {
 			resultado = izq;
-			// Llamada recursiva para el siguiente nodo
 			resultado->sig = unirListas(izq->sig, der, criterio);
 		}
 		else {
 			resultado = der;
-			// Llamada recursiva para el siguiente nodo
 			resultado->sig = unirListas(izq, der->sig, criterio);
 		}
 		return resultado;
 	}
 
-	// 3. FUNCIÓN RECURSIVA PRINCIPAL
-	Nodo* mergeSort(Nodo* cabeza, function<bool(T, T)> criterio) {
-		// Caso base: si la lista está vacía o solo tiene un elemento
-		if (cabeza == nullptr || cabeza->sig == nullptr) {
-			return cabeza;
-		}
+	NodoDoble<T>* mergeSort(NodoDoble<T>* cabeza, function<bool(T, T)> criterio) {
+		if (cabeza == nullptr || cabeza->sig == nullptr) return cabeza;
 
-		// Dividimos la lista en dos mitades
-		Nodo* mitad = obtenerMitad(cabeza);
-		Nodo* siguienteDeMitad = mitad->sig;
+		NodoDoble<T>* mitad = obtenerMitad(cabeza);
+		NodoDoble<T>* siguienteDeMitad = mitad->sig;
 
-		// Rompemos el enlace para separar físicamente las dos listas
 		mitad->sig = nullptr;
 
-		// Llamadas recursivas para ordenar cada mitad individualmente
-		Nodo* izqOrdenada = mergeSort(cabeza, criterio);
-		Nodo* derOrdenada = mergeSort(siguienteDeMitad, criterio);
+		NodoDoble<T>* izqOrdenada = mergeSort(cabeza, criterio);
+		NodoDoble<T>* derOrdenada = mergeSort(siguienteDeMitad, criterio);
 
-		// Mezclamos las dos mitades ya ordenadas y retornamos la nueva cabeza
 		return unirListas(izqOrdenada, derOrdenada, criterio);
 	}
 
-	// 4. MANTENIMIENTO: Repara la integridad estructural de la Lista Doble
 	void reconstruirPunteros() {
 		if (ini == nullptr) return;
 
-		Nodo* actual = ini;
-		actual->ant = nullptr; // El primer nodo no tiene anterior
+		NodoDoble<T>* actual = ini;
+		actual->ant = nullptr;
 
-		// Recorremos la lista hacia adelante para reconstruir los 'ant'
 		while (actual->sig != nullptr) {
 			actual->sig->ant = actual;
 			actual = actual->sig;
 		}
-
-		// El último nodo que visitamos se convierte en el nuevo 'fin'
 		fin = actual;
 	}
+
 	// Funciones auxiliares para QuickSort
-	void quickSortAux(Nodo* low, Nodo* high, function<bool(T, T)> criterio) {
+	void quickSortAux(NodoDoble<T>* low, NodoDoble<T>* high, function<bool(T, T)> criterio) {
 		if (high != nullptr && low != high && low != high->sig) {
-			Nodo* p = particion(low, high, criterio);
+			NodoDoble<T>* p = particion(low, high, criterio);
 			quickSortAux(low, p->ant, criterio);
 			quickSortAux(p->sig, high, criterio);
 		}
 	}
 
-	Nodo* particion(Nodo* low, Nodo* high, function<bool(T, T)> criterio) {
+	NodoDoble<T>* particion(NodoDoble<T>* low, NodoDoble<T>* high, function<bool(T, T)> criterio) {
 		T pivot = high->elemento;
-		Nodo* i = low->ant;
+		NodoDoble<T>* i = low->ant;
 
-		for (Nodo* j = low; j != high; j = j->sig) {
+		for (NodoDoble<T>* j = low; j != high; j = j->sig) {
 			if (criterio(j->elemento, pivot)) {
 				i = (i == nullptr) ? low : i->sig;
-				// Intercambiamos la data
 				T temp = i->elemento;
 				i->elemento = j->elemento;
 				j->elemento = temp;
@@ -296,44 +291,40 @@ private:
 		high->elemento = temp;
 		return i;
 	}
+
 public:
-	// 2. CONSTRUCTOR Y DESTRUCTOR
+	// CONSTRUCTOR Y DESTRUCTOR
 	ListaDoble() : ini(nullptr), fin(nullptr), lon(0) {}
 
 	~ListaDoble() {
-		Nodo* aux = ini;
+		NodoDoble<T>* aux = ini;
 		while (aux != nullptr) {
-			Nodo* temp = aux;
+			NodoDoble<T>* temp = aux;
 			aux = aux->sig;
 			delete temp;
 		}
 	}
 
-	// 3. MÉTODOS BÁSICOS
 	uint longitud() { return lon; }
 	bool esVacia() { return lon == 0; }
 
-	// 4. INSERCIÓN OPTIMIZADA O(1)
 	void agregaFinal(T elem) {
-		Nodo* nuevo = new Nodo(elem);
+		NodoDoble<T>* nuevo = new NodoDoble<T>(elem);
 		if (esVacia()) {
-			ini = fin = nuevo; // El primero es también el último
+			ini = fin = nuevo;
 		}
 		else {
-			fin->sig = nuevo;  // El antiguo último apunta al nuevo
-			nuevo->ant = fin;  // El nuevo apunta hacia atrás al antiguo último
-			fin = nuevo;       // El nuevo se convierte en el fin oficial
+			fin->sig = nuevo;
+			nuevo->ant = fin;
+			fin = nuevo;
 		}
 		lon++;
 	}
 
-	// 5. OBTENCIÓN CON SEGURIDAD Y OPTIMIZACIÓN O(n/2)
 	T* obtenerPos(uint pos) {
-		if (pos >= lon) {
-			return nullptr; // Si piden algo fuera de límite, devolvemos "nada"
-		}
+		if (pos >= lon) return nullptr;
 
-		Nodo* aux;
+		NodoDoble<T>* aux;
 		if (pos > lon / 2) {
 			aux = fin;
 			for (uint i = lon - 1; i > pos; i--) aux = aux->ant;
@@ -343,117 +334,72 @@ public:
 			for (uint i = 0; i < pos; i++) aux = aux->sig;
 		}
 
-		return &(aux->elemento); // Devolvemos la dirección de memoria
+		return &(aux->elemento);
 	}
 
-	// 6. ELIMINACIÓN QUIRÚRGICA (Crucial para listas dobles)
 	void eliminarPos(uint pos) {
 		if (pos >= lon) return;
 
-		Nodo* aux = ini;
+		NodoDoble<T>* aux = ini;
 
-		// Si es el único elemento
 		if (lon == 1) {
 			ini = fin = nullptr;
 		}
-		// Si eliminamos el primero
 		else if (pos == 0) {
 			ini = ini->sig;
 			ini->ant = nullptr;
 		}
-		// Si eliminamos el último
 		else if (pos == lon - 1) {
 			aux = fin;
 			fin = fin->ant;
 			fin->sig = nullptr;
 		}
-		// Si eliminamos uno en el medio
 		else {
 			for (uint i = 0; i < pos; i++) aux = aux->sig;
-			aux->ant->sig = aux->sig; // El anterior salta al siguiente
-			aux->sig->ant = aux->ant; // El siguiente salta al anterior
+			aux->ant->sig = aux->sig;
+			aux->sig->ant = aux->ant;
 		}
 
 		delete aux;
 		lon--;
 	}
 
-	
 	T* buscar(function<bool(T)> criterio) {
 		return buscarRecursivoAux(ini, criterio);
 	}
-	// ==========================================================
-	// 8. CLASE ITERADOR ANIDADA 
-	// Esto permite usar ciclos \'for (auto i : miLista)\'
-	// ==========================================================
-	class Iterador {
-	private:
-		Nodo* actual;
-	public:
-		Iterador(Nodo* nodo) : actual(nodo) {}
 
-		// Sobrecarga del operador ++ (Avanzar)
-		Iterador& operator++() {
-			if (actual) actual = actual->sig;
-			return *this;
-		}
+	// ITERADOR
+	Iterador<T> begin() { return Iterador<T>(ini); }
+	Iterador<T> end() { return Iterador<T>(nullptr); }
 
-		// Sobrecarga del operador * (Obtener valor)
-		T& operator*() { return actual->elemento; }
-
-		// Sobrecarga del operador != (Comparar fin)
-		bool operator!=(const Iterador& otro) const { return actual != otro.actual; }
-	};
-
-	// Métodos para que el Iterador sepa dónde empezar y terminar
-	Iterador begin() { return Iterador(ini); }
-	Iterador end() { return Iterador(nullptr); }
-
-
-
-	// Método para obtener el ranking numérico (índice + 1)
 	int obtenerPuesto(T elementoABuscar) {
 		int puesto = 1;
-		Nodo* aux = ini;
+		NodoDoble<T>* aux = ini;
 		while (aux != nullptr) {
-			// Comparamos directamente los punteros. Si son el mismo objeto en memoria, es este.
-			if (aux->elemento == elementoABuscar) {
-				return puesto;
-			}
+			if (aux->elemento == elementoABuscar) return puesto;
 			aux = aux->sig;
 			puesto++;
 		}
-		return -1; // Por si ocurre un error y no está en la lista
+		return -1;
 	}
 
-	// Método "envoltura" (wrapper) principal que inicia el Merge Sort
+	// ALGORITMOS DE ORDENAMIENTO
 	void ordenar(function<bool(T, T)> criterio) {
-		if (lon < 2) return; // Si hay 0 o 1 elemento, ya está ordenado
-
-		// Llamamos a la función recursiva principal pasando el inicio de la lista
+		if (lon < 2) return;
 		ini = mergeSort(ini, criterio);
-
-		// Después de que los punteros "sig" se ordenaron, reconstruimos los punteros "ant" y el "fin"
 		reconstruirPunteros();
 	}
 
-	// ==========================================================
-	// ALGORITMO AVANZADO 2: QUICK SORT O(n log n) - Estudiante 2
-	// ==========================================================
 	void ordenarQuick(function<bool(T, T)> criterio) {
 		if (lon < 2) return;
 		quickSortAux(ini, fin, criterio);
 	}
 
-	// ==========================================================
-	// ALGORITMO AVANZADO 3: SHELL SORT O(n log^2 n) - Estudiante 3
-	// ==========================================================
 	void ordenarShell(function<bool(T, T)> criterio) {
 		if (lon < 2) return;
 
-		// Convertimos temporalmente a un vector para poder hacer saltos (Gaps) eficientemente
-		vector<Nodo*> nodos;
-		Nodo* actual = ini;
+		vector<NodoDoble<T>*> nodos;
+		NodoDoble<T>* actual = ini;
 		while (actual != nullptr) {
 			nodos.push_back(actual);
 			actual = actual->sig;
@@ -471,8 +417,6 @@ public:
 			}
 		}
 	}
-
-
 };
 
 
@@ -648,23 +592,23 @@ public:
 	Pila() {
 		cima = nullptr;
 	}
-	void push(T valor) {
+	void Agregar_a_cima(T valor) {
 		Nodo<T>* nuevo = new Nodo<T>(valor);
 		nuevo->siguiente = cima;
 		cima = nuevo;
 	}
 	~Pila() {
 		while (cima != nullptr) {
-			pop();
+			Eliminar_cima();
 		}
 	}
-	void pop() {
+	void Eliminar_cima() {
 		if (cima == nullptr) return;
 		Nodo<T>* temp = cima;
 		cima = cima->siguiente;
 		delete temp;
 	}
-	T top() {
+	T get_Cima_dato() {
 		return cima ? cima->dato : T();
 	}
 	bool isEmpty() {
@@ -700,7 +644,7 @@ public:
 	~Cola() {
 		vaciarRecursivo();
 	}
-	void enqueue(T valor) {
+	void Agregar_a_cola(T valor) {
 		Nodo<T>* nuevo = new Nodo<T>(valor);
 		if (final == nullptr) {
 			frente = final = nuevo;
@@ -709,7 +653,7 @@ public:
 		final->siguiente = nuevo;
 		final = nuevo;
 	}
-	void dequeue() {
+	void Eliminar_frente() {
 		if (frente == nullptr) return;
 		Nodo<T>* temp = frente;
 		frente = frente->siguiente;
@@ -717,7 +661,7 @@ public:
 			final = nullptr;
 		delete temp;
 	}
-	T front() {
+	T Obtener_front() {
 		return frente ? frente->dato : T();
 	}
 	bool isEmpty() {
@@ -977,20 +921,20 @@ public:
 
 		// FIX: Agregamos "&& i < banco_preguntas.size()" para no desbordar la memoria
 		for (int i = 0; i < ejercicios_por_leccion && i < banco_preguntas.size(); i++) {
-			ejercicios.enqueue(banco_preguntas[i]);
+			ejercicios.Agregar_a_cola(banco_preguntas[i]);
 		}
 	}
 
 	int administrar_cola(char respuesta_usuario) {
-		Ejercicio temp = ejercicios.front();
+		Ejercicio temp = ejercicios.Obtener_front();
 
 		if (!temp.verificar_respuesta(respuesta_usuario)) {
-			ejercicios.enqueue(temp); //Si responde INCORRECTAMENTE, se vuelve a agregar el ejercicio al final de la cola
-			ejercicios.dequeue();
+			ejercicios.Agregar_a_cola(temp); //Si responde INCORRECTAMENTE, se vuelve a agregar el ejercicio al final de la cola
+			ejercicios.Eliminar_frente();
 			return 1;
 		}
 		else {
-			ejercicios.dequeue(); //Caso contrario, se elimina el ejercicio de la cola
+			ejercicios.Eliminar_frente(); //Caso contrario, se elimina el ejercicio de la cola
 			return 0;
 		}
 	}
@@ -1039,7 +983,7 @@ public:
 		for (int i = 0; i < ejercicios_por_leccion; i++) {
 			system("cls");
 
-			Ejercicio temp = ejercicios.front();
+			Ejercicio temp = ejercicios.Obtener_front();
 
 			// Título y Pregunta Centrados
 			InterfazConsola::escribirCentrado("--- EJERCICIO " + to_string(i + 1) + " ---", ancho, alto, propY, -2, InterfazConsola::colorAmarillo + InterfazConsola::textoNegrita);
@@ -1086,7 +1030,7 @@ public:
 		int intento_repaso = 1;
 		while (!ejercicios.isEmpty()) {
 			system("cls");
-			Ejercicio temp = ejercicios.front();
+			Ejercicio temp = ejercicios.Obtener_front();
 
 			InterfazConsola::escribirCentrado("--- REPASO " + to_string(intento_repaso) + " ---", ancho, alto, propY, -2, InterfazConsola::colorRosa + InterfazConsola::textoNegrita);
 			InterfazConsola::escribirCentrado(temp.getPregunta(), ancho, alto, propY, 1, InterfazConsola::colorVerdeAgua);
@@ -1546,7 +1490,7 @@ private:
 			// ==================== LÓGICA DE NAVEGACIÓN Y VALIDACIONES ====================
 			if (ventana_actual == "v_main") {
 				if (op == '1') {
-					historial_ventanas.push(ventana_actual);
+					historial_ventanas.Agregar_a_cima(ventana_actual);
 					ventana_actual = "v_idioma";
 				}
 			}
@@ -1554,7 +1498,7 @@ private:
 				if (op == '1') {
 					// VALIDACIÓN: ¿Tiene el curso de Inglés activo?
 					if (PERSONA_actual->getInglesActivo_o_no()) {
-						historial_ventanas.push(ventana_actual);
+						historial_ventanas.Agregar_a_cima(ventana_actual);
 						ventana_actual = "v_unidad";
 						idioma_actual = "Ingles";
 					}
@@ -1566,7 +1510,7 @@ private:
 				else if (op == '2') {
 					// VALIDACIÓN: ¿Tiene el curso de Alemán activo?
 					if (PERSONA_actual->getAlemanActivo_o_no()) {
-						historial_ventanas.push(ventana_actual);
+						historial_ventanas.Agregar_a_cima(ventana_actual);
 						ventana_actual = "v_unidad";
 						idioma_actual = "Aleman";
 					}
@@ -1586,7 +1530,7 @@ private:
 					else if (idioma_actual == "Aleman") acceso_unidad = PERSONA_actual->getUnidadAlemanActivo_o_no(uni_num);
 
 					if (acceso_unidad) {
-						historial_ventanas.push(ventana_actual);
+						historial_ventanas.Agregar_a_cima(ventana_actual);
 						ventana_actual = "v_leccion";
 						unidad_actual = uni_num - 1; // Para cálculos de índice (0 o 1)
 					}
@@ -1692,8 +1636,8 @@ private:
 			// LÓGICA PARA REGRESAR CON SPACEBAR 
 			if (op == ' ' && ventana_actual != "v_main") {
 				if (!historial_ventanas.isEmpty()) {
-					ventana_actual = historial_ventanas.top();
-					historial_ventanas.pop();
+					ventana_actual = historial_ventanas.get_Cima_dato();
+					historial_ventanas.Eliminar_cima();
 				}
 			}
 
