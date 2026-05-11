@@ -47,7 +47,7 @@ public:
 		return frente == nullptr;
 	}
 
-	// MÉTODO RECURSIVO 3: Vaciar toda la cola (Limpieza profunda)
+	// MÉTODO RECURSIVO para vaciar toda la cola 
 	void vaciarRecursivo() {
 		if (frente != nullptr) {
 			vaciarAux(frente);

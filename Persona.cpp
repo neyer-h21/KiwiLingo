@@ -15,7 +15,7 @@ Persona::Persona(string nombre_usuario, string contrasena) {
 	this->experiencia = 0;
 	this->experienciaIngles = 0;
 	this->experienciaAleman = 0;
-	this->monedaKiwi = 5; // PRUEBA REALIDAD 5
+	this->monedaKiwi = 5; 
 	this->energia = 15;
 }
 string Persona::getNombreUsuario() { return nombre_usuario; }
@@ -94,7 +94,7 @@ void Persona::deserializar(vector<string>& datosLinea) {
 		monedaKiwi = stoi(datosLinea[5]);
 		energia = stoi(datosLinea[6]);
 
-		int index = 7; // <--- CORRECCIÓN VITAL: Ahora la matriz empieza en la posición 7
+		int index = 7; // la matriz empieza en la posición 7
 		auto& matriz = miProgreso.getMatriz();
 		for (int i = 0; i < matriz.size(); i++) {
 			for (int j = 0; j < matriz[i].size(); j++) {

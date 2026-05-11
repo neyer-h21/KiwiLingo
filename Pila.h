@@ -39,7 +39,7 @@ public:
 	bool isEmpty() {
 		return cima == nullptr;
 	}
-	// MÉTODO RECURSIVO 2: Contar elementos en la Pila
+	// MÉTODO RECURSIVO para contar elementos en la Pila
 	int contarElementos() {
 		return contarAux(cima);
 	}

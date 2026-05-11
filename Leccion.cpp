@@ -18,7 +18,7 @@ void Leccion::agregar_ejercicio_cola(vector<Ejercicio> banco_preguntas) {
 	//mezcla aleatoriamente el vector de preguntas
 	shuffle(banco_preguntas.begin(), banco_preguntas.end(), generador);
 
-	// FIX: Agregamos "&& i < banco_preguntas.size()" para no desbordar la memoria
+	// Agregamos "&& i < banco_preguntas.size()" para no desbordar la memoria
 	for (int i = 0; i < ejercicios_por_leccion && i < banco_preguntas.size(); i++) {
 		ejercicios.Agregar_a_cola(banco_preguntas[i]);
 	}
@@ -94,11 +94,11 @@ int Leccion::ejecutar_leccion() {
 			InterfazConsola::escribirEnPantalla(temp_opciones[j], ancho, alto, propX, propY, 4 + j);
 		}
 
-		// Ingreso de respuesta
+		
 		char op = ' ';
 		InterfazConsola::escribirEnPantalla("Escriba su respuesta (a/b/c): ", ancho, alto, propX, propY, 9, InterfazConsola::colorVerde);
 		cin >> op;
-		// ---> CONVERSIÓN A MINÚSCULA AQUÍ <---
+		//CONVERSIÓN A MINÚSCULA 
 		op = tolower(op);
 		int fallo = administrar_cola(op);
 		ejercicios_erroneos += fallo;
@@ -142,12 +142,12 @@ int Leccion::ejecutar_leccion() {
 		char op = ' ';
 		InterfazConsola::escribirEnPantalla("Escriba su respuesta (a/b/c): ", ancho, alto, propX, propY, 9, InterfazConsola::colorVerde);
 		cin >> op;
-		// ---> CONVERSIÓN A MINÚSCULA AQUÍ <---
+		//CONVERSIÓN A MINÚSCULA 
 		op = tolower(op);
 		int fallo = administrar_cola(op);
 
 		if (fallo == 0) {
-			// ---> AQUI ESTÁ EL CAMBIO <---
+		
 			// Sumamos 5 de EXP por lograrlo en el repaso
 			exp_local += 5;
 

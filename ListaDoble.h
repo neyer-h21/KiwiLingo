@@ -4,7 +4,7 @@
 
 #include <functional> 
 using namespace std;
-typedef unsigned int uint; // Para mantener la nomenclatura que prefieres
+typedef unsigned int uint; 
 template <typename T>
 class ListaDoble {
 private:
@@ -107,7 +107,7 @@ private:
 	}
 
 public:
-	// CONSTRUCTOR Y DESTRUCTOR
+	
 	ListaDoble() : ini(nullptr), fin(nullptr), lon(0) {}
 
 	~ListaDoble() {

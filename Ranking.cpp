@@ -12,7 +12,7 @@ void Ranking::fisherYates(vector<Persona*>& A) {
 void Ranking::mostrarRanking(ListaDoble<Persona*>& PERSONAS_lista, Persona*& PERSONA_actual, int  ancho, int alto) {
 	// 1. Para ordenar a los usuarios de MAYOR a MENOR experiencia:
 	PERSONAS_lista.ordenar([](Persona* a, Persona* b) {
-		return a->getExperiencia() > b->getExperiencia(); // Cambia el < para invertir orden
+		return a->getExperiencia() > b->getExperiencia(); 
 		});
 
 	bool dentroDelTop = false;
@@ -26,7 +26,7 @@ void Ranking::mostrarRanking(ListaDoble<Persona*>& PERSONAS_lista, Persona*& PER
 		{
 			Persona* actual = *temp;
 
-			// ¡Truco Pro! Comparamos directamente los punteros en lugar de los strings
+			
 			if (actual == PERSONA_actual)
 			{
 				dentroDelTop = true;
@@ -70,9 +70,8 @@ void Ranking::listarPersonalizado(ListaDoble<Persona*>& PERSONAS_lista, int anch
 
 	float propX = 0.35f;
 	float propY = 0.3f;
-	// =========================================================================
-	// NUEVA FUNCIÓN LAMBDA: Paginación Inteligente
-	// =========================================================================
+	//Paginación 
+	
 	auto imprimirPaginado = [&](string titulo, vector<Persona*>& resultados, int tipoExp) {
 		int totalResultados = static_cast<int>(resultados.size());
 		int pageSize = 20; // Límite de usuarios por página
@@ -100,7 +99,7 @@ void Ranking::listarPersonalizado(ListaDoble<Persona*>& PERSONAS_lista, int anch
 
 					string texto = to_string(i + 1) + ". " + p->getNombreUsuario() + " | EXP: " + to_string(expMostrar) + " | Cursos: " + p->getIdiomas();
 
-					// Imprimimos con espacio simple (lineaY) para que quepan 20 usuarios sin deformar la pantalla
+					
 					InterfazConsola::escribirEnPantalla(texto, ancho, alto, 0.25f, 0.15f, lineaY, InterfazConsola::colorVerdeAgua);
 					lineaY++;
 				}
@@ -120,7 +119,7 @@ void Ranking::listarPersonalizado(ListaDoble<Persona*>& PERSONAS_lista, int anch
 			// ================= CAPTURA DE TECLAS =================
 			int tecla = _getch();
 			if (tecla == 224 || tecla == 0) {
-				tecla = _getch(); // Captura de tecla extendida (Flechas)
+				tecla = _getch(); // Captura de tecla flechas
 				// SOLO permitimos navegar si hay más de 1 página
 				if (totalPaginas > 1) {
 					if (tecla == DERECHA && paginaActual < totalPaginas) paginaActual++;

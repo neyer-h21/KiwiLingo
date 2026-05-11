@@ -19,7 +19,7 @@ string InterfazConsola::colorCian = "\x1b[38;2;0;255;255m";
 string InterfazConsola::colorNaranja = "\x1b[38;2;255;150;40m";
 
 
-// ---> ¡AGREGA ESTAS 3 LÍNEAS PARA SOLUCIONAR EL ERROR! <---
+
 const string InterfazConsola::tNegrita = "\x1b[1m";
 const string InterfazConsola::tSubrayado = "\x1b[4m";
 const string InterfazConsola::tParpadeo = "\x1b[5m";
@@ -66,7 +66,7 @@ void InterfazConsola::ConfigurarConsola() {
 	ShowWindow(consoleWindow, SW_MAXIMIZE);
 	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
 
-	// ---> MAGIA AQUÍ: Forzamos la consola a leer caracteres especiales UTF-8 <---
+	
 	SetConsoleOutputCP(CP_UTF8);
 
 	CONSOLE_FONT_INFOEX cfi = { 0 };

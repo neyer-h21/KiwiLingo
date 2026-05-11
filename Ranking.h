@@ -16,7 +16,7 @@ using namespace System;
 
 class Ranking {
 public:
-	// Algoritmo de desordenamiento de Fisher-Yates (Para la opción aleatoria)
+	// Algoritmo de desordenamiento de Fisher-Yates para la opción aleatoria
 	static void fisherYates(vector<Persona*>& A);
 	static void mostrarRanking(ListaDoble<Persona*>& PERSONAS_lista, Persona*& PERSONA_actual, int  ancho, int alto);
 	static void listarPersonalizado(ListaDoble<Persona*>& PERSONAS_lista, int ancho, int alto);
