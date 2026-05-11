@@ -1,4 +1,4 @@
-#include "pch.h"
+Ôªø#include "pch.h"
 #include "KiwilingoApp.h"
 
 void KiwilingoApp::guardarPersonas() {
@@ -33,10 +33,10 @@ void KiwilingoApp::inyectarUsuariosPrueba() {
 
 	random_device rd;
 	mt19937 generador(rd());
-	uniform_int_distribution<int> distribucionNombres(0, usuariosBase.size() - 1);
-	// Aumentamos el rango de experiencia para que el ranking sea m·s variado
+	uniform_int_distribution<int> distribucionNombres(0, static_cast<int>(usuariosBase.size()) - 1);
+	// Aumentamos el rango de experiencia para que el ranking sea m√°s variado
 	uniform_int_distribution<int> distribucionExp(10, 500);
-	// Generador para elegir el idioma al azar (1: InglÈs, 2: Alem·n, 3: Ambos)
+	// Generador para elegir el idioma al azar (1: Ingl√©s, 2: Alem√°n, 3: Ambos)
 	uniform_int_distribution<int> distribucionIdiomas(1, 3);
 
 	// Bucle de exactamente 50 usuarios
@@ -44,14 +44,14 @@ void KiwilingoApp::inyectarUsuariosPrueba() {
 	{
 		int indiceAleatorio = distribucionNombres(generador);
 
-		// Creamos un nombre ⁄NICO combinando el nombre base con el n˙mero de iteraciÛn
+		// Creamos un nombre √öNICO combinando el nombre base con el n√∫mero de iteraci√≥n
 		string nombreUnico = usuariosBase[indiceAleatorio] + "_" + to_string(i);
 
 		Persona* nuevaPersona = new Persona(nombreUnico, "12345");
 
 		int opcionIdioma = distribucionIdiomas(generador);
 
-		// Dependiendo de la suerte, el usuario de prueba tendr· InglÈs, Alem·n o ambos
+		// Dependiendo de la suerte, el usuario de prueba tendr√° Ingl√©s, Alem√°n o ambos
 		if (opcionIdioma == 1 || opcionIdioma == 3) {
 			nuevaPersona->setActivarIngles();
 			nuevaPersona->setActivarUnidadInglesPorNumero(1);
@@ -62,7 +62,7 @@ void KiwilingoApp::inyectarUsuariosPrueba() {
 			nuevaPersona->setActivarAleman();
 			nuevaPersona->setActivarUnidadAlemanPorNumero(1);
 			nuevaPersona->setActivarLeccionAlemanPorNumero(1);
-			// Le damos un multiplicador aleatorio para que la experiencia no sea simÈtrica
+			// Le damos un multiplicador aleatorio para que la experiencia no sea sim√©trica
 			nuevaPersona->setAgregarExperienciaAleman(distribucionExp(generador) + 40);
 		}
 
@@ -76,7 +76,7 @@ void KiwilingoApp::inyectarUsuariosPrueba() {
 void KiwilingoApp::menu(string ventana) {
 	system("cls"); // Limpia la consola
 
-	// Obtenemos el tamaÒo de la pantalla una sola vez
+	// Obtenemos el tama√±o de la pantalla una sola vez
 	int ancho = InterfazConsola::getConsoleWidth();
 	int alto = InterfazConsola::getConsoleHeight();
 	float propX = 0.35f; // Mueve el bloque horizontalmente (35% de la pantalla)
@@ -128,7 +128,7 @@ void KiwilingoApp::APRENDER_IDIOMA() {
 		menu(ventana_actual);
 		op = _getch();
 
-		// ==================== L”GICA DE NAVEGACI”N Y VALIDACIONES ====================
+		// ==================== L√ìGICA DE NAVEGACI√ìN Y VALIDACIONES ====================
 		if (ventana_actual == "v_main") {
 			if (op == '1') {
 				historial_ventanas.Agregar_a_cima(ventana_actual);
@@ -137,7 +137,7 @@ void KiwilingoApp::APRENDER_IDIOMA() {
 		}
 		else if (ventana_actual == "v_idioma") {
 			if (op == '1') {
-				// VALIDACI”N: øTiene el curso de InglÈs activo?
+				// VALIDACI√ìN: ¬øTiene el curso de Ingl√©s activo?
 				if (PERSONA_actual->getInglesActivo_o_no()) {
 					historial_ventanas.Agregar_a_cima(ventana_actual);
 					ventana_actual = "v_unidad";
@@ -149,7 +149,7 @@ void KiwilingoApp::APRENDER_IDIOMA() {
 				}
 			}
 			else if (op == '2') {
-				// VALIDACI”N: øTiene el curso de Alem·n activo?
+				// VALIDACI√ìN: ¬øTiene el curso de Alem√°n activo?
 				if (PERSONA_actual->getAlemanActivo_o_no()) {
 					historial_ventanas.Agregar_a_cima(ventana_actual);
 					ventana_actual = "v_unidad";
@@ -166,14 +166,14 @@ void KiwilingoApp::APRENDER_IDIOMA() {
 			if (uni_num != 0) {
 				bool acceso_unidad = false;
 
-				// VALIDACI”N: øTiene la Unidad desbloqueada?
+				// VALIDACI√ìN: ¬øTiene la Unidad desbloqueada?
 				if (idioma_actual == "Ingles") acceso_unidad = PERSONA_actual->getUnidadInglesActivo_o_no(uni_num);
 				else if (idioma_actual == "Aleman") acceso_unidad = PERSONA_actual->getUnidadAlemanActivo_o_no(uni_num);
 
 				if (acceso_unidad) {
 					historial_ventanas.Agregar_a_cima(ventana_actual);
 					ventana_actual = "v_leccion";
-					unidad_actual = uni_num - 1; // Para c·lculos de Ìndice (0 o 1)
+					unidad_actual = uni_num - 1; // Para c√°lculos de √≠ndice (0 o 1)
 				}
 				else {
 					InterfazConsola::escribirEnPantalla("[CANDADO] Unidad bloqueada. Completa la anterior primero.", ancho, alto, propX, propY, 10, InterfazConsola::colorAmarillo);
@@ -186,20 +186,20 @@ void KiwilingoApp::APRENDER_IDIOMA() {
 			if (lec_num != 0) {
 				bool acceso_leccion = false;
 
-				// VALIDACI”N: øTiene la LecciÛn desbloqueada?
+				// VALIDACI√ìN: ¬øTiene la Lecci√≥n desbloqueada?
 				if (idioma_actual == "Ingles") acceso_leccion = PERSONA_actual->getLeccionInglesActivo_o_no(lec_num);
 				else if (idioma_actual == "Aleman") acceso_leccion = PERSONA_actual->getLeccionAlemanActivo_o_no(lec_num);
 
 				if (acceso_leccion) {
 
-					// ==================== SISTEMA DE ENERGÕA ====================
+					// ==================== SISTEMA DE ENERG√çA ====================
 					if (PERSONA_actual->getEnergia() < 8) {
 						InterfazConsola::escribirEnPantalla("[!] ENERGIA INSUFICIENTE. La leccion cuesta 8 y tienes " + to_string(PERSONA_actual->getEnergia()) + ".", ancho, alto, propX, propY, 10, InterfazConsola::colorRojo);
 						InterfazConsola::escribirEnPantalla("Visita la Tienda en el Menu Principal.", ancho, alto, propX, propY, 11, InterfazConsola::colorPlomo);
 						Sleep(2500);
 					}
 					else {
-						// 1. Descontar energÌa antes de entrar
+						// 1. Descontar energ√≠a antes de entrar
 						PERSONA_actual->gastarEnergia(8);
 
 						// 2. Cargar el archivo correspondiente
@@ -210,7 +210,7 @@ void KiwilingoApp::APRENDER_IDIOMA() {
 						// 3. Ejecutar y recibir la experiencia
 						int exp_ganada = leccion->ejecutar_leccion();
 
-						// 4. LÛgica post-lecciÛn (Recompensas y Desbloqueos)
+						// 4. L√≥gica post-lecci√≥n (Recompensas y Desbloqueos)
 						if (exp_ganada >= 0) {
 							if (idioma_actual == "Ingles") {
 								PERSONA_actual->setAgregarExperienciaIngles(exp_ganada);
@@ -221,15 +221,15 @@ void KiwilingoApp::APRENDER_IDIOMA() {
 
 							PERSONA_actual->setAgregarMonedaKiwi(5); // Recompensa de 5 kiwis
 
-							// PANTALLA DE VICTORIA REDISE—ADA
+							// PANTALLA DE VICTORIA REDISE√ëADA
 							Console::Clear();
 							InterfazConsola::escribirCentrado("==============================================", ancho, alto, 0.4f, 0, InterfazConsola::colorVerde);
-							InterfazConsola::escribirCentrado("°LECCION SUPERADA!", ancho, alto, 0.4f, 2, InterfazConsola::colorVerde + InterfazConsola::textoNegrita + InterfazConsola::textoParpadeo);
+							InterfazConsola::escribirCentrado("¬°LECCION SUPERADA!", ancho, alto, 0.4f, 2, InterfazConsola::colorVerde + InterfazConsola::textoNegrita + InterfazConsola::textoParpadeo);
 							InterfazConsola::escribirCentrado("+ " + to_string(exp_ganada) + " EXP agregada a tu perfil.", ancho, alto, 0.4f, 4, InterfazConsola::colorVerdeAgua);
 							InterfazConsola::escribirCentrado("+ 5 KIWIS obtenidos.", ancho, alto, 0.4f, 5, InterfazConsola::colorAmarillo);
 							InterfazConsola::escribirCentrado("==============================================", ancho, alto, 0.4f, 7, InterfazConsola::colorVerde);
 
-							// L”GICA DE PROGRESO (Desbloquear la siguiente y Medallas)
+							// L√ìGICA DE PROGRESO (Desbloquear la siguiente y Medallas)
 							if (idioma_actual == "Ingles") {
 								if (unidad_actual == 0 && lec_num == 1) {
 									PERSONA_actual->setActivarLeccionInglesPorNumero(2); // Desbloquea U1-L2
@@ -262,7 +262,7 @@ void KiwilingoApp::APRENDER_IDIOMA() {
 							}
 
 							// Acomodamos el cursor al centro para que el "Presione una tecla" de system("pause") se vea ordenado
-							InterfazConsola::gotoxy(ancho / 2 - 15, alto * 0.4f + 9);
+							InterfazConsola::gotoxy(static_cast<short>(ancho / 2 - 15), static_cast<short>(alto * 0.4f + 9));
 							system("pause");
 						}
 					}
@@ -274,7 +274,7 @@ void KiwilingoApp::APRENDER_IDIOMA() {
 			}
 		}
 
-		// L”GICA PARA REGRESAR CON SPACEBAR 
+		// L√ìGICA PARA REGRESAR CON SPACEBAR 
 		if (op == ' ' && ventana_actual != "v_main") {
 			if (!historial_ventanas.isEmpty()) {
 				ventana_actual = historial_ventanas.get_Cima_dato();
@@ -390,7 +390,7 @@ void KiwilingoApp::DibujarLogoInicial() {
 		};
 		auto Creditos = [&]() {
 			float posicionY = 0.4f;
-			InterfazConsola::dibujarArteASCII(agradecimiento, InterfazConsola::colorAmarillo, 0, -0.3f * alto, ancho, alto);
+			InterfazConsola::dibujarArteASCII(agradecimiento, InterfazConsola::colorAmarillo, 0, static_cast<int>(-0.3f * alto), ancho, alto);
 			InterfazConsola::escribirCentrado("DESARROLLADORES", ancho, alto, posicionY, 0, InterfazConsola::colorCian);
 			InterfazConsola::escribirCentrado("Abril Abigail Cirineo Sanchez", ancho, alto, posicionY, 3, InterfazConsola::colorAmarillo);
 			InterfazConsola::escribirCentrado("Elem Neyer Morales Penadillo", ancho, alto, posicionY, 5, InterfazConsola::colorAmarillo);
@@ -431,8 +431,8 @@ void KiwilingoApp::DibujarLogoInicial() {
 			if (acceder_menu_principal)
 			{
 				menu_Principal();
-				acceder_menu_principal = false; // Reiniciamos la variable para que no entre al men˙ principal sin pasar por el login/registro
-				opcion = 1; // Reiniciamos la opciÛn para que siempre seleccione "Iniciar SesiÛn" al volver al men˙ inicial
+				acceder_menu_principal = false; // Reiniciamos la variable para que no entre al men√∫ principal sin pasar por el login/registro
+				opcion = 1; // Reiniciamos la opci√≥n para que siempre seleccione "Iniciar Sesi√≥n" al volver al men√∫ inicial
 			}
 
 		}
@@ -442,7 +442,7 @@ void KiwilingoApp::DibujarLogoInicial() {
 		Console::Clear();
 		int ancho = InterfazConsola::getConsoleWidth();
 		int alto = InterfazConsola::getConsoleHeight();
-		int indiceSeleccion = 1; // Para saber quÈ opciÛn est· seleccionada (1 = Iniciar SesiÛn, 2 = Registrarse, 3 = Salir)
+		int indiceSeleccion = 1; // Para saber qu√© opci√≥n est√° seleccionada (1 = Iniciar Sesi√≥n, 2 = Registrarse, 3 = Salir)
 		vector <string> INICIAR_SESION = {
 			"  ___       _      _              ____            _             ",
 			" |_ _|_ __ (_) ___(_) __ _ _ __  / ___|  ___  ___(_) ___  _ __  ",
@@ -546,31 +546,31 @@ void KiwilingoApp::DibujarLogoInicial() {
 				if (tecla == 224 || tecla == 0)
 				{
 					// Como es extendida, llamamos a _getch() de nuevo 
-					// para obtener el cÛdigo real de la flecha
+					// para obtener el c√≥digo real de la flecha
 					tecla = _getch();
 
 					if (tecla == ARRIBA) {
 
-						// AquÌ pones tu lÛgica para subir en el men˙
+						// Aqu√≠ pones tu l√≥gica para subir en el men√∫
 						if (indiceSeleccion <= 1)
 						{
-							indiceSeleccion = 3; // Si estamos en la opciÛn 1, vamos a la 3
+							indiceSeleccion = 3; // Si estamos en la opci√≥n 1, vamos a la 3
 						}
 						else
 						{
-							indiceSeleccion--; // Si estamos en la opciÛn 2 o 3, bajamos uno
+							indiceSeleccion--; // Si estamos en la opci√≥n 2 o 3, bajamos uno
 						}
 					}
 					else if (tecla == ABAJO) {
 
-						// AquÌ pones tu lÛgica para bajar en el men˙
+						// Aqu√≠ pones tu l√≥gica para bajar en el men√∫
 						if (indiceSeleccion >= 3)
 						{
-							indiceSeleccion = 1; // Si estamos en la opciÛn 3, vamos a la 1
+							indiceSeleccion = 1; // Si estamos en la opci√≥n 3, vamos a la 1
 						}
 						else
 						{
-							indiceSeleccion++; // Si estamos en la opciÛn 1 o 2, subimos uno
+							indiceSeleccion++; // Si estamos en la opci√≥n 1 o 2, subimos uno
 						}
 					}
 
@@ -581,14 +581,14 @@ void KiwilingoApp::DibujarLogoInicial() {
 				}
 				else
 				{
-					// 3. Si no fue 224 o 0, es una tecla normal (letras, n˙meros, Enter)
+					// 3. Si no fue 224 o 0, es una tecla normal (letras, n√∫meros, Enter)
 					if (tecla == ENTER) {
-						opcion = indiceSeleccion; // Guardamos la opciÛn seleccionada
+						opcion = indiceSeleccion; // Guardamos la opci√≥n seleccionada
 						break; // Rompe el while y sale
 					}
-					// Si quieres salir con la tecla ESC (cÛdigo 27)
+					// Si quieres salir con la tecla ESC (c√≥digo 27)
 					else if (tecla == ESC) {
-						opcion = 3; // Guardamos la opciÛn seleccionada
+						opcion = 3; // Guardamos la opci√≥n seleccionada
 						break; // Rompe el while y sale
 					}
 					else if (tecla == '5')
@@ -608,9 +608,9 @@ void KiwilingoApp::DibujarLogoInicial() {
 	}
 
 	bool KiwilingoApp::iniciar_sesion() {
-		float proporcionY = 0.4f; // ProporciÛn vertical para el primer texto
+		float proporcionY = 0.4f; // Proporci√≥n vertical para el primer texto
 		float proposicionX = 0.45f;
-		// 1. Calculas el tamaÒo UNA SOLA VEZ al entrar a la pantalla
+		// 1. Calculas el tama√±o UNA SOLA VEZ al entrar a la pantalla
 		int anchoPantalla = InterfazConsola::getConsoleWidth();
 		int altoPantalla = InterfazConsola::getConsoleHeight();
 		do {
@@ -619,14 +619,14 @@ void KiwilingoApp::DibujarLogoInicial() {
 			string usuario;
 			getline(cin >> ws, usuario);
 
-			// 1. Guardamos el puntero al puntero sin desreferenciar a˙n
+			// 1. Guardamos el puntero al puntero sin desreferenciar a√∫n
 			Persona** resultadoBusqueda = PERSONAS_lista.buscar([&](Persona* persona) {
 				return persona->getNombreUsuario() == usuario;
 				});
 
-			// 2. Verificamos si encontrÛ algo
+			// 2. Verificamos si encontr√≥ algo
 			if (resultadoBusqueda != nullptr) {
-				Persona* temp = *resultadoBusqueda; // Ahora sÌ es seguro extraer a la Persona
+				Persona* temp = *resultadoBusqueda; // Ahora s√≠ es seguro extraer a la Persona
 
 				while (true) {
 					InterfazConsola::escribirEnPantalla("INGRESE SU CONTRASENA: ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 1);
@@ -634,11 +634,11 @@ void KiwilingoApp::DibujarLogoInicial() {
 					getline(cin >> ws, contrasena);
 					if (temp->getContrasena() == contrasena) {
 						PERSONA_actual = temp; // Asignamos la Persona encontrada a la variable global
-						return true; // …xito
+						return true; // √âxito
 					}
 					else {
-						InterfazConsola::escribirEnPantalla("ContraseÒa incorrecta.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2);
-						InterfazConsola::escribirEnPantalla("[1]IntÈntalo de nuevo.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
+						InterfazConsola::escribirEnPantalla("Contrase√±a incorrecta.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2);
+						InterfazConsola::escribirEnPantalla("[1]Int√©ntalo de nuevo.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
 						InterfazConsola::escribirEnPantalla("[0]SALIR.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 4);
 
 						if (_getch() == '0') return false;
@@ -654,7 +654,7 @@ void KiwilingoApp::DibujarLogoInicial() {
 			}
 			else {
 				InterfazConsola::escribirEnPantalla("Usuario no encontrado.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 1);
-				InterfazConsola::escribirEnPantalla("[1]IntÈntalo de nuevo.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2);
+				InterfazConsola::escribirEnPantalla("[1]Int√©ntalo de nuevo.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2);
 				InterfazConsola::escribirEnPantalla("[0]SALIR.", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
 
 				if (_getch() == '0') return false;
@@ -666,9 +666,9 @@ void KiwilingoApp::DibujarLogoInicial() {
 
 	bool KiwilingoApp::registrarse() {
 
-		float proporcionY = 0.4f; // ProporciÛn vertical para el primer texto
+		float proporcionY = 0.4f; // Proporci√≥n vertical para el primer texto
 		float proposicionX = 0.4f;
-		// 1. Calculas el tamaÒo UNA SOLA VEZ al entrar a la pantalla
+		// 1. Calculas el tama√±o UNA SOLA VEZ al entrar a la pantalla
 		int anchoPantalla = InterfazConsola::getConsoleWidth();
 		int altoPantalla = InterfazConsola::getConsoleHeight();
 		string usuario;
@@ -724,7 +724,7 @@ void KiwilingoApp::DibujarLogoInicial() {
 		InterfazConsola::escribirEnPantalla(" Lo necesitaras luego", anchoPantalla, altoPantalla, proposicionX, proporcionY, 9);
 		InterfazConsola::escribirEnPantalla(" ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 10);
 		system("pause");
-		PERSONA_actual = nuevaPersona; // Iniciamos sesiÛn autom·ticamente con el nuevo usuario
+		PERSONA_actual = nuevaPersona; // Iniciamos sesi√≥n autom√°ticamente con el nuevo usuario
 		return true; // Simulamos que el registro fue exitoso
 	}
 
@@ -733,7 +733,7 @@ void KiwilingoApp::DibujarLogoInicial() {
 		// 1. Obtenemos las medidas reales de la pantalla actual
 		int ancho = InterfazConsola::getConsoleWidth();
 		int alto = InterfazConsola::getConsoleHeight();
-		int indiceSeleccionado = 1; // Para saber quÈ opciÛn est· seleccionada (1 = Iniciar SesiÛn, 2 = Registrarse, 3 = Salir)
+		int indiceSeleccionado = 1; // Para saber qu√© opci√≥n est√° seleccionada (1 = Iniciar Sesi√≥n, 2 = Registrarse, 3 = Salir)
 		int indiceBuscar = 1;
 		bool dentroDelTop = false;
 		vector <string> APRENDER = {
@@ -810,10 +810,10 @@ void KiwilingoApp::DibujarLogoInicial() {
 		};
 
 		auto dibujarOrigenX = [&](const vector<string>& arte) {
-			return  -((ancho - arte[0].length()) / 2);
+			return  static_cast<int>((ancho - static_cast<int>(arte[0].length())) / 2) * -1; 
 			};
 		auto dibujarOrigenY = [&](const vector<string>& arte) {
-			return  -((alto / 2) - (arte.size() / 2));
+			return  -static_cast<int>((alto / 2) - (arte.size() / 2));;
 			};
 		auto devolverVectorConMarco = [](vector<string>& vector, string texto, string marco, string lateralesI, string lateralesD) {
 			string marcoArribayAbajo;
@@ -929,7 +929,7 @@ void KiwilingoApp::DibujarLogoInicial() {
 					}
 				}
 			}
-			// pantalla funcionamiento pestaÒas
+			// pantalla funcionamiento pesta√±as
 			if (indiceSeleccionado == 1)
 			{
 				InterfazConsola::escribirCentrado("Bienvenido a la seccion de APRENDER!", ancho, alto, 0.5f, 0, InterfazConsola::colorVerde);

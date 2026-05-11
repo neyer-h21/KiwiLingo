@@ -1,9 +1,9 @@
-#include "pch.h"
+Ôªø#include "pch.h"
 #include "Ranking.h"
 
-// Algoritmo de desordenamiento de Fisher-Yates (Para la opciÛn aleatoria)
+// Algoritmo de desordenamiento de Fisher-Yates (Para la opci√≥n aleatoria)
 void Ranking::fisherYates(vector<Persona*>& A) {
-	int n = A.size();
+	int n = static_cast<int>(A.size());
 	for (int i = n - 1; i > 0; i--) {
 		int j = rand() % (i + 1);
 		swap(A[i], A[j]);
@@ -18,7 +18,7 @@ void Ranking::mostrarRanking(ListaDoble<Persona*>& PERSONAS_lista, Persona*& PER
 	bool dentroDelTop = false;
 
 	// 1. Mostrar el TOP 5
-	// Agregamos la validaciÛn i < PERSONAS_lista.longitud() por si hay menos de 5 personas registradas
+	// Agregamos la validaci√≥n i < PERSONAS_lista.longitud() por si hay menos de 5 personas registradas
 	for (uint i = 0; i < 5 && i < PERSONAS_lista.longitud(); i++)
 	{
 		Persona** temp = PERSONAS_lista.obtenerPos(i);
@@ -26,7 +26,7 @@ void Ranking::mostrarRanking(ListaDoble<Persona*>& PERSONAS_lista, Persona*& PER
 		{
 			Persona* actual = *temp;
 
-			// °Truco Pro! Comparamos directamente los punteros en lugar de los strings
+			// ¬°Truco Pro! Comparamos directamente los punteros en lugar de los strings
 			if (actual == PERSONA_actual)
 			{
 				dentroDelTop = true;
@@ -46,7 +46,7 @@ void Ranking::mostrarRanking(ListaDoble<Persona*>& PERSONAS_lista, Persona*& PER
 		}
 	}
 
-	// 2. Si no est· en el Top 5, lo mostramos abajo
+	// 2. Si no est√° en el Top 5, lo mostramos abajo
 	if (!dentroDelTop && PERSONA_actual != nullptr)
 	{
 		int miPuesto = PERSONAS_lista.obtenerPuesto(PERSONA_actual);
@@ -55,7 +55,7 @@ void Ranking::mostrarRanking(ListaDoble<Persona*>& PERSONAS_lista, Persona*& PER
 			// Dibujamos un separador para que se note que saltamos lugares en el ranking
 			InterfazConsola::escribirEnPantalla("-------------------------------------------------", ancho, alto, 0.40f, 5 * 0.1f + 0.25f, 0, InterfazConsola::colorAmarillo);
 
-			// Dibujamos la posiciÛn actual del usuario (usamos el Ìndice 6 para bajar m·s en la Y)
+			// Dibujamos la posici√≥n actual del usuario (usamos el √≠ndice 6 para bajar m√°s en la Y)
 			InterfazConsola::escribirEnPantalla("TU PUESTO <[ " + to_string(miPuesto) + " ]> : " + PERSONA_actual->getNombreUsuario(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 0);
 			InterfazConsola::escribirEnPantalla("EXP : " + to_string(PERSONA_actual->getExperiencia()), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 1);
 			InterfazConsola::escribirEnPantalla("IDIOMA: " + PERSONA_actual->getIdiomas(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 2);
@@ -71,13 +71,13 @@ void Ranking::listarPersonalizado(ListaDoble<Persona*>& PERSONAS_lista, int anch
 	float propX = 0.35f;
 	float propY = 0.3f;
 	// =========================================================================
-	// NUEVA FUNCI”N LAMBDA: PaginaciÛn Inteligente
+	// NUEVA FUNCI√ìN LAMBDA: Paginaci√≥n Inteligente
 	// =========================================================================
 	auto imprimirPaginado = [&](string titulo, vector<Persona*>& resultados, int tipoExp) {
-		int totalResultados = resultados.size();
-		int pageSize = 20; // LÌmite de usuarios por p·gina
+		int totalResultados = static_cast<int>(resultados.size());
+		int pageSize = 20; // L√≠mite de usuarios por p√°gina
 
-		// Si no hay resultados, asumimos 1 p·gina vacÌa. Si hay, dividimos y redondeamos hacia arriba
+		// Si no hay resultados, asumimos 1 p√°gina vac√≠a. Si hay, dividimos y redondeamos hacia arriba
 		int totalPaginas = (totalResultados == 0) ? 1 : (totalResultados + pageSize - 1) / pageSize;
 		int paginaActual = 1;
 
@@ -89,7 +89,7 @@ void Ranking::listarPersonalizado(ListaDoble<Persona*>& PERSONAS_lista, int anch
 				InterfazConsola::escribirCentrado("No hay usuarios que cumplan el filtro.", ancho, alto, 0.3f, 0, InterfazConsola::colorRojo);
 			}
 			else {
-				// Calculamos quÈ usuarios mostrar en esta p·gina especÌfica
+				// Calculamos qu√© usuarios mostrar en esta p√°gina espec√≠fica
 				int inicio = (paginaActual - 1) * pageSize;
 				int fin = min(inicio + pageSize, totalResultados);
 				int lineaY = 0;
@@ -106,14 +106,14 @@ void Ranking::listarPersonalizado(ListaDoble<Persona*>& PERSONAS_lista, int anch
 				}
 			}
 
-			// ================= PIE DE P¡GINA DIN¡MICO =================
+			// ================= PIE DE P√ÅGINA DIN√ÅMICO =================
 			if (totalPaginas > 1) {
-				// Si hay M¡S de 20, habilitamos la informaciÛn de navegaciÛn
+				// Si hay M√ÅS de 20, habilitamos la informaci√≥n de navegaci√≥n
 				InterfazConsola::escribirCentrado("< Pagina " + to_string(paginaActual) + " de " + to_string(totalPaginas) + " >", ancho, alto, 0.85f, 0, InterfazConsola::colorAmarillo);
 				InterfazConsola::escribirCentrado("Usa <- IZQ y DER -> para navegar | ESC para volver", ancho, alto, 0.90f, 0, InterfazConsola::colorPlomo);
 			}
 			else {
-				// Si hay 20 o MENOS, solo mostramos la opciÛn de salir
+				// Si hay 20 o MENOS, solo mostramos la opci√≥n de salir
 				InterfazConsola::escribirCentrado("Presiona ESC para volver", ancho, alto, 0.90f, 0, InterfazConsola::colorPlomo);
 			}
 
@@ -121,7 +121,7 @@ void Ranking::listarPersonalizado(ListaDoble<Persona*>& PERSONAS_lista, int anch
 			int tecla = _getch();
 			if (tecla == 224 || tecla == 0) {
 				tecla = _getch(); // Captura de tecla extendida (Flechas)
-				// SOLO permitimos navegar si hay m·s de 1 p·gina
+				// SOLO permitimos navegar si hay m√°s de 1 p√°gina
 				if (totalPaginas > 1) {
 					if (tecla == DERECHA && paginaActual < totalPaginas) paginaActual++;
 					else if (tecla == IZQUIERDA && paginaActual > 1) paginaActual--;
@@ -129,12 +129,12 @@ void Ranking::listarPersonalizado(ListaDoble<Persona*>& PERSONAS_lista, int anch
 			}
 			else if (tecla == ESC) {
 				Console::Clear();
-				break; // Salimos de la paginaciÛn y volvemos al sub-men˙
+				break; // Salimos de la paginaci√≥n y volvemos al sub-men√∫
 			}
 		}
 		};
 
-	// FunciÛn Lambda auxiliar para guardar los usuarios en un vector antes de enviarlos a paginar
+	// Funci√≥n Lambda auxiliar para guardar los usuarios en un vector antes de enviarlos a paginar
 	auto filtrarUsuarios = [&](function<bool(Persona*)> filtro) {
 		vector<Persona*> temp;
 		for (auto p : PERSONAS_lista) {
@@ -159,7 +159,7 @@ void Ranking::listarPersonalizado(ListaDoble<Persona*>& PERSONAS_lista, int anch
 		};
 
 	while (true) {
-		Console::Clear(); // Limpiamos la pantalla siempre que volvemos al men˙ de listas
+		Console::Clear(); // Limpiamos la pantalla siempre que volvemos al men√∫ de listas
 		switch (menu()) {
 		case 0:
 			return;
@@ -170,13 +170,13 @@ void Ranking::listarPersonalizado(ListaDoble<Persona*>& PERSONAS_lista, int anch
 			imprimirPaginado("LISTA ALEATORIA", temp, 0);
 			break;
 		}
-		case 2: { // QuickSort + Alem·n
+		case 2: { // QuickSort + Alem√°n
 			PERSONAS_lista.ordenarQuick([](Persona* a, Persona* b) { return a->getExperienciaAleman() > b->getExperienciaAleman(); });
 			vector<Persona*> temp = filtrarUsuarios([](Persona* p) { return p->getAlemanActivo_o_no(); });
 			imprimirPaginado("TOPS EN ALEMAN", temp, 2);
 			break;
 		}
-		case 3: { // ShellSort + InglÈs
+		case 3: { // ShellSort + Ingl√©s
 			PERSONAS_lista.ordenarShell([](Persona* a, Persona* b) { return a->getExperienciaIngles() > b->getExperienciaIngles(); });
 			vector<Persona*> temp = filtrarUsuarios([](Persona* p) { return p->getInglesActivo_o_no(); });
 			imprimirPaginado("TOPS EN INGLES", temp, 1);
@@ -188,7 +188,7 @@ void Ranking::listarPersonalizado(ListaDoble<Persona*>& PERSONAS_lista, int anch
 			imprimirPaginado("TOPS BILINGUES (AMBOS IDIOMAS)", temp, 0);
 			break;
 		}
-		case 5: { // AlfabÈtico
+		case 5: { // Alfab√©tico
 			PERSONAS_lista.ordenarQuick([](Persona* a, Persona* b) { return a->getNombreUsuario() < b->getNombreUsuario(); });
 			vector<Persona*> temp = filtrarUsuarios([](Persona* p) { return true; });
 			imprimirPaginado("ORDEN ALFABETICO (A-Z)", temp, 0);

@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "Nodo.h"
 
 template <typename T>
@@ -6,13 +6,13 @@ class Cola {
 private:
 	Nodo<T>* frente;
 	Nodo<T>* final;
-	// Función auxiliar recursiva para destruir nodos desde el último hacia el primero
+	// FunciÃ³n auxiliar recursiva para destruir nodos desde el Ãºltimo hacia el primero
 	void vaciarAux(Nodo<T>* nodoActual) {
-		// Caso Recursivo: Si hay un nodo después de mí, le digo que se destruya primero
+		// Caso Recursivo: Si hay un nodo despuÃ©s de mÃ­, le digo que se destruya primero
 		if (nodoActual->siguiente != nullptr) {
 			vaciarAux(nodoActual->siguiente);
 		}
-		// Caso Base/Retorno: Una vez que los de atrás se destruyeron, me destruyo yo
+		// Caso Base/Retorno: Una vez que los de atrÃ¡s se destruyeron, me destruyo yo
 		delete nodoActual;
 	}
 public:
@@ -47,7 +47,7 @@ public:
 		return frente == nullptr;
 	}
 
-	// MÉTODO RECURSIVO 3: Vaciar toda la cola (Limpieza profunda)
+	// MÃ‰TODO RECURSIVO 3: Vaciar toda la cola (Limpieza profunda)
 	void vaciarRecursivo() {
 		if (frente != nullptr) {
 			vaciarAux(frente);

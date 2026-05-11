@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "NodoDoble.h"
 #include "Iterador.h"
 
@@ -8,12 +8,12 @@ typedef unsigned int uint; // Para mantener la nomenclatura que prefieres
 template <typename T>
 class ListaDoble {
 private:
-	Iterador<T>* iterador; // Para permitir iteración externa
+	Iterador<T>* iterador; // Para permitir iteraciÃ³n externa
 	NodoDoble<T>* ini; // Apunta al primer elemento
-	NodoDoble<T>* fin; // Apunta al último elemento
+	NodoDoble<T>* fin; // Apunta al Ãºltimo elemento
 	uint lon;  // Cantidad de elementos
 
-	// Función auxiliar privada que hace el trabajo recursivo
+	// FunciÃ³n auxiliar privada que hace el trabajo recursivo
 	T* buscarRecursivoAux(NodoDoble<T>* nodoActual, function<bool(T)> criterio) {
 		if (nodoActual == nullptr) return nullptr;
 		if (criterio(nodoActual->elemento)) return &(nodoActual->elemento);
@@ -99,6 +99,7 @@ private:
 			}
 		}
 		i = (i == nullptr) ? low : i->sig;
+		if (i == nullptr) return nullptr;
 		T temp = i->elemento;
 		i->elemento = high->elemento;
 		high->elemento = temp;
@@ -218,7 +219,7 @@ public:
 			actual = actual->sig;
 		}
 
-		int n = nodos.size();
+		int n = static_cast<int>(nodos.size());
 		for (int gap = n / 2; gap > 0; gap /= 2) {
 			for (int i = gap; i < n; i += 1) {
 				T temp = nodos[i]->elemento;

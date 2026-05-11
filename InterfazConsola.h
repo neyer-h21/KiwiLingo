@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include <string>
 #include <vector>
 #include <iostream>
@@ -41,7 +41,7 @@ public:
 
 	static void escribirEnPantalla(string texto, int anchoPantalla, int altoPantalla, float proporcionX, float proporcionY, int ajusteY = 0, string color = "");
 
-	// Funci�n para configurar la consola antes de dibujar
+	// Función para configurar la consola antes de dibujar
 	static void ConfigurarConsola();
 	static void dibujarArteASCII(const vector<string>& arte, string color, int offsetX, int offsetY, int ancho, int alto);
 

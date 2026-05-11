@@ -52,7 +52,7 @@ void InterfazConsola::escribirCentrado(string texto, int anchoPantalla, int alto
 
 void InterfazConsola::escribirEnPantalla(string texto, int anchoPantalla, int altoPantalla, float proporcionX, float proporcionY, int ajusteY, string color) {
 	int posX = anchoPantalla * proporcionX;
-	int posY = altoPantalla * proporcionY + ajusteY;
+	int posY = static_cast<int>(altoPantalla * proporcionY) + ajusteY;
 
 	gotoxy(posX, posY);
 	cout << color << texto << colorReset;
