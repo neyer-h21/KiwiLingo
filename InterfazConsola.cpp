@@ -62,7 +62,6 @@ void InterfazConsola::escribirEnPantalla(string texto, int anchoPantalla, int al
 void InterfazConsola::ConfigurarConsola() {
 
 	HWND consoleWindow = GetConsoleWindow();
-
 	ShowWindow(consoleWindow, SW_MAXIMIZE);
 	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
 
