@@ -557,6 +557,93 @@ public:
 	}
 };
 
+template <class T>
+struct NodoHash {
+	string clave;
+	T dato;
+	NodoHash<T>* siguiente;
+
+	NodoHash(string c, T d) : clave(c), dato(d), siguiente(nullptr) {}
+};
+
+template <class T>
+class HashTable {
+private:
+	NodoHash<T>** tabla; // Arreglo dinámico de punteros a nodos
+	int capacidad;
+	int cantidadElementos;
+
+	// EL REQUISITO DE LA RÚBRICA: Función Matemática Compleja (Polynomial Rolling Hash)
+	int funcionHashPropia(string clave) {
+		long long hashValor = 0;
+		long long p = 31;          // Número primo base
+		long long m = 1e9 + 9;     // Número primo grande para el módulo
+		long long p_pow = 1;
+
+		for (char c : clave) {
+			// Se calcula el valor numérico del carácter y se aplica la fórmula polinómica
+			hashValor = (hashValor + c * p_pow) % m;
+			p_pow = (p_pow * p) % m;
+		}
+
+		// Retornamos el índice dentro del tamaño del arreglo
+		return hashValor % capacidad;
+	}
+
+public:
+	// Por defecto le damos un tamaño primo cercano a tu masa de datos esperada
+	HashTable() {
+		capacidad = 50021;
+		cantidadElementos = 0;
+		tabla = new NodoHash<T>*[capacidad];
+		for (int i = 0; i < capacidad; i++) {
+			tabla[i] = nullptr;
+		}
+	}
+
+	~HashTable() {
+		// Método de mantenimiento y limpieza de memoria
+		for (int i = 0; i < capacidad; i++) {
+			NodoHash<T>* actual = tabla[i];
+			while (actual != nullptr) {
+				NodoHash<T>* aBorrar = actual;
+				actual = actual->siguiente;
+				delete aBorrar;
+			}
+		}
+		delete[] tabla;
+	}
+
+	// 1. Método para insertar en O(1)
+	void insertar(string clave, T dato) {
+		int indice = funcionHashPropia(clave);
+		NodoHash<T>* nuevoNodo = new NodoHash<T>(clave, dato);
+
+		// Inserción al inicio de la lista enlazada del bucket (manejo de colisiones)
+		if (tabla[indice] == nullptr) {
+			tabla[indice] = nuevoNodo;
+		}
+		else {
+			nuevoNodo->siguiente = tabla[indice];
+			tabla[indice] = nuevoNodo;
+		}
+		cantidadElementos++;
+	}
+
+	// 2. Método para buscar en O(1)
+	T buscar(string clave) {
+		int indice = funcionHashPropia(clave);
+		NodoHash<T>* actual = tabla[indice];
+
+		while (actual != nullptr) {
+			if (actual->clave == clave) {
+				return actual->dato; // Retorna el puntero al objeto
+			}
+			actual = actual->siguiente;
+		}
+		return nullptr; // Si no existe, retorna nulo
+	}
+};
 
 
 
@@ -1348,6 +1435,7 @@ public:
 class KiwilingoApp {
 private:
 	ListaDoble<Persona*> PERSONAS_lista;
+	HashTable<Persona*> PERSONAS_hash;
 	Persona* PERSONA_actual = nullptr;
 	Curso* cursoIngles;
 	Curso* cursoAleman;
@@ -1394,12 +1482,12 @@ private:
 		mt19937 generador(rd());
 		uniform_int_distribution<int> distribucionNombres(0, usuariosBase.size() - 1);
 		// Aumentamos el rango de experiencia para que el ranking sea más variado
-		uniform_int_distribution<int> distribucionExp(10, 500);
+		uniform_int_distribution<int> distribucionExp(10, 200);
 		// Generador para elegir el idioma al azar (1: Inglés, 2: Alemán, 3: Ambos)
 		uniform_int_distribution<int> distribucionIdiomas(1, 3);
 
 		// Bucle de exactamente 50 usuarios
-		for (uint i = 1; i <= 50; i++)
+		for (uint i = 1; i <= 5000; i++)
 		{
 			int indiceAleatorio = distribucionNombres(generador);
 
@@ -1426,8 +1514,50 @@ private:
 			}
 
 			PERSONAS_lista.agregaFinal(nuevaPersona);
+			PERSONAS_hash.insertar(nuevaPersona->getNombreUsuario(), nuevaPersona);
 		}
+		//vector<string> usuariosBase = {
+		//"NEYER", "JUAN", "MARIA", "SATO", "PEPE", "ANITA",
+		//"CARLOS", "LAURA", "JULIAN", "SOFIA", "MATHEO", "ROBERTO",
+		//"DIEGO", "VALENTINA", "LUCAS", "CAMILA"
+		//};
 
+		//random_device rd;
+		//mt19937 generador(rd());
+		//uniform_int_distribution<int> distribucionNombres(0, usuariosBase.size() - 1);
+		//uniform_int_distribution<int> distribucionExp(10, 5000); // Rango masivo para los Árboles AVL
+		//uniform_int_distribution<int> distribucionIdiomas(1, 3);
+		//uniform_int_distribution<int> distribucionRecursos(100, 1000); // Monedas y Energía
+
+		//// Bucle para generar 50,000 usuarios masivos
+		//for (uint i = 1; i <= 50000; i++) {
+		//	int indiceAleatorio = distribucionNombres(generador);
+		//	string nombreUnico = usuariosBase[indiceAleatorio] + "_" + to_string(i);
+
+		//	Persona* nuevaPersona = new Persona(nombreUnico, "12345");
+
+		//	// Asignamos recursos aleatorios
+		//	nuevaPersona->setAgregarMonedaKiwi(distribucionRecursos(generador));
+		//	
+
+		//	int opcionIdioma = distribucionIdiomas(generador);
+
+		//	// Lógica de asignación de idiomas y progreso
+		//	if (opcionIdioma == 1 || opcionIdioma == 3) {
+		//		nuevaPersona->setActivarIngles();
+		//		nuevaPersona->setActivarUnidadInglesPorNumero(1);
+		//		nuevaPersona->setActivarLeccionInglesPorNumero(1);
+		//		nuevaPersona->setAgregarExperienciaIngles(distribucionExp(generador));
+		//	}
+		//	if (opcionIdioma == 2 || opcionIdioma == 3) {
+		//		nuevaPersona->setActivarAleman();
+		//		nuevaPersona->setActivarUnidadAlemanPorNumero(1);
+		//		nuevaPersona->setActivarLeccionAlemanPorNumero(1);
+		//		nuevaPersona->setAgregarExperienciaAleman(distribucionExp(generador) + 40);
+		//	}
+
+		//	PERSONAS_lista.agregaFinal(nuevaPersona);
+		//}
 
 	}
 
@@ -1738,7 +1868,10 @@ public:
 		system("cls");
 		
 		cargarPersonas();
-		if (PERSONAS_lista.esVacia()) inyectarUsuariosPrueba();
+		if (PERSONAS_lista.esVacia()) {
+			inyectarUsuariosPrueba();
+			guardarPersonas();
+		}
 		int ancho = InterfazConsola::getConsoleWidth();
 		int alto = InterfazConsola::getConsoleHeight();
 		
@@ -1984,13 +2117,11 @@ private:
 			getline(cin >> ws, usuario);
 
 			// 1. Guardamos el puntero al puntero sin desreferenciar aún
-			Persona** resultadoBusqueda = PERSONAS_lista.buscar([&](Persona* persona) {
-				return persona->getNombreUsuario() == usuario;
-				});
+			Persona* resultadoBusqueda = PERSONAS_hash.buscar(usuario);
 
 			// 2. Verificamos si encontró algo
 			if (resultadoBusqueda != nullptr) {
-				Persona* temp = *resultadoBusqueda; // Ahora sí es seguro extraer a la Persona
+				Persona* temp = resultadoBusqueda; // Ahora sí es seguro extraer a la Persona
 
 				while (true) {
 					InterfazConsola::escribirEnPantalla("INGRESE SU CONTRASENA: ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 1);
@@ -2041,7 +2172,8 @@ private:
 			Console::Clear();
 			InterfazConsola::escribirEnPantalla("CREE SU NOMBRE DE USUARIO: ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 0);
 			getline(cin >> ws, usuario);
-			if (PERSONAS_lista.buscar([usuario](Persona* p) { return p->getNombreUsuario() == usuario; }) != nullptr)
+			
+			if (PERSONAS_hash.buscar(usuario) != nullptr)
 			{
 				InterfazConsola::escribirEnPantalla("ESTE NOMBRE DE USUARIO YA ESTA EN USO", anchoPantalla, altoPantalla, proposicionX, proporcionY, 2, InterfazConsola::colorRojo);
 				InterfazConsola::escribirEnPantalla("", anchoPantalla, altoPantalla, proposicionX, proporcionY, 3);
