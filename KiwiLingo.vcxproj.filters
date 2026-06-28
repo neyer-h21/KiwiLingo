@@ -53,5 +53,7 @@
     <Text Include="EN_Leccion_2.1.txt" />
     <Text Include="EN_Leccion_2.2.txt" />
     <Text Include="Personas.txt" />
+    <Text Include="Diccionario.txt" />
+    <Text Include="Sugerencias_Diccionario.txt" />
   </ItemGroup>
 </Project>

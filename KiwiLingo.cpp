@@ -192,232 +192,7 @@ public:
 	bool operator!=(const Iterador<T>& otro) const { return actual != otro.actual; }
 };
 
-template <typename T>
-class ListaDoble {
-private:
-	Iterador<T>* iterador; // Para permitir iteración externa
-	NodoDoble<T>* ini; // Apunta al primer elemento
-	NodoDoble<T>* fin; // Apunta al último elemento
-	uint lon;  // Cantidad de elementos
 
-	// Función auxiliar privada que hace el trabajo recursivo
-	T* buscarRecursivoAux(NodoDoble<T>* nodoActual, function<bool(T)> criterio) {
-		if (nodoActual == nullptr) return nullptr;
-		if (criterio(nodoActual->elemento)) return &(nodoActual->elemento);
-		return buscarRecursivoAux(nodoActual->sig, criterio);
-	}
-
-	NodoDoble<T>* obtenerMitad(NodoDoble<T>* cabeza) {
-		if (cabeza == nullptr || cabeza->sig == nullptr) return cabeza;
-
-		NodoDoble<T>* lento = cabeza;
-		NodoDoble<T>* rapido = cabeza->sig;
-
-		while (rapido != nullptr && rapido->sig != nullptr) {
-			lento = lento->sig;
-			rapido = rapido->sig->sig;
-		}
-		return lento;
-	}
-
-	NodoDoble<T>* unirListas(NodoDoble<T>* izq, NodoDoble<T>* der, function<bool(T, T)> criterio) {
-		if (izq == nullptr) return der;
-		if (der == nullptr) return izq;
-
-		NodoDoble<T>* resultado = nullptr;
-
-		if (criterio(izq->elemento, der->elemento)) {
-			resultado = izq;
-			resultado->sig = unirListas(izq->sig, der, criterio);
-		}
-		else {
-			resultado = der;
-			resultado->sig = unirListas(izq, der->sig, criterio);
-		}
-		return resultado;
-	}
-
-	NodoDoble<T>* mergeSort(NodoDoble<T>* cabeza, function<bool(T, T)> criterio) {
-		if (cabeza == nullptr || cabeza->sig == nullptr) return cabeza;
-
-		NodoDoble<T>* mitad = obtenerMitad(cabeza);
-		NodoDoble<T>* siguienteDeMitad = mitad->sig;
-
-		mitad->sig = nullptr;
-
-		NodoDoble<T>* izqOrdenada = mergeSort(cabeza, criterio);
-		NodoDoble<T>* derOrdenada = mergeSort(siguienteDeMitad, criterio);
-
-		return unirListas(izqOrdenada, derOrdenada, criterio);
-	}
-
-	void reconstruirPunteros() {
-		if (ini == nullptr) return;
-
-		NodoDoble<T>* actual = ini;
-		actual->ant = nullptr;
-
-		while (actual->sig != nullptr) {
-			actual->sig->ant = actual;
-			actual = actual->sig;
-		}
-		fin = actual;
-	}
-
-	// Funciones auxiliares para QuickSort
-	void quickSortAux(NodoDoble<T>* low, NodoDoble<T>* high, function<bool(T, T)> criterio) {
-		if (high != nullptr && low != high && low != high->sig) {
-			NodoDoble<T>* p = particion(low, high, criterio);
-			quickSortAux(low, p->ant, criterio);
-			quickSortAux(p->sig, high, criterio);
-		}
-	}
-
-	NodoDoble<T>* particion(NodoDoble<T>* low, NodoDoble<T>* high, function<bool(T, T)> criterio) {
-		T pivot = high->elemento;
-		NodoDoble<T>* i = low->ant;
-
-		for (NodoDoble<T>* j = low; j != high; j = j->sig) {
-			if (criterio(j->elemento, pivot)) {
-				i = (i == nullptr) ? low : i->sig;
-				T temp = i->elemento;
-				i->elemento = j->elemento;
-				j->elemento = temp;
-			}
-		}
-		i = (i == nullptr) ? low : i->sig;
-		T temp = i->elemento;
-		i->elemento = high->elemento;
-		high->elemento = temp;
-		return i;
-	}
-
-public:
-	// CONSTRUCTOR Y DESTRUCTOR
-	ListaDoble() : ini(nullptr), fin(nullptr), lon(0) {}
-
-	~ListaDoble() {
-		NodoDoble<T>* aux = ini;
-		while (aux != nullptr) {
-			NodoDoble<T>* temp = aux;
-			aux = aux->sig;
-			delete temp;
-		}
-	}
-
-	uint longitud() { return lon; }
-	bool esVacia() { return lon == 0; }
-
-	void agregaFinal(T elem) {
-		NodoDoble<T>* nuevo = new NodoDoble<T>(elem);
-		if (esVacia()) {
-			ini = fin = nuevo;
-		}
-		else {
-			fin->sig = nuevo;
-			nuevo->ant = fin;
-			fin = nuevo;
-		}
-		lon++;
-	}
-
-	T* obtenerPos(uint pos) {
-		if (pos >= lon) return nullptr;
-
-		NodoDoble<T>* aux;
-		if (pos > lon / 2) {
-			aux = fin;
-			for (uint i = lon - 1; i > pos; i--) aux = aux->ant;
-		}
-		else {
-			aux = ini;
-			for (uint i = 0; i < pos; i++) aux = aux->sig;
-		}
-
-		return &(aux->elemento);
-	}
-
-	void eliminarPos(uint pos) {
-		if (pos >= lon) return;
-
-		NodoDoble<T>* aux = ini;
-
-		if (lon == 1) {
-			ini = fin = nullptr;
-		}
-		else if (pos == 0) {
-			ini = ini->sig;
-			ini->ant = nullptr;
-		}
-		else if (pos == lon - 1) {
-			aux = fin;
-			fin = fin->ant;
-			fin->sig = nullptr;
-		}
-		else {
-			for (uint i = 0; i < pos; i++) aux = aux->sig;
-			aux->ant->sig = aux->sig;
-			aux->sig->ant = aux->ant;
-		}
-
-		delete aux;
-		lon--;
-	}
-
-	T* buscar(function<bool(T)> criterio) {
-		return buscarRecursivoAux(ini, criterio);
-	}
-
-	// ITERADOR
-	Iterador<T> begin() { return Iterador<T>(ini); }
-	Iterador<T> end() { return Iterador<T>(nullptr); }
-
-	int obtenerPuesto(T elementoABuscar) {
-		int puesto = 1;
-		NodoDoble<T>* aux = ini;
-		while (aux != nullptr) {
-			if (aux->elemento == elementoABuscar) return puesto;
-			aux = aux->sig;
-			puesto++;
-		}
-		return -1;
-	}
-
-	// ALGORITMOS DE ORDENAMIENTO
-	void ordenar(function<bool(T, T)> criterio) {
-		if (lon < 2) return;
-		ini = mergeSort(ini, criterio);
-		reconstruirPunteros();
-	}
-
-	void ordenarQuick(function<bool(T, T)> criterio) {
-		if (lon < 2) return;
-		quickSortAux(ini, fin, criterio);
-	}
-
-	void ordenarShell(function<bool(T, T)> criterio) {
-		if (lon < 2) return;
-
-		vector<NodoDoble<T>*> nodos;
-		NodoDoble<T>* actual = ini;
-		while (actual != nullptr) {
-			nodos.push_back(actual);
-			actual = actual->sig;
-		}
-
-		int n = nodos.size();
-		for (int gap = n / 2; gap > 0; gap /= 2) {
-			for (int i = gap; i < n; i += 1) {
-				T temp = nodos[i]->elemento;
-				int j;
-				for (j = i; j >= gap && criterio(temp, nodos[j - gap]->elemento); j -= gap) {
-					nodos[j]->elemento = nodos[j - gap]->elemento;
-				}
-				nodos[j]->elemento = temp;
-			}
-		}
-	}
-};
 
 
 
@@ -557,6 +332,318 @@ public:
 	}
 };
 
+template <typename T>
+class ListaDoble {
+private:
+	Iterador<T>* iterador; // Para permitir iteración externa
+	NodoDoble<T>* ini; // Apunta al primer elemento
+	NodoDoble<T>* fin; // Apunta al último elemento
+	uint lon;  // Cantidad de elementos
+
+	// Función auxiliar privada que hace el trabajo recursivo
+	T* buscarRecursivoAux(NodoDoble<T>* nodoActual, function<bool(T)> criterio) {
+		if (nodoActual == nullptr) return nullptr;
+		if (criterio(nodoActual->elemento)) return &(nodoActual->elemento);
+		return buscarRecursivoAux(nodoActual->sig, criterio);
+	}
+
+	NodoDoble<T>* obtenerMitad(NodoDoble<T>* cabeza) {
+		if (cabeza == nullptr || cabeza->sig == nullptr) return cabeza;
+
+		NodoDoble<T>* lento = cabeza;
+		NodoDoble<T>* rapido = cabeza->sig;
+
+		while (rapido != nullptr && rapido->sig != nullptr) {
+			lento = lento->sig;
+			rapido = rapido->sig->sig;
+		}
+		return lento;
+	}
+
+	NodoDoble<T>* unirListas(NodoDoble<T>* izq, NodoDoble<T>* der, function<bool(T, T)> criterio) {
+		if (izq == nullptr) return der;
+		if (der == nullptr) return izq;
+
+		NodoDoble<T>* resultado = nullptr;
+
+		if (criterio(izq->elemento, der->elemento)) {
+			resultado = izq;
+			resultado->sig = unirListas(izq->sig, der, criterio);
+		}
+		else {
+			resultado = der;
+			resultado->sig = unirListas(izq, der->sig, criterio);
+		}
+		return resultado;
+	}
+
+	/*NodoDoble<T>* mergeSort(NodoDoble<T>* cabeza, function<bool(T, T)> criterio) {
+		if (cabeza == nullptr || cabeza->sig == nullptr) return cabeza;
+
+		NodoDoble<T>* mitad = obtenerMitad(cabeza);
+		NodoDoble<T>* siguienteDeMitad = mitad->sig;
+
+		mitad->sig = nullptr;
+
+		NodoDoble<T>* izqOrdenada = mergeSort(cabeza, criterio);
+		NodoDoble<T>* derOrdenada = mergeSort(siguienteDeMitad, criterio);
+
+		return unirListas(izqOrdenada, derOrdenada, criterio);
+	}*/
+
+	/*void reconstruirPunteros() {
+		if (ini == nullptr) return;
+
+		NodoDoble<T>* actual = ini;
+		actual->ant = nullptr;
+
+		while (actual->sig != nullptr) {
+			actual->sig->ant = actual;
+			actual = actual->sig;
+		}
+		fin = actual;
+	}*/
+
+	//// Funciones auxiliares para QuickSort
+	//void quickSortAux(NodoDoble<T>* low, NodoDoble<T>* high, function<bool(T, T)> criterio) {
+	//	if (high != nullptr && low != high && low != high->sig) {
+	//		NodoDoble<T>* p = particion(low, high, criterio);
+	//		quickSortAux(low, p->ant, criterio);
+	//		quickSortAux(p->sig, high, criterio);
+	//	}
+	//}
+
+	/*NodoDoble<T>* particion(NodoDoble<T>* low, NodoDoble<T>* high, function<bool(T, T)> criterio) {
+		T pivot = high->elemento;
+		NodoDoble<T>* i = low->ant;
+
+		for (NodoDoble<T>* j = low; j != high; j = j->sig) {
+			if (criterio(j->elemento, pivot)) {
+				i = (i == nullptr) ? low : i->sig;
+				T temp = i->elemento;
+				i->elemento = j->elemento;
+				j->elemento = temp;
+			}
+		}
+		i = (i == nullptr) ? low : i->sig;
+		T temp = i->elemento;
+		i->elemento = high->elemento;
+		high->elemento = temp;
+		return i;
+	}*/
+
+public:
+	// CONSTRUCTOR Y DESTRUCTOR
+	ListaDoble() : ini(nullptr), fin(nullptr), lon(0) {}
+
+	~ListaDoble() {
+		NodoDoble<T>* aux = ini;
+		while (aux != nullptr) {
+			NodoDoble<T>* temp = aux;
+			aux = aux->sig;
+			delete temp;
+		}
+	}
+
+	uint longitud() { return lon; }
+	bool esVacia() { return lon == 0; }
+
+	void agregaFinal(T elem) {
+		NodoDoble<T>* nuevo = new NodoDoble<T>(elem);
+		if (esVacia()) {
+			ini = fin = nuevo;
+		}
+		else {
+			fin->sig = nuevo;
+			nuevo->ant = fin;
+			fin = nuevo;
+		}
+		lon++;
+	}
+
+	T* obtenerPos(uint pos) {
+		if (pos >= lon) return nullptr;
+
+		NodoDoble<T>* aux;
+		if (pos > lon / 2) {
+			aux = fin;
+			for (uint i = lon - 1; i > pos; i--) aux = aux->ant;
+		}
+		else {
+			aux = ini;
+			for (uint i = 0; i < pos; i++) aux = aux->sig;
+		}
+
+		return &(aux->elemento);
+	}
+
+	void eliminarPos(uint pos) {
+		if (pos >= lon) return;
+
+		NodoDoble<T>* aux = ini;
+
+		if (lon == 1) {
+			ini = fin = nullptr;
+		}
+		else if (pos == 0) {
+			ini = ini->sig;
+			ini->ant = nullptr;
+		}
+		else if (pos == lon - 1) {
+			aux = fin;
+			fin = fin->ant;
+			fin->sig = nullptr;
+		}
+		else {
+			for (uint i = 0; i < pos; i++) aux = aux->sig;
+			aux->ant->sig = aux->sig;
+			aux->sig->ant = aux->ant;
+		}
+
+		delete aux;
+		lon--;
+	}
+
+	T* buscar(function<bool(T)> criterio) {
+		return buscarRecursivoAux(ini, criterio);
+	}
+
+	// ITERADOR
+	Iterador<T> begin() { return Iterador<T>(ini); }
+	Iterador<T> end() { return Iterador<T>(nullptr); }
+
+	int obtenerPuesto(T elementoABuscar) {
+		int puesto = 1;
+		NodoDoble<T>* aux = ini;
+		while (aux != nullptr) {
+			if (aux->elemento == elementoABuscar) return puesto;
+			aux = aux->sig;
+			puesto++;
+		}
+		return -1;
+	}
+
+	// ALGORITMOS DE ORDENAMIENTO
+	//NodoDoble<T>* particion(NodoDoble<T>* l, NodoDoble<T>* h, function<bool(T, T)> criterio) {
+	//	T x = h->elemento;
+	//	NodoDoble<T>* i = l->ant;
+
+	//	for (NodoDoble<T>* j = l; j != h; j = j->sig) {
+	//		if (criterio(j->elemento, x)) {
+	//			i = (i == nullptr) ? l : i->sig;
+	//			if (i != nullptr) {
+	//				std::swap(i->elemento, j->elemento); // Usamos std::swap explícitamente
+	//			}
+
+	//		}
+	//	}
+	//	i = (i == nullptr) ? l : i->sig;
+	//	if (i != nullptr) { // Solo intercambia si 'i' no es NULL
+	//		std::swap(i->elemento, h->elemento);
+	//	}
+	//	//std::swap(i->elemento, h->elemento); // Usamos std::swap explícitamente
+	//	return i;
+	//}
+
+	//// 2. LUEGO PONEMOS EL QUICKSORT ITERATIVO
+	//void ordenarQuick(function<bool(T, T)> criterio) {
+	//	if (lon < 2 || ini == nullptr) return;
+
+	//	// SOLUCIÓN C2131: Usamos memoria dinámica para el arreglo
+	//	NodoDoble<T>** stack = new NodoDoble<T>*[lon];
+	//	int top = -1;
+
+	//	// Empujar valores iniciales
+	//	stack[++top] = ini;
+	//	stack[++top] = fin;
+
+	//	while (top >= 0) {
+	//		// Sacar los punteros fin y de inicio
+	//		NodoDoble<T>* h = stack[top--];
+	//		NodoDoble<T>* l = stack[top--];
+
+	//		// Partición
+	//		NodoDoble<T>* pivote = particion(l, h, criterio);
+
+	//		// Si hay elementos a la izquierda del pivote, empujarlos a la pila
+	//		if (pivote != nullptr && pivote != l && pivote->ant != nullptr) {
+	//			stack[++top] = l;
+	//			stack[++top] = pivote->ant;
+	//		}
+
+	//		// Si hay elementos a la derecha del pivote, empujarlos a la pila
+	//		if (pivote != nullptr && pivote->sig != nullptr && pivote != h) {
+	//			stack[++top] = pivote->sig;
+	//			stack[++top] = h;
+	//		}
+	//	}
+
+	//	// Liberamos la memoria dinámica de nuestro arreglo auxiliar
+	//	delete[] stack;
+	//}
+
+
+
+	void quickSortVector(vector<Persona*>& arr, int low, int high, function<bool(Persona*, Persona*)> criterio) {
+		if (low >= high) return;
+
+		// Elegir el pivote en el medio garantiza O(log n) niveles de recursión
+		int mid = low + (high - low) / 2;
+		Persona* pivote = arr[mid];
+
+		int i = low, j = high;
+		while (i <= j) {
+			while (criterio(arr[i], pivote)) i++;
+			while (criterio(pivote, arr[j])) j--;
+
+			if (i <= j) {
+				swap(arr[i], arr[j]);
+				i++;
+				j--;
+			}
+		}
+
+		quickSortVector(arr, low, j, criterio);
+		quickSortVector(arr, i, high, criterio);
+	}
+
+	void merge(vector<Persona*>& arr, int l, int m, int r, function<bool(Persona*, Persona*)> criterio) {
+		vector<Persona*> temp(r - l + 1);
+		int i = l, j = m + 1, k = 0;
+
+		while (i <= m && j <= r) {
+			if (criterio(arr[i], arr[j])) temp[k++] = arr[i++];
+			else temp[k++] = arr[j++];
+		}
+		while (i <= m) temp[k++] = arr[i++];
+		while (j <= r) temp[k++] = arr[j++];
+		for (int p = 0; p < k; p++) arr[l + p] = temp[p];
+	}
+
+	void mergeSortVector(vector<Persona*>& arr, int l, int r, function<bool(Persona*, Persona*)> criterio) {
+		if (l < r) {
+			int m = l + (r - l) / 2;
+			mergeSortVector(arr, l, m, criterio);
+			mergeSortVector(arr, m + 1, r, criterio);
+			merge(arr, l, m, r, criterio);
+		}
+	}
+	void shellSortVector(vector<Persona*>& arr, function<bool(Persona*, Persona*)> criterio) {
+		int n = arr.size();
+		for (int gap = n / 2; gap > 0; gap /= 2) {
+			for (int i = gap; i < n; i++) {
+				Persona* temp = arr[i];
+				int j;
+				for (j = i; j >= gap && criterio(temp, arr[j - gap]); j -= gap) {
+					arr[j] = arr[j - gap];
+				}
+				arr[j] = temp;
+			}
+		}
+	}
+	
+};
+
 template <class T>
 struct NodoHash {
 	string clave;
@@ -593,7 +680,7 @@ private:
 public:
 	// Por defecto le damos un tamaño primo cercano a tu masa de datos esperada
 	HashTable() {
-		capacidad = 50021;
+		capacidad = 3021;
 		cantidadElementos = 0;
 		tabla = new NodoHash<T>*[capacidad];
 		for (int i = 0; i < capacidad; i++) {
@@ -645,8 +732,115 @@ public:
 	}
 };
 
+template <class T>
+struct NodoAVL {
+	int clave; // En este caso será la Experiencia (XP)
+	T dato;    // Puntero al objeto Persona
+	NodoAVL* izq;
+	NodoAVL* der;
+	int altura;
 
+	NodoAVL(int c, T d) : clave(c), dato(d), izq(nullptr), der(nullptr), altura(1) {}
+};
 
+template <class T>
+class ArbolAVL {
+private:
+	NodoAVL<T>* raiz;
+
+	int altura(NodoAVL<T>* N) {
+		if (N == nullptr) return 0;
+		return N->altura;
+	}
+
+	int obtenerBalance(NodoAVL<T>* N) {
+		if (N == nullptr) return 0;
+		return altura(N->izq) - altura(N->der);
+	}
+
+	// Rotaciones Matemáticas para mantener el tiempo O(log n)
+	NodoAVL<T>* rotarDerecha(NodoAVL<T>* y) {
+		NodoAVL<T>* x = y->izq;
+		NodoAVL<T>* T2 = x->der;
+		x->der = y;
+		y->izq = T2;
+		y->altura = max(altura(y->izq), altura(y->der)) + 1;
+		x->altura = max(altura(x->izq), altura(x->der)) + 1;
+		return x;
+	}
+
+	NodoAVL<T>* rotarIzquierda(NodoAVL<T>* x) {
+		NodoAVL<T>* y = x->der;
+		NodoAVL<T>* T2 = y->izq;
+		y->izq = x;
+		x->der = T2;
+		x->altura = max(altura(x->izq), altura(x->der)) + 1;
+		y->altura = max(altura(y->izq), altura(y->der)) + 1;
+		return y;
+	}
+
+	NodoAVL<T>* insertarNodo(NodoAVL<T>* nodo, int clave, T dato) {
+		// 1. Inserción normal de Árbol Binario (Acepta duplicados enviándolos a la derecha)
+		if (nodo == nullptr)
+			return new NodoAVL<T>(clave, dato);
+
+		if (clave < nodo->clave)
+			nodo->izq = insertarNodo(nodo->izq, clave, dato);
+		else
+			nodo->der = insertarNodo(nodo->der, clave, dato);
+
+		// 2. Actualizar altura
+		nodo->altura = 1 + max(altura(nodo->izq), altura(nodo->der));
+
+		// 3. Obtener el factor de balance
+		int balance = obtenerBalance(nodo);
+
+		// 4. Casos de desbalanceo (Rotaciones)
+		// Caso Izquierda Izquierda
+		if (balance > 1 && clave < nodo->izq->clave)
+			return rotarDerecha(nodo);
+
+		// Caso Derecha Derecha
+		if (balance < -1 && clave >= nodo->der->clave)
+			return rotarIzquierda(nodo);
+
+		// Caso Izquierda Derecha
+		if (balance > 1 && clave >= nodo->izq->clave) {
+			nodo->izq = rotarIzquierda(nodo->izq);
+			return rotarDerecha(nodo);
+		}
+
+		// Caso Derecha Izquierda
+		if (balance < -1 && clave < nodo->der->clave) {
+			nodo->der = rotarDerecha(nodo->der);
+			return rotarIzquierda(nodo);
+		}
+
+		return nodo;
+	}
+
+	// Recorrido In-Order Inverso: Derecha -> Raíz -> Izquierda (De Mayor a Menor XP)
+	template <typename Lambda>
+	void inOrderInverso(NodoAVL<T>* nodo, Lambda accion) {
+		if (nodo != nullptr) {
+			inOrderInverso(nodo->der, accion);
+			accion(nodo->dato); // Ejecutamos la función lambda sobre el dato
+			inOrderInverso(nodo->izq, accion);
+		}
+	}
+
+public:
+	ArbolAVL() : raiz(nullptr) {}
+
+	void insertar(int clave, T dato) {
+		raiz = insertarNodo(raiz, clave, dato);
+	}
+
+	template <typename Lambda>
+	void procesarRanking(Lambda accion) {
+		inOrderInverso(raiz, accion);
+	}
+};
 //Nodo.h======================================================================000
 template <typename T>
 class Nodo {
@@ -1085,10 +1279,21 @@ public:
 			// Ingreso de respuesta
 			char op = ' ';
 			InterfazConsola::escribirEnPantalla("Escriba su respuesta (a/b/c): ", ancho, alto, propX, propY, 9, InterfazConsola::colorVerde);
-			cin >> op;
-			// ---> CONVERSIÓN A MINÚSCULA AQUÍ <---
-			op = tolower(op);
+			while (true)
+			{
+				op = _getch();
+				// ---> CONVERSIÓN A MINÚSCULA AQUÍ <---				
+				op = tolower(op);
+				if (op == 'a'|| op == 'b'|| op == 'c')
+				{
+					cout << op;
+					break;
+				}
+			}
+
+			
 			int fallo = administrar_cola(op);
+			cin.clear();
 			ejercicios_erroneos += fallo;
 
 			// Feedback visual instantáneo
@@ -1129,9 +1334,17 @@ public:
 
 			char op = ' ';
 			InterfazConsola::escribirEnPantalla("Escriba su respuesta (a/b/c): ", ancho, alto, propX, propY, 9, InterfazConsola::colorVerde);
-			cin >> op;
-			// ---> CONVERSIÓN A MINÚSCULA AQUÍ <---
-			op = tolower(op);
+			while (true)
+			{
+				op = _getch();
+				// ---> CONVERSIÓN A MINÚSCULA AQUÍ <---				
+				op = tolower(op);
+				if (op == 'a' || op == 'b' || op == 'c')
+				{
+					cout << op;
+					break;
+				}
+			}
 			int fallo = administrar_cola(op);
 
 			if (fallo == 0) {
@@ -1233,6 +1446,26 @@ public:
 	}
 };
 
+class Vocabulario {
+private:
+	string palabraEsp;
+	string palabraIngles;
+	string palabraAleman;
+	string tipoPalabra;
+	string ejemploUso;
+
+public:
+	Vocabulario(string es, string en, string al, string tipo, string ej)
+		: palabraEsp(es), palabraIngles(en), palabraAleman(al), tipoPalabra(tipo), ejemploUso(ej) {
+	}
+
+	string getEsp() { return palabraEsp; }
+	string getIng() { return palabraIngles; }
+	string getAle() { return palabraAleman; }
+	string getTipo() { return tipoPalabra; }
+	string getEjemplo() { return ejemploUso; }
+};
+
 class Ranking {
 public:
 	// Algoritmo de desordenamiento de Fisher-Yates (Para la opción aleatoria)
@@ -1243,61 +1476,60 @@ public:
 			swap(A[i], A[j]);
 		}
 	}
-	static void mostrarRanking(ListaDoble<Persona*>& PERSONAS_lista, Persona*& PERSONA_actual, int  ancho, int alto) {
-		// 1. Para ordenar a los usuarios de MAYOR a MENOR experiencia:
-		PERSONAS_lista.ordenar([](Persona* a, Persona* b) {
-			return a->getExperiencia() > b->getExperiencia(); // Cambia el < para invertir orden
-			});
+	static void mostrarRanking(ArbolAVL<Persona*>& RANKING_GLOBAL, Persona*& PERSONA_actual, int ancho, int alto) {
 
+		// Variables de control para la función Lambda
+		int puestoActual = 1;
 		bool dentroDelTop = false;
+		int miPuesto = -1;
 
-		// 1. Mostrar el TOP 5
-		// Agregamos la validación i < PERSONAS_lista.longitud() por si hay menos de 5 personas registradas
-		for (uint i = 0; i < 5 && i < PERSONAS_lista.longitud(); i++)
-		{
-			Persona** temp = PERSONAS_lista.obtenerPos(i);
-			if (temp != nullptr)
-			{
-				Persona* actual = *temp;
+		// 1. Recorremos el árbol de MAYOR a MENOR experiencia.
+		// La recursividad máxima será de ~16 niveles (Altura del árbol), cero riesgo de StackOverflow
+		RANKING_GLOBAL.procesarRanking([&](Persona* actual) {
 
-				// ¡Truco Pro! Comparamos directamente los punteros en lugar de los strings
-				if (actual == PERSONA_actual)
-				{
+			// Mientras estemos en los primeros 5 nodos, dibujamos el Top 5
+			if (puestoActual <= 5) {
+
+				// Para mantener tu misma coordenada Y que usaba la variable 'i' (del 0 al 4)
+				int i = puestoActual - 1;
+
+				if (actual == PERSONA_actual) {
 					dentroDelTop = true;
+					miPuesto = puestoActual; // Guardamos el puesto real
 
-					InterfazConsola::escribirEnPantalla("TU PUESTO <[ " + to_string(i + 1) + " ]> : " + actual->getNombreUsuario(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 0, InterfazConsola::colorAzul);
+					InterfazConsola::escribirEnPantalla("TU PUESTO <[ " + to_string(puestoActual) + " ]> : " + actual->getNombreUsuario(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 0, InterfazConsola::colorAzul);
 					InterfazConsola::escribirEnPantalla("EXP : " + to_string(actual->getExperiencia()), ancho, alto, 0.45f, i * 0.1f + 0.25f, 1, InterfazConsola::colorAzul);
 					InterfazConsola::escribirEnPantalla("IDIOMA: " + actual->getIdiomas(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 2, InterfazConsola::colorAzul);
 				}
-				else
-				{
-					InterfazConsola::escribirEnPantalla("TOP <[ " + to_string(i + 1) + " ]> : " + actual->getNombreUsuario(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 0, InterfazConsola::colorVerdeAgua);
+				else {
+					InterfazConsola::escribirEnPantalla("TOP <[ " + to_string(puestoActual) + " ]> : " + actual->getNombreUsuario(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 0, InterfazConsola::colorVerdeAgua);
 					InterfazConsola::escribirEnPantalla("EXP : " + to_string(actual->getExperiencia()), ancho, alto, 0.45f, i * 0.1f + 0.25f, 1, InterfazConsola::colorVerdeAgua);
 					InterfazConsola::escribirEnPantalla("IDIOMA: " + actual->getIdiomas(), ancho, alto, 0.45f, i * 0.1f + 0.25f, 2, InterfazConsola::colorVerdeAgua);
 				}
-
-
 			}
-		}
-
-		// 2. Si no está en el Top 5, lo mostramos abajo
-		if (!dentroDelTop && PERSONA_actual != nullptr)
-		{
-			int miPuesto = PERSONAS_lista.obtenerPuesto(PERSONA_actual);
-
-			if (miPuesto != -1) {
-				// Dibujamos un separador para que se note que saltamos lugares en el ranking
-				InterfazConsola::escribirEnPantalla("-------------------------------------------------", ancho, alto, 0.40f, 5 * 0.1f + 0.25f, 0, InterfazConsola::colorAmarillo);
-
-				// Dibujamos la posición actual del usuario (usamos el índice 6 para bajar más en la Y)
-				InterfazConsola::escribirEnPantalla("TU PUESTO <[ " + to_string(miPuesto) + " ]> : " + PERSONA_actual->getNombreUsuario(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 0);
-				InterfazConsola::escribirEnPantalla("EXP : " + to_string(PERSONA_actual->getExperiencia()), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 1);
-				InterfazConsola::escribirEnPantalla("IDIOMA: " + PERSONA_actual->getIdiomas(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 2);
+			// 2. Si ya pasamos el top 5, el árbol sigue recorriendo en silencio para encontrar tu puesto exacto
+			else if (actual == PERSONA_actual) {
+				miPuesto = puestoActual;
 			}
+
+			puestoActual++; // Aumentamos el contador para evaluar el siguiente nodo
+			});
+
+		// 3. Si no está en el Top 5, lo mostramos abajo (Exactamente tu misma lógica visual)
+		if (!dentroDelTop && PERSONA_actual != nullptr && miPuesto != -1) {
+
+			// Dibujamos un separador
+			InterfazConsola::escribirEnPantalla("-------------------------------------------------", ancho, alto, 0.40f, 5 * 0.1f + 0.25f, 0, InterfazConsola::colorAmarillo);
+
+			// Dibujamos la posición actual del usuario (usamos el índice 6 para bajar más en la Y)
+			InterfazConsola::escribirEnPantalla("TU PUESTO <[ " + to_string(miPuesto) + " ]> : " + PERSONA_actual->getNombreUsuario(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 0);
+			InterfazConsola::escribirEnPantalla("EXP : " + to_string(PERSONA_actual->getExperiencia()), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 1);
+			InterfazConsola::escribirEnPantalla("IDIOMA: " + PERSONA_actual->getIdiomas(), ancho, alto, 0.45f, 6 * 0.1f + 0.25f, 2);
 		}
 
 		InterfazConsola::escribirEnPantalla("PRESIONE [7] PARA LISTA PERSONALIZADA", ancho, alto, 0.1f, 0.5f, 0, InterfazConsola::colorPlomo);
 	}
+	
 	static void listarPersonalizado(ListaDoble<Persona*>& PERSONAS_lista, int ancho, int alto) {
 		Console::Clear();
 		int op = -1;
@@ -1309,7 +1541,7 @@ public:
 		// =========================================================================
 		auto imprimirPaginado = [&](string titulo, vector<Persona*>& resultados, int tipoExp) {
 			int totalResultados = resultados.size();
-			int pageSize = 20; // Límite de usuarios por página
+			int pageSize = 40; // Límite de usuarios por página
 
 			// Si no hay resultados, asumimos 1 página vacía. Si hay, dividimos y redondeamos hacia arriba
 			int totalPaginas = (totalResultados == 0) ? 1 : (totalResultados + pageSize - 1) / pageSize;
@@ -1405,26 +1637,60 @@ public:
 				break;
 			}
 			case 2: { // QuickSort + Alemán
-				PERSONAS_lista.ordenarQuick([](Persona* a, Persona* b) { return a->getExperienciaAleman() > b->getExperienciaAleman(); });
 				vector<Persona*> temp = filtrarUsuarios([](Persona* p) { return p->getAlemanActivo_o_no(); });
+
+				// 2. Ordenar el vector con QuickSort recursivo
+				if (!temp.empty()) {
+					PERSONAS_lista.quickSortVector(temp, 0, temp.size() - 1, [](Persona* a, Persona* b) {
+						return a->getExperienciaAleman() > b->getExperienciaAleman();
+						});
+				}
+
+				// 3. Imprimir
 				imprimirPaginado("TOPS EN ALEMAN", temp, 2);
 				break;
 			}
 			case 3: { // ShellSort + Inglés
-				PERSONAS_lista.ordenarShell([](Persona* a, Persona* b) { return a->getExperienciaIngles() > b->getExperienciaIngles(); });
 				vector<Persona*> temp = filtrarUsuarios([](Persona* p) { return p->getInglesActivo_o_no(); });
+
+				if (!temp.empty()) {
+					PERSONAS_lista.shellSortVector(temp, [](Persona* a, Persona* b) {
+						return a->getExperienciaIngles() > b->getExperienciaIngles();
+						});
+				}
+
 				imprimirPaginado("TOPS EN INGLES", temp, 1);
 				break;
 			}
 			case 4: { // MergeSort + Ambos
-				PERSONAS_lista.ordenar([](Persona* a, Persona* b) { return a->getExperiencia() > b->getExperiencia(); });
-				vector<Persona*> temp = filtrarUsuarios([](Persona* p) { return p->getAlemanActivo_o_no() && p->getInglesActivo_o_no(); });
+				vector<Persona*> temp = filtrarUsuarios([](Persona* p) {
+					return p->getAlemanActivo_o_no() && p->getInglesActivo_o_no();
+					});
+
+				if (!temp.empty()) {
+					PERSONAS_lista.mergeSortVector(temp, 0, temp.size() - 1, [](Persona* a, Persona* b) {
+						return a->getExperiencia() > b->getExperiencia();
+						});
+				}
+
 				imprimirPaginado("TOPS BILINGUES (AMBOS IDIOMAS)", temp, 0);
 				break;
+
+				/*PERSONAS_lista.ordenar([](Persona* a, Persona* b) { return a->getExperiencia() > b->getExperiencia(); });
+				vector<Persona*> temp = filtrarUsuarios([](Persona* p) { return p->getAlemanActivo_o_no() && p->getInglesActivo_o_no(); });
+				imprimirPaginado("TOPS BILINGUES (AMBOS IDIOMAS)", temp, 0);
+				break;*/
 			}
 			case 5: { // Alfabético
-				PERSONAS_lista.ordenarQuick([](Persona* a, Persona* b) { return a->getNombreUsuario() < b->getNombreUsuario(); });
 				vector<Persona*> temp = filtrarUsuarios([](Persona* p) { return true; });
+
+				// Los ordenamos alfabéticamente con QuickSort
+				if (!temp.empty()) {
+					PERSONAS_lista.quickSortVector(temp, 0, temp.size() - 1, [](Persona* a, Persona* b) {
+						return a->getNombreUsuario() < b->getNombreUsuario();
+						});
+				}
+
 				imprimirPaginado("ORDEN ALFABETICO (A-Z)", temp, 0);
 				break;
 			}
@@ -1436,6 +1702,7 @@ class KiwilingoApp {
 private:
 	ListaDoble<Persona*> PERSONAS_lista;
 	HashTable<Persona*> PERSONAS_hash;
+	ArbolAVL<Persona*> RANKING_GLOBAL;
 	Persona* PERSONA_actual = nullptr;
 	Curso* cursoIngles;
 	Curso* cursoAleman;
@@ -1446,7 +1713,81 @@ private:
 	vector<string> nombres_leccion_EN = { "EN_Leccion_1.1.txt" , "EN_Leccion_1.2.txt" , "EN_Leccion_2.1.txt", "EN_Leccion_2.2.txt" };
 	vector<string> nombres_leccion_AL = { "AL_Leccion_1.1.txt" , "AL_Leccion_1.2.txt" , "AL_Leccion_2.1.txt", "AL_Leccion_2.2.txt" };
 
+	// ==================================================
+	// NUEVAS VARIABLES PARA EL DICCIONARIO HASH
+	// ==================================================
+	HashTable<Vocabulario*> DICCIONARIO_GLOBAL;
+	const string ARCHIVO_DICCIONARIO = "Diccionario.txt";
 
+	// 1. CARGAR DICCIONARIO DESDE TXT
+	void cargarDiccionario() {
+		GestorArchivoService gestor;
+		// Leer el archivo e indexar en la Tabla Hash en memoria
+		vector<vector<string>> datos = gestor.leerLineasString(ARCHIVO_DICCIONARIO, '|');
+		for (auto fila : datos) {
+			if (fila.size() >= 5) {
+				Vocabulario* v = new Vocabulario(fila[0], fila[1], fila[2], fila[3], fila[4]);
+				DICCIONARIO_GLOBAL.insertar(fila[0], v); // Inserción veloz
+			}
+		}
+	}
+
+	// 2. VENTANA DEL DICCIONARIO INTERACTIVO
+	void abrirDiccionarioInteractivo() {
+		int ancho = InterfazConsola::getConsoleWidth();
+		int alto = InterfazConsola::getConsoleHeight();
+
+		while (true) {
+			Console::Clear();
+			InterfazConsola::escribirCentrado("==== DICCIONARIO BILINGUE ====", ancho, alto, 0.15f, 0, InterfazConsola::colorCian + InterfazConsola::tNegrita);
+			InterfazConsola::escribirCentrado("Busqueda instantanea en O(1) impulsada por HashTable", ancho, alto, 0.20f, 0, InterfazConsola::colorPlomo);
+
+			InterfazConsola::escribirCentrado("Escriba la palabra en ESPANOL (o '0' para salir):", ancho, alto, 0.35f, 0, InterfazConsola::colorAmarillo);
+
+			InterfazConsola::gotoxy(ancho / 2 - 10, alto * 0.40f);
+			string busqueda;
+			cin >> busqueda;
+
+			if (busqueda == "0") break;
+
+			// Convertir a minúsculas para coincidir exactamente con las claves de la Hash
+			for (auto& c : busqueda) c = tolower(c);
+			
+			// ¡MAGIA DE LA TABLA HASH! -> Búsqueda directa sin recorrer listas
+			Vocabulario* resultado = DICCIONARIO_GLOBAL.buscar(busqueda);
+			
+			if (resultado != nullptr) {
+				vector<string> tarjeta = {
+					"........................................",
+					" ESPANOL: " + resultado->getEsp(),
+					" INGLES : " + resultado->getIng(),
+					" ALEMAN : " + resultado->getAle(),
+					" TIPO   : " + resultado->getTipo(),
+					" EJEMPLO: " + resultado->getEjemplo(),
+					"........................................"
+				};
+				InterfazConsola::dibujarArteASCII(tarjeta, InterfazConsola::colorVerdeAgua, 0, 4, ancho, alto);
+				InterfazConsola::escribirCentrado("Presiona una tecla para buscar otra palabra o salir", ancho, alto, 0.85f, 0, InterfazConsola::colorPlomo);
+				system("pause > 0");
+			}
+			else {
+				// EL TOQUE PRO: Sugerencias
+				InterfazConsola::escribirCentrado("Palabra no encontrada en la base de datos.", ancho, alto, 0.50f, 0, InterfazConsola::colorRojo);
+				InterfazConsola::escribirCentrado("Deseas sugerir esta palabra para futuras actualizaciones? (s/n)", ancho, alto, 0.55f, 0, InterfazConsola::colorAmarillo);
+				char sug = _getch();
+				if (tolower(sug) == 's') {
+					// Usamos el modo "app" (append) para no borrar sugerencias anteriores
+					ofstream archivo("Sugerencias_Diccionario.txt", ios::app);
+					if (archivo.is_open()) {
+						archivo << busqueda << endl;
+						archivo.close();
+					}
+					InterfazConsola::escribirCentrado("¡Sugerencia guardada exitosamente!", ancho, alto, 0.65f, 0, InterfazConsola::colorVerde);
+					Sleep(1000);
+				}
+			}
+		}
+	}
 
 	void guardarPersonas() {
 		GestorArchivoService gestor;
@@ -1465,6 +1806,8 @@ private:
 				Persona* nuevaPersona = new Persona();
 				nuevaPersona->deserializar(fila);
 				PERSONAS_lista.agregaFinal(nuevaPersona);
+				PERSONAS_hash.insertar(nuevaPersona->getNombreUsuario(), nuevaPersona);
+				RANKING_GLOBAL.insertar(nuevaPersona->getExperiencia(), nuevaPersona);
 			}
 		}
 	}
@@ -1515,49 +1858,9 @@ private:
 
 			PERSONAS_lista.agregaFinal(nuevaPersona);
 			PERSONAS_hash.insertar(nuevaPersona->getNombreUsuario(), nuevaPersona);
+			RANKING_GLOBAL.insertar(nuevaPersona->getExperiencia(), nuevaPersona);
 		}
-		//vector<string> usuariosBase = {
-		//"NEYER", "JUAN", "MARIA", "SATO", "PEPE", "ANITA",
-		//"CARLOS", "LAURA", "JULIAN", "SOFIA", "MATHEO", "ROBERTO",
-		//"DIEGO", "VALENTINA", "LUCAS", "CAMILA"
-		//};
-
-		//random_device rd;
-		//mt19937 generador(rd());
-		//uniform_int_distribution<int> distribucionNombres(0, usuariosBase.size() - 1);
-		//uniform_int_distribution<int> distribucionExp(10, 5000); // Rango masivo para los Árboles AVL
-		//uniform_int_distribution<int> distribucionIdiomas(1, 3);
-		//uniform_int_distribution<int> distribucionRecursos(100, 1000); // Monedas y Energía
-
-		//// Bucle para generar 50,000 usuarios masivos
-		//for (uint i = 1; i <= 50000; i++) {
-		//	int indiceAleatorio = distribucionNombres(generador);
-		//	string nombreUnico = usuariosBase[indiceAleatorio] + "_" + to_string(i);
-
-		//	Persona* nuevaPersona = new Persona(nombreUnico, "12345");
-
-		//	// Asignamos recursos aleatorios
-		//	nuevaPersona->setAgregarMonedaKiwi(distribucionRecursos(generador));
-		//	
-
-		//	int opcionIdioma = distribucionIdiomas(generador);
-
-		//	// Lógica de asignación de idiomas y progreso
-		//	if (opcionIdioma == 1 || opcionIdioma == 3) {
-		//		nuevaPersona->setActivarIngles();
-		//		nuevaPersona->setActivarUnidadInglesPorNumero(1);
-		//		nuevaPersona->setActivarLeccionInglesPorNumero(1);
-		//		nuevaPersona->setAgregarExperienciaIngles(distribucionExp(generador));
-		//	}
-		//	if (opcionIdioma == 2 || opcionIdioma == 3) {
-		//		nuevaPersona->setActivarAleman();
-		//		nuevaPersona->setActivarUnidadAlemanPorNumero(1);
-		//		nuevaPersona->setActivarLeccionAlemanPorNumero(1);
-		//		nuevaPersona->setAgregarExperienciaAleman(distribucionExp(generador) + 40);
-		//	}
-
-		//	PERSONAS_lista.agregaFinal(nuevaPersona);
-		//}
+		
 
 	}
 
@@ -1868,6 +2171,7 @@ public:
 		system("cls");
 		
 		cargarPersonas();
+		cargarDiccionario();
 		if (PERSONAS_lista.esVacia()) {
 			inyectarUsuariosPrueba();
 			guardarPersonas();
@@ -2215,6 +2519,8 @@ private:
 		}
 		
 		PERSONAS_lista.agregaFinal(nuevaPersona);
+		PERSONAS_hash.insertar(nuevaPersona->getNombreUsuario(), nuevaPersona);
+		RANKING_GLOBAL.insertar(nuevaPersona->getExperiencia(), nuevaPersona);
 		InterfazConsola::escribirEnPantalla("Registro exitoso!!! ", anchoPantalla, altoPantalla, proposicionX, proporcionY, 7, InterfazConsola::colorVerde);
 		InterfazConsola::escribirEnPantalla(usuario + " Por tu registro ganaste 5 monedas kiwis!!", anchoPantalla, altoPantalla, proposicionX, proporcionY, 8);
 		InterfazConsola::escribirEnPantalla(" Lo necesitaras luego", anchoPantalla, altoPantalla, proposicionX, proporcionY, 9);
@@ -2396,11 +2702,8 @@ private:
 						if (indiceSeleccionado == 2)
 						{
 
-							Ranking::mostrarRanking(PERSONAS_lista, PERSONA_actual, ancho, alto);
+							Ranking::mostrarRanking(RANKING_GLOBAL, PERSONA_actual, ancho, alto);
 						}
-
-
-
 					}
 					else if (tecla == ESC)
 					{
@@ -2421,7 +2724,13 @@ private:
 						//LISTAR(ancho, alto);
 						Ranking::listarPersonalizado(PERSONAS_lista, ancho, alto);
 						Console::Clear();
-						Ranking::mostrarRanking(PERSONAS_lista, PERSONA_actual, ancho, alto);
+						Ranking::mostrarRanking(RANKING_GLOBAL, PERSONA_actual, ancho, alto);
+					}
+					else if (tecla == '4' && indiceSeleccionado == 1)
+					{
+						// Abrir diccionario
+						abrirDiccionarioInteractivo();
+						Console::Clear();
 					}
 				}
 			}
@@ -2429,7 +2738,8 @@ private:
 			if (indiceSeleccionado == 1)
 			{
 				InterfazConsola::escribirCentrado("Bienvenido a la seccion de APRENDER!", ancho, alto, 0.5f, 0, InterfazConsola::colorVerde);
-				InterfazConsola::escribirCentrado("[2] Para empezar", ancho, alto, 0.5f, 1, InterfazConsola::colorVerde);
+				InterfazConsola::escribirCentrado("[2] Para empezar las lecciones", ancho, alto, 0.5f, 1, InterfazConsola::colorVerde);
+				InterfazConsola::escribirCentrado("[4] Para buscar en diccionario", ancho, alto, 0.5f, 2, InterfazConsola::colorVerde);
 			}
 			else if (indiceSeleccionado == 2)
 			{

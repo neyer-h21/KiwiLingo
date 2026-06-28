@@ -1,0 +1,1005 @@
+manzana|apple|apfel|Sustantivo|I eat an apple / Ich esse einen Apfel
+hola|hello|hallo|Saludo|Hello friend / Hallo Freund
+agua|water|wasser|Sustantivo|Drink water / Trink Wasser
+libro|book|buch|Sustantivo|Read a book / Lies ein Buch
+gracias|thank you|danke|Cortesia|Thank you very much / Vielen Dank
+perro|dog|hund|Sustantivo|The dog is happy / Der Hund ist glucklich
+gato|cat|katze|Sustantivo|The cat sleeps / Die Katze schlaft
+pan|bread|brot|Sustantivo|I buy bread / Ich kaufe Brot
+leche|milk|milch|Sustantivo|She drinks milk / Sie trinkt Milch
+queso|cheese|kase|Sustantivo|We eat cheese / Wir essen Kase
+carne|meat|fleisch|Sustantivo|They cook meat / Sie kochen Fleisch
+pollo|chicken|hahnchen|Sustantivo|I like chicken / Ich mag Hahnchen
+pescado|fish|fisch|Sustantivo|The fish swims / Der Fisch schwimmt
+arroz|rice|reis|Sustantivo|Cook the rice / Koch den Reis
+cafe|coffee|kaffee|Sustantivo|Hot coffee / Heisser Kaffee
+te|tea|tee|Sustantivo|Green tea / Gruner Tee
+cerveza|beer|bier|Sustantivo|Cold beer / Kaltes Bier
+vino|wine|wein|Sustantivo|Red wine / Rotwein
+rojo|red|rot|Adjetivo|The car is red / Das Auto ist rot
+azul|blue|blau|Adjetivo|The sky is blue / Der Himmel ist blau
+verde|green|grun|Adjetivo|The grass is green / Das Gras ist grun
+amarillo|yellow|gelb|Adjetivo|The sun is yellow / Die Sonne ist gelb
+negro|black|schwarz|Adjetivo|A black cat / Eine schwarze Katze
+blanco|white|weiss|Adjetivo|White snow / Weisser Schnee
+gris|gray|grau|Adjetivo|Gray clouds / Graue Wolken
+naranja|orange|orange|Adjetivo|Orange juice / Orangensaft
+rosa|pink|rosa|Adjetivo|A pink flower / Eine rosa Blume
+morado|purple|lila|Adjetivo|A purple dress / Ein lila Kleid
+correr|run|rennen|Verbo|I run fast / Ich renne schnell
+caminar|walk|gehen|Verbo|We walk together / Wir gehen zusammen
+comer|eat|essen|Verbo|They eat pizza / Sie essen Pizza
+beber|drink|trinken|Verbo|He drinks water / Er trinkt Wasser
+dormir|sleep|schlafen|Verbo|I sleep at night / Ich schlafe nachts
+hablar|speak|sprechen|Verbo|She speaks English / Sie spricht Englisch
+escuchar|listen|horen|Verbo|Listen to music / Hor Musik
+ver|see|sehen|Verbo|I see a bird / Ich sehe einen Vogel
+escribir|write|schreiben|Verbo|Write a letter / Schreib einen Brief
+leer|read|lesen|Verbo|Read the news / Lies die Nachrichten
+grande|big|gross|Adjetivo|A big house / Ein grosses Haus
+pequeno|small|klein|Adjetivo|A small dog / Ein kleiner Hund
+rapido|fast|schnell|Adjetivo|A fast car / Ein schnelles Auto
+lento|slow|langsam|Adjetivo|A slow turtle / Eine langsame Schildkrote
+feliz|happy|glucklich|Adjetivo|I am happy / Ich bin glucklich
+triste|sad|traurig|Adjetivo|She is sad / Sie ist traurig
+fuerte|strong|stark|Adjetivo|He is strong / Er ist stark
+debil|weak|schwach|Adjetivo|I feel weak / Ich fuhle mich schwach
+caliente|hot|heiss|Adjetivo|Hot tea / Heisser Tee
+frio|cold|kalt|Adjetivo|Cold weather / Kaltes Wetter
+mesa|table|tisch|Sustantivo|The book is on the table / Das Buch liegt auf dem Tisch
+silla|chair|stuhl|Sustantivo|Sit on the chair / Sitz auf dem Stuhl
+coche|car|auto|Sustantivo|Drive the car / Fahr das Auto
+casa|house|haus|Sustantivo|My new house / Mein neues Haus
+puerta|door|tur|Sustantivo|Open the door / Mach die Tur auf
+ventana|window|fenster|Sustantivo|Close the window / Mach das Fenster zu
+lapiz|pencil|bleistift|Sustantivo|Write with a pencil / Schreib mit einem Bleistift
+papel|paper|papier|Sustantivo|A piece of paper / Ein Stuck Papier
+telefono|phone|telefon|Sustantivo|Answer the phone / Geh ans Telefon
+computadora|computer|computer|Sustantivo|Use the computer / Benutz den Computer
+ciudad|city|stadt|Sustantivo|A big city / Eine grosse Stadt
+pais|country|land|Sustantivo|My country / Mein Land
+escuela|school|schule|Sustantivo|Go to school / Geh zur Schule
+universidad|university|universitat|Sustantivo|Study at university / Studier an der Universitat
+estudiante|student|student|Sustantivo|I am a student / Ich bin Student
+profesor|teacher|lehrer|Sustantivo|Listen to the teacher / Hor dem Lehrer zu
+amigo|friend|freund|Sustantivo|My best friend / Mein bester Freund
+familia|family|familie|Sustantivo|I love my family / Ich liebe meine Familie
+madre|mother|mutter|Sustantivo|My mother is kind / Meine Mutter ist nett
+padre|father|vater|Sustantivo|My father works / Mein Vater arbeitet
+hermano|brother|bruder|Sustantivo|My older brother / Mein alterer Bruder
+hermana|sister|schwester|Sustantivo|My little sister / Meine kleine Schwester
+abuelo|grandfather|grossvater|Sustantivo|My grandfather / Mein Grossvater
+abuela|grandmother|grossmutter|Sustantivo|My grandmother / Meine Grossmutter
+tio|uncle|onkel|Sustantivo|My uncle / Mein Onkel
+tia|aunt|tante|Sustantivo|My aunt / Meine Tante
+dinero|money|geld|Sustantivo|I need money / Ich brauche Geld
+trabajo|work|arbeit|Sustantivo|Hard work / Harte Arbeit
+tiempo|time|zeit|Sustantivo|What time is it? / Wie spat ist es?
+dia|day|tag|Sustantivo|A beautiful day / Ein schoner Tag
+noche|night|nacht|Sustantivo|Good night / Gute Nacht
+manana|morning|morgen|Sustantivo|Good morning / Guten Morgen
+tarde|afternoon|nachmittag|Sustantivo|Good afternoon / Guten Nachmittag
+hoy|today|heute|Adverbio|Today is Monday / Heute ist Montag
+ayer|yesterday|gestern|Adverbio|Yesterday was Sunday / Gestern war Sonntag
+siempre|always|immer|Adverbio|Always smile / Lachl immer
+nunca|never|nie|Adverbio|Never give up / Gib nie auf
+bien|good|gut|Adjetivo|Very good / Sehr gut
+mal|bad|schlecht|Adjetivo|That is bad / Das ist schlecht
+si|yes|ja|Adverbio|Yes, I do / Ja, ich tue es
+no|no|nein|Adverbio|No, thank you / Nein, danke
+por favor|please|bitte|Cortesia|Please help me / Bitte hilf mir
+perdon|sorry|entschuldigung|Cortesia|I am sorry / Es tut mir leid
+adios|goodbye|auf wiedersehen|Saludo|Goodbye friend / Auf Wiedersehen Freund
+sol|sun|sonne|Sustantivo|The sun shines / Die Sonne scheint
+luna|moon|mond|Sustantivo|The moon is bright / Der Mond ist hell
+estrella|star|stern|Sustantivo|A shooting star / Eine Sternschnuppe
+cielo|sky|himmel|Sustantivo|Look at the sky / Schau in den Himmel
+mar|sea|meer|Sustantivo|Swim in the sea / Schwimm im Meer
+montana|mountain|berg|Sustantivo|Climb the mountain / Kletter auf den Berg
+arbol|tree|baum|Sustantivo|An old tree / Ein alter Baum
+flor|flower|blume|Sustantivo|A beautiful flower / Eine schone Blume
+zapatos|shoes|schuhe|Sustantivo|I wear shoes / Ich trage Schuhe
+camisa|shirt|hemd|Sustantivo|A blue shirt / Ein blaues Hemd
+pantalon|pants|hose|Sustantivo|Long pants / Lange Hose
+vestido|dress|kleid|Sustantivo|A beautiful dress / Ein schones Kleid
+sombrero|hat|hut|Sustantivo|He wears a hat / Er tragt einen Hut
+abrigo|coat|mantel|Sustantivo|A warm coat / Ein warmer Mantel
+calcetines|socks|socken|Sustantivo|Cotton socks / Baumwollsocken
+falda|skirt|rock|Sustantivo|A short skirt / Ein kurzer Rock
+chaqueta|jacket|jacke|Sustantivo|A leather jacket / Eine Lederjacke
+guantes|gloves|handschuhe|Sustantivo|Winter gloves / Winterhandschuhe
+cabeza|head|kopf|Sustantivo|My head hurts / Mein Kopf tut weh
+ojo|eye|auge|Sustantivo|Open your eyes / Offne deine Augen
+oreja|ear|ohr|Sustantivo|I have two ears / Ich habe zwei Ohren
+nariz|nose|nase|Sustantivo|A cold nose / Eine kalte Nase
+boca|mouth|mund|Sustantivo|Close your mouth / Halt den Mund
+mano|hand|hand|Sustantivo|Wash your hands / Wasch deine Hande
+brazo|arm|arm|Sustantivo|A strong arm / Ein starker Arm
+pierna|leg|bein|Sustantivo|My right leg / Mein rechtes Bein
+pie|foot|fuss|Sustantivo|My left foot / Mein linker Fuss
+cabello|hair|haar|Sustantivo|Long hair / Langes Haar
+medico|doctor|arzt|Sustantivo|The doctor is here / Der Arzt ist hier
+enfermera|nurse|krankenschwester|Sustantivo|The nurse helps / Die Krankenschwester hilft
+policia|police|polizei|Sustantivo|Call the police / Ruf die Polizei
+bombero|firefighter|feuerwehrmann|Sustantivo|The brave firefighter / Der mutige Feuerwehrmann
+ingeniero|engineer|ingenieur|Sustantivo|A software engineer / Ein Software-Ingenieur
+abogado|lawyer|anwalt|Sustantivo|I need a lawyer / Ich brauche einen Anwalt
+cocinero|chef|koch|Sustantivo|The chef cooks / Der Koch kocht
+conductor|driver|fahrer|Sustantivo|A bus driver / Ein Busfahrer
+piloto|pilot|pilot|Sustantivo|The pilot flies / Der Pilot fliegt
+artista|artist|kunstler|Sustantivo|A famous artist / Ein beruhmter Kunstler
+actor|actor|schauspieler|Sustantivo|A movie actor / Ein Filmschauspieler
+cantante|singer|sanger|Sustantivo|A pop singer / Ein Popsanger
+comprar|buy|kaufen|Verbo|I buy food / Ich kaufe Essen
+vender|sell|verkaufen|Verbo|They sell books / Sie verkaufen Bucher
+pagar|pay|bezahlen|Verbo|Pay the bill / Bezahl die Rechnung
+jugar|play|spielen|Verbo|Play soccer / Spiel Fussball
+trabajar|work|arbeiten|Verbo|Work hard / Arbeite hart
+estudiar|study|studieren|Verbo|Study math / Studiere Mathe
+aprender|learn|lernen|Verbo|Learn English / Lerne Englisch
+ensenar|teach|unterrichten|Verbo|Teach children / Unterrichte Kinder
+viajar|travel|reisen|Verbo|Travel the world / Reise um die Welt
+volar|fly|fliegen|Verbo|Fly a plane / Fliege ein Flugzeug
+conducir|drive|fahren|Verbo|Drive a car / Fahre ein Auto
+nadar|swim|schwimmen|Verbo|Swim in the pool / Schwimm im Pool
+saltar|jump|springen|Verbo|Jump high / Spring hoch
+bailar|dance|tanzen|Verbo|Dance with me / Tanz mit mir
+cantar|sing|singen|Verbo|Sing a song / Sing ein Lied
+dibujar|draw|zeichnen|Verbo|Draw a picture / Zeichne ein Bild
+pintar|paint|malen|Verbo|Paint the wall / Mal die Wand an
+pensar|think|denken|Verbo|Think about it / Denk daruber nach
+entender|understand|verstehen|Verbo|I understand you / Ich verstehe dich
+preguntar|ask|fragen|Verbo|Ask a question / Frag eine Frage
+responder|answer|antworten|Verbo|Answer me / Antworte mir
+encontrar|find|finden|Verbo|Find the key / Finde den Schlussel
+buscar|search|suchen|Verbo|Search the web / Such im Internet
+perder|lose|verlieren|Verbo|Lose the game / Verlier das Spiel
+ganar|win|gewinnen|Verbo|Win the prize / Gewinn den Preis
+bonito|beautiful|schon|Adjetivo|A beautiful day / Ein schoner Tag
+feo|ugly|hasslich|Adjetivo|An ugly bug / Ein hasslicher Kafer
+nuevo|new|neu|Adjetivo|A new car / Ein neues Auto
+viejo|old|alt|Adjetivo|An old man / Ein alter Mann
+joven|young|jung|Adjetivo|A young girl / Ein junges Madchen
+caro|expensive|teuer|Adjetivo|An expensive watch / Eine teure Uhr
+barato|cheap|billig|Adjetivo|A cheap phone / Ein billiges Telefon
+facil|easy|einfach|Adjetivo|An easy test / Ein einfacher Test
+dificil|difficult|schwer|Adjetivo|A difficult problem / Ein schweres Problem
+limpio|clean|sauber|Adjetivo|A clean room / Ein sauberes Zimmer
+sucio|dirty|schmutzig|Adjetivo|Dirty hands / Schmutzige Hande
+rico|rich|reich|Adjetivo|A rich person / Eine reiche Person
+pobre|poor|arm|Adjetivo|A poor family / Eine arme Familie
+gordo|fat|dick|Adjetivo|A fat cat / Eine dicke Katze
+delgado|thin|dunn|Adjetivo|A thin boy / Ein dunner Junge
+lluvia|rain|regen|Sustantivo|Heavy rain / Starker Regen
+nieve|snow|schnee|Sustantivo|White snow / Weisser Schnee
+viento|wind|wind|Sustantivo|Cold wind / Kalter Wind
+nube|cloud|wolke|Sustantivo|A dark cloud / Eine dunkle Wolke
+tormenta|storm|sturm|Sustantivo|A bad storm / Ein schlimmer Sturm
+fuego|fire|feuer|Sustantivo|A hot fire / Ein heisses Feuer
+tierra|earth|erde|Sustantivo|Planet Earth / Planet Erde
+playa|beach|strand|Sustantivo|Walk on the beach / Geh am Strand
+rio|river|fluss|Sustantivo|A long river / Ein langer Fluss
+lago|lake|see|Sustantivo|A deep lake / Ein tiefer See
+bosque|forest|wald|Sustantivo|A green forest / Ein gruner Wald
+isla|island|insel|Sustantivo|A desert island / Eine einsame Insel
+pajaro|bird|vogel|Sustantivo|A flying bird / Ein fliegender Vogel
+oso|bear|bar|Sustantivo|A brown bear / Ein brauner Bar
+lobo|wolf|wolf|Sustantivo|A wild wolf / Ein wilder Wolf
+caballo|horse|pferd|Sustantivo|Ride a horse / Reite ein Pferd
+vaca|cow|kuh|Sustantivo|A milk cow / Eine Milchkuh
+cerdo|pig|schwein|Sustantivo|A pink pig / Ein rosa Schwein
+oveja|sheep|schaf|Sustantivo|White sheep / Weisses Schaf
+conejo|rabbit|hase|Sustantivo|A fast rabbit / Ein schneller Hase
+raton|mouse|maus|Sustantivo|A small mouse / Eine kleine Maus
+reloj|clock|uhr|Sustantivo|Look at the clock / Schau auf die Uhr
+cama|bed|bett|Sustantivo|Sleep in the bed / Schlaf im Bett
+espejo|mirror|spiegel|Sustantivo|Look in the mirror / Schau in den Spiegel
+llave|key|schlussel|Sustantivo|The door key / Der Turschlussel
+botella|bottle|flasche|Sustantivo|A water bottle / Eine Wasserflasche
+vaso|glass|glas|Sustantivo|A glass of milk / Ein Glas Milch
+plato|plate|teller|Sustantivo|A clean plate / Ein sauberer Teller
+tenedor|fork|gabel|Sustantivo|Eat with a fork / Iss mit einer Gabel
+cuchillo|knife|messer|Sustantivo|Cut with a knife / Schneide mit einem Messer
+cuchara|spoon|loffel|Sustantivo|Soup with a spoon / Suppe mit einem Loffel
+platano|banana|banane|Sustantivo|A yellow banana / Eine gelbe Banane
+limon|lemon|zitrone|Sustantivo|A sour lemon / Eine saure Zitrone
+uva|grape|traube|Sustantivo|A green grape / Eine grune Traube
+fresa|strawberry|erdbeere|Sustantivo|A red strawberry / Eine rote Erdbeere
+pera|pear|birne|Sustantivo|A sweet pear / Eine susse Birne
+sandia|watermelon|wassermelone|Sustantivo|A big watermelon / Eine grosse Wassermelone
+melon|melon|melone|Sustantivo|A fresh melon / Eine frische Melone
+pina|pineapple|ananas|Sustantivo|A tropical pineapple / Eine tropische Ananas
+cebolla|onion|zwiebel|Sustantivo|Cut the onion / Schneide die Zwiebel
+ajo|garlic|knoblauch|Sustantivo|I like garlic / Ich mag Knoblauch
+tomate|tomato|tomate|Sustantivo|A red tomato / Eine rote Tomate
+papa|potato|kartoffel|Sustantivo|Cook the potato / Koch die Kartoffel
+zanahoria|carrot|karotte|Sustantivo|A long carrot / Eine lange Karotte
+lechuga|lettuce|salat|Sustantivo|Green lettuce / Gruner Salat
+maiz|corn|mais|Sustantivo|Sweet corn / Susser Mais
+sopa|soup|suppe|Sustantivo|Hot soup / Heisse Suppe
+ensalada|salad|salat|Sustantivo|A mixed salad / Ein gemischter Salat
+postre|dessert|dessert|Sustantivo|A sweet dessert / Ein susses Dessert
+pastel|cake|kuchen|Sustantivo|A chocolate cake / Ein Schokoladenkuchen
+helado|ice cream|eis|Sustantivo|Cold ice cream / Kaltes Eis
+bicicleta|bicycle|fahrrad|Sustantivo|Ride a bicycle / Fahr ein Fahrrad
+tren|train|zug|Sustantivo|The fast train / Der schnelle Zug
+avion|airplane|flugzeug|Sustantivo|Fly in an airplane / Flieg in einem Flugzeug
+barco|boat|boot|Sustantivo|A small boat / Ein kleines Boot
+autobus|bus|bus|Sustantivo|The yellow bus / Der gelbe Bus
+motocicleta|motorcycle|motorrad|Sustantivo|A fast motorcycle / Ein schnelles Motorrad
+camion|truck|lastwagen|Sustantivo|A heavy truck / Ein schwerer Lastwagen
+taxi|taxi|taxi|Sustantivo|Call a taxi / Ruf ein Taxi
+metro|subway|u-bahn|Sustantivo|Take the subway / Nimm die U-Bahn
+tranvia|tram|strassenbahn|Sustantivo|The city tram / Die Strassenbahn der Stadt
+calle|street|strasse|Sustantivo|A dark street / Eine dunkle Strasse
+avenida|avenue|allee|Sustantivo|A wide avenue / Eine breite Allee
+puente|bridge|brucke|Sustantivo|Cross the bridge / Uberquere die Brucke
+semaforo|traffic light|ampel|Sustantivo|A red traffic light / Eine rote Ampel
+estacion|station|bahnhof|Sustantivo|The train station / Der Bahnhof
+aeropuerto|airport|flughafen|Sustantivo|The city airport / Der Stadtflughafen
+puerto|port|hafen|Sustantivo|The sea port / Der Seehafen
+boleto|ticket|ticket|Sustantivo|Buy a ticket / Kauf ein Ticket
+pasaporte|passport|reisepass|Sustantivo|Show your passport / Zeig deinen Reisepass
+equipaje|luggage|gepack|Sustantivo|Heavy luggage / Schweres Gepack
+planeta|planet|planet|Sustantivo|A new planet / Ein neuer Planet
+universo|universe|universum|Sustantivo|The infinite universe / Das unendliche Universum
+galaxia|galaxy|galaxie|Sustantivo|A distant galaxy / Eine ferne Galaxie
+cometa|comet|komet|Sustantivo|A fast comet / Ein schneller Komet
+polvo|dust|staub|Sustantivo|Space dust / Sternenstaub
+arena|sand|sand|Sustantivo|White sand / Weisser Sand
+piedra|stone|stein|Sustantivo|A hard stone / Ein harter Stein
+roca|rock|fels|Sustantivo|A big rock / Ein grosser Fels
+cueva|cave|hohle|Sustantivo|A dark cave / Eine dunkle Hohle
+valle|valley|tal|Sustantivo|A green valley / Ein grunes Tal
+cascada|waterfall|wasserfall|Sustantivo|A tall waterfall / Ein hoher Wasserfall
+oceano|ocean|ozean|Sustantivo|The deep ocean / Der tiefe Ozean
+ola|wave|welle|Sustantivo|A big wave / Eine grosse Welle
+costa|coast|kuste|Sustantivo|The rocky coast / Die felsige Kuste
+hierba|grass|gras|Sustantivo|Green grass / Grunes Gras
+hoja|leaf|blatt|Sustantivo|A fallen leaf / Ein gefallenes Blatt
+raiz|root|wurzel|Sustantivo|The tree root / Die Baumwurzel
+rama|branch|ast|Sustantivo|A thick branch / Ein dicker Ast
+semilla|seed|samen|Sustantivo|Plant a seed / Pflanz einen Samen
+hielo|ice|eis|Sustantivo|Cold ice / Kaltes Eis
+leon|lion|lowe|Sustantivo|The brave lion / Der mutige Lowe
+tigre|tiger|tiger|Sustantivo|A wild tiger / Ein wilder Tiger
+elefante|elephant|elefant|Sustantivo|A big elephant / Ein grosser Elefant
+mono|monkey|affe|Sustantivo|A funny monkey / Ein lustiger Affe
+jirafa|giraffe|giraffe|Sustantivo|A tall giraffe / Eine hohe Giraffe
+serpiente|snake|schlange|Sustantivo|A long snake / Eine lange Schlange
+cocodrilo|crocodile|krokodil|Sustantivo|A dangerous crocodile / Ein gefahrliches Krokodil
+rana|frog|frosch|Sustantivo|A green frog / Ein gruner Frosch
+pez|fish|fisch|Sustantivo|A small fish / Ein kleiner Fisch
+ballena|whale|wal|Sustantivo|A huge whale / Ein riesiger Wal
+delfin|dolphin|delfin|Sustantivo|A smart dolphin / Ein schlauer Delfin
+tiburon|shark|hai|Sustantivo|A white shark / Ein weisser Hai
+pinguino|penguin|pinguin|Sustantivo|A cute penguin / Ein susser Pinguin
+tortuga|turtle|schildkrote|Sustantivo|A slow turtle / Eine langsame Schildkrote
+arana|spider|spinne|Sustantivo|A black spider / Eine schwarze Spinne
+mosca|fly|fliege|Sustantivo|An annoying fly / Eine nervige Fliege
+abeja|bee|biene|Sustantivo|A busy bee / Eine fleissige Biene
+mariposa|butterfly|schmetterling|Sustantivo|A beautiful butterfly / Ein schoner Schmetterling
+hormiga|ant|ameise|Sustantivo|A tiny ant / Eine winzige Ameise
+gusano|worm|wurm|Sustantivo|An earth worm / Ein Regenwurm
+habitacion|room|zimmer|Sustantivo|My personal room / Mein personliches Zimmer
+sala|living room|wohnzimmer|Sustantivo|The family living room / Das Familienwohnzimmer
+cocina|kitchen|kuche|Sustantivo|A clean kitchen / Eine saubere Kuche
+bano|bathroom|badezimmer|Sustantivo|A small bathroom / Ein kleines Badezimmer
+dormitorio|bedroom|schlafzimmer|Sustantivo|A quiet bedroom / Ein ruhiges Schlafzimmer
+pasillo|hallway|flur|Sustantivo|A long hallway / Ein langer Flur
+escalera|stairs|treppe|Sustantivo|Climb the stairs / Steig die Treppe hinauf
+techo|roof|dach|Sustantivo|A red roof / Ein rotes Dach
+pared|wall|wand|Sustantivo|A white wall / Eine weisse Wand
+piso|floor|boden|Sustantivo|A wooden floor / Ein Holzboden
+alfombra|rug|teppich|Sustantivo|A soft rug / Ein weicher Teppich
+cortina|curtain|vorhang|Sustantivo|Close the curtain / Zieh den Vorhang zu
+lampara|lamp|lampe|Sustantivo|Turn on the lamp / Mach die Lampe an
+sofa|sofa|sofa|Sustantivo|A comfortable sofa / Ein bequemes Sofa
+sillon|armchair|sessel|Sustantivo|My favorite armchair / Mein Lieblingssessel
+armario|closet|schrank|Sustantivo|A big closet / Ein grosser Schrank
+almohada|pillow|kissen|Sustantivo|A soft pillow / Ein weiches Kissen
+manta|blanket|decke|Sustantivo|A warm blanket / Eine warme Decke
+toalla|towel|handtuch|Sustantivo|A dry towel / Ein trockenes Handtuch
+jabon|soap|seife|Sustantivo|Wash with soap / Wasch mit Seife
+corazon|heart|herz|Sustantivo|A beating heart / Ein schlagendes Herz
+sangre|blood|blut|Sustantivo|Red blood / Rotes Blut
+hueso|bone|knochen|Sustantivo|A broken bone / Ein gebrochener Knochen
+musculo|muscle|muskel|Sustantivo|A strong muscle / Ein starker Muskel
+piel|skin|haut|Sustantivo|Soft skin / Weiche Haut
+dedo|finger|finger|Sustantivo|My index finger / Mein Zeigefinger
+una|nail|nagel|Sustantivo|A broken nail / Ein abgebrochener Nagel
+cuello|neck|hals|Sustantivo|A long neck / Ein langer Hals
+espalda|back|rucken|Sustantivo|My back hurts / Mein Rucken tut weh
+pecho|chest|brust|Sustantivo|A broad chest / Eine breite Brust
+estomago|stomach|magen|Sustantivo|An empty stomach / Ein leerer Magen
+cerebro|brain|gehirn|Sustantivo|A human brain / Ein menschliches Gehirn
+diente|tooth|zahn|Sustantivo|A white tooth / Ein weisser Zahn
+lengua|tongue|zunge|Sustantivo|Bite your tongue / Beiss dir auf die Zunge
+labio|lip|lippe|Sustantivo|A cut lip / Eine geschnittene Lippe
+cara|face|gesicht|Sustantivo|Wash your face / Wasch dein Gesicht
+saludo|greeting|begrussung|Sustantivo|A warm greeting / Eine herzliche Begrussung
+dolor|pain|schmerz|Sustantivo|A sharp pain / Ein stechender Schmerz
+enfermedad|disease|krankheit|Sustantivo|A rare disease / Eine seltene Krankheit
+medicina|medicine|medizin|Sustantivo|Take your medicine / Nimm deine Medizin
+amar|love|lieben|Verbo|I love you / Ich liebe dich
+odiar|hate|hassen|Verbo|I hate lies / Ich hasse Lugen
+llorar|cry|weinen|Verbo|Don't cry / Weine nicht
+reir|laugh|lachen|Verbo|We laugh together / Wir lachen zusammen
+sonreir|smile|lacheln|Verbo|Smile always / Lacheln immer
+gritar|shout|schreien|Verbo|Don't shout / Schrei nicht
+susurrar|whisper|flustern|Verbo|Whisper softly / Fluster leise
+abrir|open|offnen|Verbo|Open the box / Offne die Kiste
+cerrar|close|schliessen|Verbo|Close the book / Schliess das Buch
+encender|turn on|einschalten|Verbo|Turn on the TV / Schalt den Fernseher ein
+apagar|turn off|ausschalten|Verbo|Turn off the light / Schalt das Licht aus
+tirar|pull|ziehen|Verbo|Pull the rope / Zieh das Seil
+empujar|push|drucken|Verbo|Push the door / Druck die Tur
+levantar|lift|heben|Verbo|Lift the box / Heb die Kiste
+caer|fall|fallen|Verbo|Don't fall down / Fall nicht hin
+romper|break|brechen|Verbo|Break the glass / Brich das Glas
+arreglar|fix|reparieren|Verbo|Fix the car / Reparier das Auto
+construir|build|bauen|Verbo|Build a house / Bau ein Haus
+destruir|destroy|zerstoren|Verbo|Destroy the wall / Zerstor die Wand
+limpiar|clean|putzen|Verbo|Clean the room / Putz das Zimmer
+cocinar|cook|kochen|Verbo|Cook dinner / Koch das Abendessen
+lavar|wash|waschen|Verbo|Wash the dishes / Wasch das Geschirr
+cortar|cut|schneiden|Verbo|Cut the paper / Schneid das Papier
+mezclar|mix|mischen|Verbo|Mix the colors / Misch die Farben
+hornear|bake|backen|Verbo|Bake a cake / Back einen Kuchen
+hervir|boil|kochen|Verbo|Boil the water / Koch das Wasser
+freir|fry|braten|Verbo|Fry the egg / Brat das Ei
+probar|taste|probieren|Verbo|Taste the soup / Probier die Suppe
+oler|smell|riechen|Verbo|Smell the flower / Riech an der Blume
+tocar|touch|beruhren|Verbo|Don't touch that / Beruhr das nicht
+sentir|feel|fuhlen|Verbo|I feel good / Ich fuhle mich gut
+desear|wish|wunschen|Verbo|Make a wish / Wunschen dir was
+necesitar|need|brauchen|Verbo|I need help / Ich brauche Hilfe
+recordar|remember|erinnern|Verbo|Remember me / Erinner dich an mich
+olvidar|forget|vergessen|Verbo|Don't forget / Vergiss nicht
+perdonar|forgive|vergeben|Verbo|Forgive me / Vergib mir
+prometer|promise|versprechen|Verbo|I promise you / Ich verspreche dir
+mentir|lie|lugen|Verbo|Never lie / Lug nie
+robar|steal|stehlen|Verbo|Don't steal / Stiehl nicht
+salvar|save|retten|Verbo|Save the world / Rette die Welt
+inteligente|smart|klug|Adjetivo|A smart student / Ein kluger Student
+tonto|silly|dumm|Adjetivo|A silly mistake / Ein dummer Fehler
+loco|crazy|verruckt|Adjetivo|A crazy idea / Eine verruckte Idee
+cuerdo|sane|gesund|Adjetivo|A sane mind / Ein gesunder Verstand
+valiente|brave|mutig|Adjetivo|A brave hero / Ein mutiger Held
+cobarde|cowardly|feige|Adjetivo|A cowardly act / Eine feige Tat
+amable|kind|freundlich|Adjetivo|A kind person / Eine freundliche Person
+cruel|cruel|grausam|Adjetivo|A cruel joke / Ein grausamer Scherz
+educado|polite|hoflich|Adjetivo|A polite boy / Ein hoflicher Junge
+grosero|rude|unhoflich|Adjetivo|A rude reply / Eine unhofliche Antwort
+honesto|honest|ehrlich|Adjetivo|An honest man / Ein ehrlicher Mann
+falso|fake|falsch|Adjetivo|A fake coin / Eine falsche Munze
+divertido|funny|lustig|Adjetivo|A funny story / Eine lustige Geschichte
+aburrido|boring|langweilig|Adjetivo|A boring movie / Ein langweiliger Film
+peligroso|dangerous|gefahrlich|Adjetivo|A dangerous animal / Ein gefahrliches Tier
+seguro|safe|sicher|Adjetivo|A safe place / Ein sicherer Ort
+lleno|full|voll|Adjetivo|A full glass / Ein volles Glas
+vacio|empty|leer|Adjetivo|An empty box / Eine leere Kiste
+pesado|heavy|schwer|Adjetivo|A heavy bag / Eine schwere Tasche
+ligero|light|leicht|Adjetivo|A light feather / Eine leichte Feder
+arte|art|kunst|Sustantivo|Modern art / Moderne Kunst
+musica|music|musik|Sustantivo|Loud music / Laute Musik
+ciencia|science|wissenschaft|Sustantivo|Study science / Studier Wissenschaft
+historia|history|geschichte|Sustantivo|World history / Weltgeschichte
+matematicas|math|mathematik|Sustantivo|I love math / Ich liebe Mathematik
+lenguaje|language|sprache|Sustantivo|A new language / Eine neue Sprache
+religion|religion|religion|Sustantivo|An ancient religion / Eine alte Religion
+guerra|war|krieg|Sustantivo|A long war / Ein langer Krieg
+paz|peace|frieden|Sustantivo|World peace / Weltfrieden
+amor|love|liebe|Sustantivo|True love / Wahre Liebe
+odio|hate|hass|Sustantivo|Stop the hate / Stopp den Hass
+miedo|fear|angst|Sustantivo|I have fear / Ich habe Angst
+valor|courage|mut|Sustantivo|Show courage / Zeig Mut
+verdad|truth|wahrheit|Sustantivo|Tell the truth / Sag die Wahrheit
+mentira|lie|luge|Sustantivo|A big lie / Eine grosse Luge
+problema|problem|problem|Sustantivo|A difficult problem / Ein schweres Problem
+solucion|solution|losung|Sustantivo|The best solution / Die beste Losung
+pregunta|question|frage|Sustantivo|A good question / Eine gute Frage
+respuesta|answer|antwort|Sustantivo|The right answer / Die richtige Antwort
+secreto|secret|geheimnis|Sustantivo|Keep a secret / Behalt ein Geheimnis
+martillo|hammer|hammer|Sustantivo|Use the hammer / Benutz den Hammer
+clavo|nail|nagel|Sustantivo|Hit the nail / Schlag den Nagel
+sierra|saw|sage|Sustantivo|Cut with a saw / Schneide mit einer Sage
+destornillador|screwdriver|schraubenzieher|Sustantivo|Pass the screwdriver / Gib mir den Schraubenzieher
+llave_inglesa|wrench|schraubenschlussel|Sustantivo|Fix it with a wrench / Reparier es mit einem Schraubenschlussel
+taladro|drill|bohrer|Sustantivo|Use the electric drill / Benutz den elektrischen Bohrer
+madera|wood|holz|Sustantivo|A piece of wood / Ein Stuck Holz
+metal|metal|metall|Sustantivo|Heavy metal / Schweres Metall
+plastico|plastic|plastik|Sustantivo|A plastic bottle / Eine Plastikflasche
+acero|steel|stahl|Sustantivo|Strong as steel / Stark wie Stahl
+boligrafo|pen|stift|Sustantivo|Write with a pen / Schreib mit einem Stift
+cuaderno|notebook|notizbuch|Sustantivo|My school notebook / Mein Schulnotizbuch
+borrador|eraser|radiergummi|Sustantivo|I need an eraser / Ich brauche einen Radiergummi
+regla|ruler|lineal|Sustantivo|Measure with a ruler / Miss mit einem Lineal
+escritorio|desk|schreibtisch|Sustantivo|Sit at the desk / Sitz am Schreibtisch
+tijeras|scissors|schere|Sustantivo|Cut with scissors / Schneide mit der Schere
+pegamento|glue|klebstoff|Sustantivo|Use some glue / Benutz etwas Klebstoff
+marcador|marker|marker|Sustantivo|A red marker / Ein roter Marker
+pizarra|board|tafel|Sustantivo|Write on the board / Schreib an die Tafel
+sorpresa|surprise|uberraschung|Sustantivo|A big surprise / Eine grosse Uberraschung
+ira|anger|wut|Sustantivo|Control your anger / Kontrollier deine Wut
+asco|disgust|ekel|Sustantivo|A feeling of disgust / Ein Gefuhl von Ekel
+emocion|excitement|aufregung|Sustantivo|Full of excitement / Voller Aufregung
+confusion|confusion|verwirrung|Sustantivo|Total confusion / Totale Verwirrung
+orgullo|pride|stolz|Sustantivo|National pride / Nationalstolz
+verguenza|shame|scham|Sustantivo|Feel the shame / Fuhl die Scham
+culpa|guilt|schuld|Sustantivo|Admit your guilt / Gib deine Schuld zu
+esperanza|hope|hoffnung|Sustantivo|Never lose hope / Verlier nie die Hoffnung
+desesperacion|despair|verzweiflung|Sustantivo|A cry of despair / Ein Schrei der Verzweiflung
+explicar|explain|erklaren|Verbo|Explain the rules / Erklar die Regeln
+describir|describe|beschreiben|Verbo|Describe the picture / Beschreib das Bild
+inventar|invent|erfinden|Verbo|Invent a machine / Erfinde eine Maschine
+descubrir|discover|entdecken|Verbo|Discover new lands / Entdecke neue Lander
+esconder|hide|verstecken|Verbo|Hide the treasure / Versteck den Schatz
+crear|create|erschaffen|Verbo|Create art / Erschaffe Kunst
+conectar|connect|verbinden|Verbo|Connect the cables / Verbinde die Kabel
+comparar|compare|vergleichen|Verbo|Compare the options / Vergleich die Optionen
+medir|measure|messen|Verbo|Measure the distance / Miss die Entfernung
+adivinar|guess|erraten|Verbo|Guess the answer / Errate die Antwort
+elegir|choose|wahlen|Verbo|Choose a color / Wahl eine Farbe
+decidir|decide|entscheiden|Verbo|Decide now / Entscheide jetzt
+preparar|prepare|vorbereiten|Verbo|Prepare the food / Bereite das Essen vor
+terminar|finish|beenden|Verbo|Finish your homework / Beende deine Hausaufgaben
+empezar|start|anfangen|Verbo|Start the engine / Fang mit dem Motor an
+continuar|continue|fortsetzen|Verbo|Continue walking / Setz das Gehen fort
+detener|stop|stoppen|Verbo|Stop the car / Stopp das Auto
+aceptar|accept|akzeptieren|Verbo|Accept the offer / Akzeptier das Angebot
+rechazar|reject|ablehnen|Verbo|Reject the proposal / Lehn den Vorschlag ab
+selva|jungle|dschungel|Sustantivo|The wild jungle / Der wilde Dschungel
+desierto|desert|wuste|Sustantivo|The dry desert / Die trockene Wuste
+pantano|swamp|sumpf|Sustantivo|A dark swamp / Ein dunkler Sumpf
+volcan|volcano|vulkan|Sustantivo|An active volcano / Ein aktiver Vulkan
+terremoto|earthquake|erdbeben|Sustantivo|A strong earthquake / Ein starkes Erdbeben
+inundacion|flood|uberschwemmung|Sustantivo|A terrible flood / Eine schreckliche Uberschwemmung
+sequia|drought|durre|Sustantivo|A long drought / Eine lange Durre
+tornado|tornado|tornado|Sustantivo|A dangerous tornado / Ein gefahrlicher Tornado
+huracan|hurricane|orkan|Sustantivo|A huge hurricane / Ein riesiger Orkan
+niebla|fog|nebel|Sustantivo|Thick fog / Dichter Nebel
+guitarra|guitar|gitarre|Sustantivo|Play the guitar / Spiel Gitarre
+piano|piano|klavier|Sustantivo|Play the piano / Spiel Klavier
+violin|violin|geige|Sustantivo|A beautiful violin / Eine schone Geige
+tambor|drum|trommel|Sustantivo|Hit the drum / Schlag die Trommel
+flauta|flute|flote|Sustantivo|Play the flute / Spiel die Flote
+trompeta|trumpet|trompete|Sustantivo|A loud trumpet / Eine laute Trompete
+cancion|song|lied|Sustantivo|Sing a song / Sing ein Lied
+melodia|melody|melodie|Sustantivo|A sweet melody / Eine susse Melodie
+ritmo|rhythm|rhythmus|Sustantivo|Feel the rhythm / Fuhl den Rhythmus
+voz|voice|stimme|Sustantivo|A loud voice / Eine laute Stimme
+futbol|soccer|fussball|Sustantivo|Play soccer / Spiel Fussball
+baloncesto|basketball|basketball|Sustantivo|Watch basketball / Schau Basketball
+tenis|tennis|tennis|Sustantivo|A tennis match / Ein Tennismatch
+beisbol|baseball|baseball|Sustantivo|Hit the baseball / Schlag den Baseball
+natacion|swimming|schwimmen|Sustantivo|I like swimming / Ich mag Schwimmen
+ajedrez|chess|schach|Sustantivo|A game of chess / Ein Schachspiel
+equipo|team|team|Sustantivo|Our soccer team / Unser Fussballteam
+estadio|stadium|stadion|Sustantivo|A full stadium / Ein volles Stadion
+cinturon|belt|gurtel|Sustantivo|A leather belt / Ein Ledergurtel
+corbata|tie|krawatte|Sustantivo|A red tie / Eine rote Krawatte
+bufanda|scarf|schal|Sustantivo|A warm scarf / Ein warmer Schal
+collar|necklace|halskette|Sustantivo|A gold necklace / Eine goldene Halskette
+anillo|ring|ring|Sustantivo|A diamond ring / Ein Diamantring
+pulsera|bracelet|armband|Sustantivo|A silver bracelet / Ein silbernes Armband
+reloj_pulsera|watch|armbanduhr|Sustantivo|An expensive watch / Eine teure Armbanduhr
+gafas|glasses|brille|Sustantivo|Read with glasses / Lies mit Brille
+paraguas|umbrella|regenschirm|Sustantivo|Take your umbrella / Nimm deinen Regenschirm
+cartera|wallet|brieftasche|Sustantivo|I lost my wallet / Ich habe meine Brieftasche verloren
+circulo|circle|kreis|Sustantivo|Draw a circle / Zeichne einen Kreis
+cuadrado|square|quadrat|Sustantivo|A red square / Ein rotes Quadrat
+triangulo|triangle|dreieck|Sustantivo|A blue triangle / Ein blaues Dreieck
+rectangulo|rectangle|rechteck|Sustantivo|A green rectangle / Ein grunes Rechteck
+linea|line|linie|Sustantivo|A straight line / Eine gerade Linie
+punto|point|punkt|Sustantivo|A decimal point / Ein Dezimalpunkt
+angulo|angle|winkel|Sustantivo|A sharp angle / Ein spitzer Winkel
+numero|number|nummer|Sustantivo|Choose a number / Wahl eine Nummer
+fraccion|fraction|bruch|Sustantivo|A small fraction / Ein kleiner Bruch
+porcentaje|percentage|prozentsatz|Sustantivo|A high percentage / Ein hoher Prozentsatz
+internet|internet|internet|Sustantivo|Browse the internet / Surf im Internet
+sitio_web|website|webseite|Sustantivo|Visit my website / Besuch meine Webseite
+pantalla|screen|bildschirm|Sustantivo|A broken screen / Ein kaputter Bildschirm
+teclado|keyboard|tastatur|Sustantivo|Type on the keyboard / Tipp auf der Tastatur
+raton_pc|mouse|maus|Sustantivo|Click the mouse / Klick die Maus
+camara|camera|kamera|Sustantivo|A digital camera / Eine Digitalkamera
+video|video|video|Sustantivo|Watch a video / Schau ein Video
+foto|photo|foto|Sustantivo|Take a photo / Mach ein Foto
+pelicula|movie|film|Sustantivo|A scary movie / Ein gruseliger Film
+radio|radio|radio|Sustantivo|Listen to the radio / Hor Radio
+banco|bank|bank|Sustantivo|Go to the bank / Geh zur Bank
+mercado|market|markt|Sustantivo|The local market / Der lokale Markt
+precio|price|preis|Sustantivo|A high price / Ein hoher Preis
+costo|cost|kosten|Sustantivo|The total cost / Die Gesamtkosten
+impuesto|tax|steuer|Sustantivo|Pay your tax / Bezahl deine Steuer
+ganancia|profit|gewinn|Sustantivo|A big profit / Ein grosser Gewinn
+perdida|loss|verlust|Sustantivo|A sad loss / Ein trauriger Verlust
+contrato|contract|vertrag|Sustantivo|Sign the contract / Unterschreib den Vertrag
+firma|signature|unterschrift|Sustantivo|I need your signature / Ich brauche deine Unterschrift
+jefe|boss|chef|Sustantivo|My new boss / Mein neuer Chef
+empleado|employee|angestellter|Sustantivo|A hard employee / Ein harter Angestellter
+segundo|second|sekunde|Sustantivo|Wait a second / Warte eine Sekunde
+minuto|minute|minute|Sustantivo|Give me a minute / Gib mir eine Minute
+hora|hour|stunde|Sustantivo|One hour later / Eine Stunde spater
+semana|week|woche|Sustantivo|Next week / Nachste Woche
+mes|month|monat|Sustantivo|Every month / Jeden Monat
+ano|year|jahr|Sustantivo|Happy new year / Frohes neues Jahr
+siglo|century|jahrhundert|Sustantivo|The 21st century / Das 21 Jahrhundert
+pasado|past|vergangenheit|Sustantivo|Forget the past / Vergiss die Vergangenheit
+presente|present|gegenwart|Sustantivo|Live in the present / Leb in der Gegenwart
+futuro|future|zukunft|Sustantivo|The future is bright / Die Zukunft ist rosig
+util|useful|nutzlich|Adjetivo|A useful tool / Ein nutzliches Werkzeug
+inutil|useless|nutzlos|Adjetivo|A useless machine / Eine nutzlose Maschine
+posible|possible|moglich|Adjetivo|It is possible / Es ist moglich
+imposible|impossible|unmoglich|Adjetivo|Mission impossible / Mission unmoglich
+real|real|echt|Adjetivo|A real diamond / Ein echter Diamant
+natural|natural|naturlich|Adjetivo|Natural beauty / Naturliche Schonheit
+artificial|artificial|kunstlich|Adjetivo|Artificial light / Kunstliches Licht
+ruidoso|loud|laut|Adjetivo|Loud music / Laute Musik
+silencioso|quiet|leise|Adjetivo|A quiet room / Ein leises Zimmer
+suave|soft|weich|Adjetivo|Soft pillow / Weiches Kissen
+duro|hard|hart|Adjetivo|Hard rock / Harter Fels
+mojado|wet|nass|Adjetivo|Wet floor / Nasser Boden
+seco|dry|trocken|Adjetivo|Dry leaves / Trockene Blatter
+afilado|sharp|scharf|Adjetivo|A sharp knife / Ein scharfes Messer
+aspero|rough|rau|Adjetivo|Rough surface / Raue Oberflache
+brillante|bright|hell|Adjetivo|A bright star / Ein heller Stern
+oscuro|dark|dunkel|Adjetivo|A dark night / Eine dunkle Nacht
+ancho|wide|breit|Adjetivo|A wide river / Ein breiter Fluss
+estrecho|narrow|schmal|Adjetivo|A narrow street / Eine schmale Strasse
+profundo|deep|tief|Adjetivo|A deep hole / Ein tiefes Loch
+sal|salt|salz|Sustantivo|Pass the salt / Gib mir das Salz
+pimienta|pepper|pfeffer|Sustantivo|Salt and pepper / Salz und Pfeffer
+aceite|oil|ol|Sustantivo|Olive oil / Olivenol
+vinagre|vinegar|essig|Sustantivo|Oil and vinegar / Ol und Essig
+harina|flour|mehl|Sustantivo|Wheat flour / Weizenmehl
+mantequilla|butter|butter|Sustantivo|Bread with butter / Brot mit Butter
+sarten|pan|pfanne|Sustantivo|Fry in the pan / Brat in der Pfanne
+olla|pot|topf|Sustantivo|Cook in the pot / Koch im Topf
+horno|oven|ofen|Sustantivo|Bake in the oven / Back im Ofen
+estufa|stove|herd|Sustantivo|Cook on the stove / Koch auf dem Herd
+hospital|hospital|krankenhaus|Sustantivo|Go to the hospital / Geh ins Krankenhaus
+biblioteca|library|bibliothek|Sustantivo|Read in the library / Lies in der Bibliothek
+museo|museum|museum|Sustantivo|Visit the museum / Besuch das Museum
+teatro|theater|theater|Sustantivo|Watch a play in the theater / Schau ein Stuck im Theater
+cine|cinema|kino|Sustantivo|Go to the cinema / Geh ins Kino
+restaurante|restaurant|restaurant|Sustantivo|Eat at a restaurant / Iss in einem Restaurant
+hotel|hotel|hotel|Sustantivo|Sleep in a hotel / Schlaf in einem Hotel
+iglesia|church|kirche|Sustantivo|Pray in the church / Bet in der Kirche
+castillo|castle|schloss|Sustantivo|An old castle / Ein altes Schloss
+torre|tower|turm|Sustantivo|A high tower / Ein hoher Turm
+trepar|climb|klettern|Verbo|Climb the tree / Kletter auf den Baum
+arrastrar|drag|ziehen|Verbo|Drag the box / Zieh die Kiste
+deslizar|slide|rutschen|Verbo|Slide on the ice / Rutsch auf dem Eis
+golpear|hit|schlagen|Verbo|Hit the ball / Schlag den Ball
+patear|kick|treten|Verbo|Kick the ball / Tritt den Ball
+lanzar|throw|werfen|Verbo|Throw the ball / Wirf den Ball
+atrapar|catch|fangen|Verbo|Catch the ball / Fang den Ball
+sostener|hold|halten|Verbo|Hold my hand / Halt meine Hand
+prestar|lend|leihen|Verbo|Lend me money / Leih mir Geld
+ahorrar|save|sparen|Verbo|Save your money / Spar dein Geld
+gastar|spend|ausgeben|Verbo|Spend a lot of money / Gib viel Geld aus
+invertir|invest|investieren|Verbo|Invest in the future / Investier in die Zukunft
+donar|donate|spenden|Verbo|Donate to charity / Spende fur einen guten Zweck
+recibir|receive|erhalten|Verbo|Receive a gift / Erhalt ein Geschenk
+enviar|send|senden|Verbo|Send an email / Sende eine EMail
+entregar|deliver|liefern|Verbo|Deliver the package / Liefer das Paket
+devolver|return|zuruckgeben|Verbo|Return the book / Gib das Buch zuruck
+aguila|eagle|adler|Sustantivo|A bald eagle / Ein Weisskopfseeadler
+halcon|falcon|falke|Sustantivo|A fast falcon / Ein schneller Falke
+buho|owl|eule|Sustantivo|A night owl / Eine Nachteule
+murcielago|bat|fledermaus|Sustantivo|A flying bat / Eine fliegende Fledermaus
+castor|beaver|biber|Sustantivo|A busy beaver / Ein fleissiger Biber
+ardilla|squirrel|eichhornchen|Sustantivo|A small squirrel / Ein kleines Eichhornchen
+ciervo|deer|hirsch|Sustantivo|A wild deer / Ein wilder Hirsch
+zorro|fox|fuchs|Sustantivo|A red fox / Ein roter Fuchs
+oso_polar|polar bear|eisbar|Sustantivo|A white polar bear / Ein weisser Eisbar
+camello|camel|kamel|Sustantivo|Ride a camel / Reite ein Kamel
+canguro|kangaroo|kanguru|Sustantivo|A jumping kangaroo / Ein springendes Kanguru
+mapa|map|karte|Sustantivo|Read the map / Lies die Karte
+brujula|compass|kompass|Sustantivo|Use a compass / Benutz einen Kompass
+tienda_campana|tent|zelt|Sustantivo|Sleep in a tent / Schlaf in einem Zelt
+fogata|campfire|lagerfeuer|Sustantivo|Sit by the campfire / Sitz am Lagerfeuer
+linterna|flashlight|taschenlampe|Sustantivo|Turn on the flashlight / Mach die Taschenlampe an
+cuerda|rope|seil|Sustantivo|A thick rope / Ein dickes Seil
+navaja|pocket knife|taschenmesser|Sustantivo|A sharp pocket knife / Ein scharfes Taschenmesser
+refrigerador|refrigerator|kuhlschrank|Sustantivo|A cold refrigerator / Ein kalter Kuhlschrank
+lavadora|washing machine|waschmaschine|Sustantivo|Use the washing machine / Benutz die Waschmaschine
+microondas|microwave|mikrowelle|Sustantivo|Heat in the microwave / Erhitze in der Mikrowelle
+tostadora|toaster|toaster|Sustantivo|Bread in the toaster / Brot im Toaster
+aspiradora|vacuum|staubsauger|Sustantivo|Clean with the vacuum / Putz mit dem Staubsauger
+licuadora|blender|mixer|Sustantivo|Mix in the blender / Misch im Mixer
+plancha|iron|bugeleisen|Sustantivo|A hot iron / Ein heisses Bugeleisen
+ventilador|fan|ventilator|Sustantivo|Turn on the fan / Mach den Ventilator an
+calefactor|heater|heizung|Sustantivo|Turn on the heater / Mach die Heizung an
+auriculares|headphones|kopfhorer|Sustantivo|Listen with headphones / Hor mit Kopfhorern
+altavoz|speaker|lautsprecher|Sustantivo|A loud speaker / Ein lauter Lautsprecher
+microfono|microphone|mikrofon|Sustantivo|Sing into the microphone / Sing in das Mikrofon
+impresora|printer|drucker|Sustantivo|Print on the printer / Druck auf dem Drucker
+bateria|battery|batterie|Sustantivo|A new battery / Eine neue Batterie
+cargador|charger|ladegerat|Sustantivo|I need a charger / Ich brauche ein Ladegerat
+enchufe|plug|stecker|Sustantivo|Connect the plug / Verbinde den Stecker
+cable|cable|kabel|Sustantivo|A long cable / Ein langes Kabel
+antena|antenna|antenne|Sustantivo|A TV antenna / Eine Fernsehantenne
+satelite|satellite|satellit|Sustantivo|A space satellite / Ein Weltraumsatellit
+robot|robot|roboter|Sustantivo|A smart robot / Ein schlauer Roboter
+vidrio|glass|glas|Sustantivo|Broken glass / Zerbrochenes Glas
+algodon|cotton|baumwolle|Sustantivo|Soft cotton / Weiche Baumwolle
+seda|silk|seide|Sustantivo|A silk dress / Ein Seidenkleid
+cuero|leather|leder|Sustantivo|A leather bag / Eine Ledertasche
+plata|silver|silber|Sustantivo|A silver ring / Ein Silberring
+oro|gold|gold|Sustantivo|A gold coin / Eine Goldmunze
+cobre|copper|kupfer|Sustantivo|A copper wire / Ein Kupferdraht
+bronce|bronze|bronze|Sustantivo|A bronze statue / Eine Bronzestatue
+hierro|iron|eisen|Sustantivo|Heavy iron / Schweres Eisen
+aluminio|aluminum|aluminium|Sustantivo|Aluminum foil / Aluminiumfolie
+goma|rubber|gummi|Sustantivo|A rubber ball / Ein Gummiball
+carton|cardboard|pappe|Sustantivo|A cardboard box / Eine Pappschachtel
+cemento|cement|zement|Sustantivo|Hard cement / Harter Zement
+ladrillo|brick|ziegel|Sustantivo|A red brick / Ein roter Ziegel
+marmol|marble|marmor|Sustantivo|White marble / Weisser Marmor
+tiza|chalk|kreide|Sustantivo|Write with chalk / Schreib mit Kreide
+barro|mud|schlamm|Sustantivo|Dirty mud / Schmutziger Schlamm
+arcilla|clay|ton|Sustantivo|Model with clay / Modellier mit Ton
+pintura|paint|farbe|Sustantivo|Red paint / Rote Farbe
+tinta|ink|tinte|Sustantivo|Black ink / Schwarze Tinte
+jugo|juice|saft|Sustantivo|Apple juice / Apfelsaft
+refresco|soda|limonade|Sustantivo|Cold soda / Kalte Limonade
+batido|shake|milchshake|Sustantivo|A chocolate shake / Ein Schokoladenmilchshake
+pasta|pasta|nudeln|Sustantivo|Cook the pasta / Koch die Nudeln
+pizza|pizza|pizza|Sustantivo|A slice of pizza / Ein Stuck Pizza
+hamburguesa|hamburger|hamburger|Sustantivo|A big hamburger / Ein grosser Hamburger
+salsa|sauce|sosse|Sustantivo|Tomato sauce / Tomatensosse
+miel|honey|honig|Sustantivo|Sweet honey / Susser Honig
+mermelada|jam|marmelade|Sustantivo|Strawberry jam / Erdbeermarmelade
+chocolate|chocolate|schokolade|Sustantivo|Dark chocolate / Dunkle Schokolade
+caramelo|candy|sussigkeit|Sustantivo|A sweet candy / Eine susse Sussigkeit
+galleta|cookie|keks|Sustantivo|A chocolate cookie / Ein Schokoladenkeks
+gelatina|jelly|gelee|Sustantivo|Fruit jelly / Fruchtgelee
+yogur|yogurt|joghurt|Sustantivo|Vanilla yogurt / Vanillejoghurt
+huevo|egg|ei|Sustantivo|A boiled egg / Ein gekochtes Ei
+tocino|bacon|speck|Sustantivo|Crispy bacon / Knuspriger Speck
+salchicha|sausage|wurst|Sustantivo|A hot sausage / Eine heisse Wurst
+frijol|bean|bohne|Sustantivo|A green bean / Eine grune Bohne
+nuez|nut|nuss|Sustantivo|A hard nut / Eine harte Nuss
+almendra|almond|mandel|Sustantivo|A sweet almond / Eine susse Mandel
+arquitecto|architect|architekt|Sustantivo|A smart architect / Ein kluger Architekt
+cientifico|scientist|wissenschaftler|Sustantivo|A famous scientist / Ein beruhmter Wissenschaftler
+periodista|journalist|journalist|Sustantivo|A news journalist / Ein Nachrichtenjournalist
+fotografo|photographer|fotograf|Sustantivo|A good photographer / Ein guter Fotograf
+mecanico|mechanic|mechaniker|Sustantivo|The car mechanic / Der Automechaniker
+electricista|electrician|elektriker|Sustantivo|Call the electrician / Ruf den Elektriker
+fontanero|plumber|klempner|Sustantivo|The plumber is here / Der Klempner ist hier
+carpintero|carpenter|zimmermann|Sustantivo|The carpenter works / Der Zimmermann arbeitet
+granjero|farmer|bauer|Sustantivo|The farmer has cows / Der Bauer hat Kuhe
+pescador|fisherman|fischer|Sustantivo|A lonely fisherman / Ein einsamer Fischer
+marinero|sailor|matrose|Sustantivo|A brave sailor / Ein mutiger Matrose
+soldado|soldier|soldat|Sustantivo|A strong soldier / Ein starker Soldat
+capitan|captain|kapitan|Sustantivo|The ship captain / Der Schiffskapitan
+rey|king|konig|Sustantivo|The good king / Der gute Konig
+reina|queen|konigin|Sustantivo|The beautiful queen / Die schone Konigin
+principe|prince|prinz|Sustantivo|The young prince / Der junge Prinz
+princesa|princess|prinzessin|Sustantivo|The cute princess / Die susse Prinzessin
+presidente|president|prasident|Sustantivo|The country president / Der Landesprasident
+alcalde|mayor|burgermeister|Sustantivo|The city mayor / Der Stadtburgermeister
+juez|judge|richter|Sustantivo|A fair judge / Ein fairer Richter
+programar|program|programmieren|Verbo|Program a game / Programmier ein Spiel
+disenar|design|entwerfen|Verbo|Design a house / Entwirf ein Haus
+calcular|calculate|berechnen|Verbo|Calculate the cost / Berechne die Kosten
+traducir|translate|ubersetzen|Verbo|Translate the text / Ubersetz den Text
+imprimir|print|drucken|Verbo|Print the photo / Druck das Foto
+descargar|download|herunterladen|Verbo|Download the file / Lad die Datei herunter
+subir|upload|hochladen|Verbo|Upload the video / Lad das Video hoch
+eliminar|delete|loschen|Verbo|Delete the message / Losch die Nachricht
+guardar|save|speichern|Verbo|Save the document / Speicher das Dokument
+copiar|copy|kopieren|Verbo|Copy the text / Kopier den Text
+pegar|paste|einfugen|Verbo|Paste the link / Fug den Link ein
+navegar|browse|surfen|Verbo|Browse the web / Surf im Internet
+compartir|share|teilen|Verbo|Share the post / Teil den Beitrag
+chatear|chat|chatten|Verbo|Chat with friends / Chatte mit Freunden
+llamar|call|anrufen|Verbo|Call your mom / Ruf deine Mama an
+grabar|record|aufnehmen|Verbo|Record a song / Nimm ein Lied auf
+omitir|skip|uberschringen|Verbo|Skip the ad / Uberspring die Werbung
+bloquear|block|blockieren|Verbo|Block the user / Blockier den Benutzer
+desbloquear|unlock|entsperren|Verbo|Unlock the phone / Entsperr das Telefon
+sugerir|suggest|vorschlagen|Verbo|Suggest an idea / Schlag eine Idee vor
+asegurar|assure|versichern|Verbo|I assure you / Ich versichere dir
+quejarse|complain|beklagen|Verbo|Don't complain / Beklag dich nicht
+agradecer|thank|danken|Verbo|Thank the teacher / Dank dem Lehrer
+disculpar|apologize|entschuldigen|Verbo|Apologize now / Entschuldige dich jetzt
+invitar|invite|einladen|Verbo|Invite your friends / Lad deine Freunde ein
+visitar|visit|besuchen|Verbo|Visit your family / Besuch deine Familie
+explorar|explore|erkunden|Verbo|Explore the city / Erkunde die Stadt
+planear|plan|planen|Verbo|Plan the trip / Plane die Reise
+guiar|guide|fuhren|Verbo|Guide the tourists / Fuhr die Touristen
+aparcar|park|parken|Verbo|Park the car / Park das Auto
+frenar|brake|bremsen|Verbo|Brake now / Brems jetzt
+acelerar|accelerate|beschleunigen|Verbo|Accelerate the car / Beschleunige das Auto
+chocar|crash|abstrurzen|Verbo|Don't crash / Sturz nicht ab
+reparar|repair|reparieren|Verbo|Repair the bike / Reparier das Fahrrad
+barrer|sweep|fegen|Verbo|Sweep the floor / Feg den Boden
+fregar|mop|wischen|Verbo|Mop the kitchen / Wisch die Kuche
+planchar|iron|bugeln|Verbo|Iron the shirt / Bugel das Hemd
+doblar|fold|falten|Verbo|Fold the clothes / Falt die Kleidung
+ordenar|organize|ordnen|Verbo|Organize the desk / Ordne den Schreibtisch
+proteger|protect|schutzen|Verbo|Protect the environment / Schutz die Umwelt
+libertad|freedom|freiheit|Sustantivo|Total freedom / Totale Freiheit
+justicia|justice|gerechtigkeit|Sustantivo|Demand justice / Forder Gerechtigkeit
+memoria|memory|erinnerung|Sustantivo|A good memory / Eine gute Erinnerung
+sueno|dream|traum|Sustantivo|A sweet dream / Ein susser Traum
+idea|idea|idee|Sustantivo|A brilliant idea / Eine brillante Idee
+realidad|reality|realitat|Sustantivo|Harsh reality / Harte Realitat
+mito|myth|mythos|Sustantivo|An ancient myth / Ein alter Mythos
+leyenda|legend|legende|Sustantivo|A famous legend / Eine beruhmte Legende
+energia|energy|energie|Sustantivo|Positive energy / Positive Energie
+fuerza|force|kraft|Sustantivo|A strong force / Eine starke Kraft
+magia|magic|magie|Sustantivo|Real magic / Echte Magie
+suerte|luck|gluck|Sustantivo|Good luck / Viel Gluck
+destino|destiny|schicksal|Sustantivo|Your true destiny / Dein wahres Schicksal
+poder|power|macht|Sustantivo|Unlimited power / Unbegrenzte Macht
+peligro|danger|gefahr|Sustantivo|Hidden danger / Versteckte Gefahr
+seguridad|safety|sicherheit|Sustantivo|Safety first / Sicherheit zuerst
+regla_social|norm|norm|Sustantivo|A social norm / Eine soziale Norm
+ley|law|gesetz|Sustantivo|Break the law / Brich das Gesetz
+crimen|crime|verbrechen|Sustantivo|A terrible crime / Ein schreckliches Verbrechen
+castigo|punishment|strafe|Sustantivo|A fair punishment / Eine faire Strafe
+pastilla|pill|pille|Sustantivo|Take a pill / Nimm eine Pille
+jarabe|syrup|sirup|Sustantivo|Cough syrup / Hustensirup
+venda|bandage|verband|Sustantivo|A clean bandage / Ein sauberer Verband
+fiebre|fever|fieber|Sustantivo|A high fever / Ein hohes Fieber
+tos|cough|husten|Sustantivo|A bad cough / Ein schlimmer Husten
+virus|virus|virus|Sustantivo|A dangerous virus / Ein gefahrliches Virus
+farmacia|pharmacy|apotheke|Sustantivo|Go to the pharmacy / Geh zur Apotheke
+ambulancia|ambulance|krankenwagen|Sustantivo|Call an ambulance / Ruf einen Krankenwagen
+paciente|patient|patient|Sustantivo|The sick patient / Der kranke Patient
+cirugia|surgery|chirurgie|Sustantivo|A complex surgery / Eine komplexe Chirurgie
+inyeccion|injection|injektion|Sustantivo|A painful injection / Eine schmerzhafte Injektion
+vacuna|vaccine|impfstoff|Sustantivo|A new vaccine / Ein neuer Impfstoff
+sangrado|bleeding|blutung|Sustantivo|Stop the bleeding / Stopp die Blutung
+herida|wound|wunde|Sustantivo|A deep wound / Eine tiefe Wunde
+cicatriz|scar|narbe|Sustantivo|An old scar / Eine alte Narbe
+salud|health|gesundheit|Sustantivo|Good health / Gute Gesundheit
+peso|weight|gewicht|Sustantivo|Lose weight / Verlier Gewicht
+dieta|diet|diat|Sustantivo|A healthy diet / Eine gesunde Diat
+rutina|routine|routine|Sustantivo|Daily routine / Tagliche Routine
+sudor|sweat|schweiss|Sustantivo|Cold sweat / Kalter Schweiss
+biologia|biology|biologie|Sustantivo|Study biology / Studier Biologie
+quimica|chemistry|chemie|Sustantivo|A chemistry test / Ein Chemietest
+fisica|physics|physik|Sustantivo|Learn physics / Lern Physik
+geografia|geography|geografie|Sustantivo|World geography / Weltgeografie
+literatura|literature|literatur|Sustantivo|Classic literature / Klassische Literatur
+examen|exam|prufung|Sustantivo|A difficult exam / Eine schwere Prufung
+nota|grade|note|Sustantivo|A good grade / Eine gute Note
+diploma|diploma|diplom|Sustantivo|A university diploma / Ein Universitatsdiplom
+beca|scholarship|stipendium|Sustantivo|Win a scholarship / Gewinn ein Stipendium
+tarea|homework|hausaufgabe|Sustantivo|Do your homework / Mach deine Hausaufgabe
+proyecto|project|projekt|Sustantivo|A science project / Ein Wissenschaftsprojekt
+equipamiento|equipment|ausrustung|Sustantivo|Sports equipment / Sportausrustung
+campamento|camp|lager|Sustantivo|Summer camp / Sommerlager
+dibujo|drawing|zeichnung|Sustantivo|A pencil drawing / Eine Bleistiftzeichnung
+escultura|sculpture|skulptur|Sustantivo|A marble sculpture / Eine Marmorskulptur
+fotografia|photography|fotografie|Sustantivo|Digital photography / Digitale Fotografie
+jardin|garden|garten|Sustantivo|A green garden / Ein gruner Garten
+pesca|fishing|angeln|Sustantivo|Go fishing / Geh angeln
+caza|hunting|jagd|Sustantivo|Go hunting / Geh auf die Jagd
+costura|sewing|nahen|Sustantivo|Learn sewing / Lern nahen
+continente|continent|kontinent|Sustantivo|A huge continent / Ein riesiger Kontinent
+glaciar|glacier|gletscher|Sustantivo|A cold glacier / Ein kalter Gletscher
+polo|pole|pol|Sustantivo|The north pole / Der Nordpol
+ecuador|equator|aquator|Sustantivo|Near the equator / In der Nahe des Aquators
+hemisferio|hemisphere|hemisphare|Sustantivo|The northern hemisphere / Die nordliche Hemisphare
+latitud|latitude|breitengrad|Sustantivo|Check the latitude / Uberpruf den Breitengrad
+longitud|longitude|langengrad|Sustantivo|Check the longitude / Uberpruf den Langengrad
+globo|globe|globus|Sustantivo|Spin the globe / Dreh den Globus
+atlas|atlas|atlas|Sustantivo|Read the atlas / Lies den Atlas
+frontera|border|grenze|Sustantivo|Cross the border / Uberquere die Grenze
+aduana|customs|zoll|Sustantivo|Pass through customs / Geh durch den Zoll
+moneda_extranjera|currency|wahrung|Sustantivo|Foreign currency / Fremdwahrung
+dialecto|dialect|dialekt|Sustantivo|A local dialect / Ein lokaler Dialekt
+cultura|culture|kultur|Sustantivo|Ancient culture / Alte Kultur
+tradicion|tradition|tradition|Sustantivo|A family tradition / Eine Familientradition
+fiesta|party|party|Sustantivo|A birthday party / Eine Geburtstagsparty
+festival|festival|festival|Sustantivo|A music festival / Ein Musikfestival
+desfile|parade|parade|Sustantivo|A colorful parade / Eine bunte Parade
+fuegos_artificiales|fireworks|feuerwerk|Sustantivo|Watch the fireworks / Schau dir das Feuerwerk an
+regalo|gift|geschenk|Sustantivo|A surprise gift / Ein Uberraschungsgeschenk
+colador|strainer|sieb|Sustantivo|Use a strainer / Benutz ein Sieb
+rallador|grater|reibe|Sustantivo|Cheese grater / Kasereibe
+embudo|funnel|trichter|Sustantivo|A plastic funnel / Ein Plastiktrichter
+espumadera|skimmer|schaumloffel|Sustantivo|Use the skimmer / Benutz den Schaumloffel
+batidor|whisk|schneebesen|Sustantivo|A wire whisk / Ein Schneebesen
+rodillo|rolling pin|nudelholz|Sustantivo|A wooden rolling pin / Ein holzernes Nudelholz
+pelador|peeler|schaler|Sustantivo|A potato peeler / Ein Kartoffelschaler
+abrelatas|can opener|dosenoffner|Sustantivo|Where is the can opener / Wo ist der Dosenoffner
+sacacorchos|corkscrew|korkenzieher|Sustantivo|I need a corkscrew / Ich brauche einen Korkenzieher
+taza|cup|tasse|Sustantivo|A cup of tea / Eine Tasse Tee
+jarra|pitcher|krug|Sustantivo|A pitcher of water / Ein Krug Wasser
+tetera|teapot|teekanne|Sustantivo|A hot teapot / Eine heisse Teekanne
+copa|glass|weinglas|Sustantivo|A glass of wine / Ein Weinglas
+servilleta|napkin|serviette|Sustantivo|A paper napkin / Eine Papierserviette
+mantel|tablecloth|tischdecke|Sustantivo|A white tablecloth / Eine weisse Tischdecke
+cepillo_dientes|toothbrush|zahnburste|Sustantivo|A new toothbrush / Eine neue Zahnburste
+pasta_dental|toothpaste|zahnpasta|Sustantivo|Mint toothpaste / Minzzahnpasta
+champu|shampoo|shampoo|Sustantivo|Hair shampoo / Haarshampoo
+acondicionador|conditioner|spulung|Sustantivo|Hair conditioner / Haarspulung
+esponja|sponge|schwamm|Sustantivo|A soft sponge / Ein weicher Schwamm
+papel_higienico|toilet paper|toilettenpapier|Sustantivo|A roll of toilet paper / Eine Rolle Toilettenpapier
+peine|comb|kamm|Sustantivo|A plastic comb / Ein Plastikkamm
+secador_pelo|hair dryer|haartrockner|Sustantivo|A loud hair dryer / Ein lauter Haartrockner
+banera|bathtub|badewanne|Sustantivo|A relaxing bathtub / Eine entspannende Badewanne
+ducha|shower|dusche|Sustantivo|A cold shower / Eine kalte Dusche
+inodoro|toilet|toilette|Sustantivo|Flush the toilet / Spul die Toilette
+desodorante|deodorant|deo|Sustantivo|Use deodorant / Benutz Deo
+locion|lotion|lotion|Sustantivo|Body lotion / Korperlotion
+perfume|perfume|parfum|Sustantivo|Sweet perfume / Susses Parfum
+muneca|doll|puppe|Sustantivo|A porcelain doll / Eine Porzellanpuppe
+rompecabezas|puzzle|puzzle|Sustantivo|A hard puzzle / Ein schweres Puzzle
+dado|dice|wurfel|Sustantivo|Roll the dice / Roll den Wurfel
+cartas|cards|karten|Sustantivo|A deck of cards / Ein Kartenspiel
+patineta|skateboard|skateboard|Sustantivo|Ride a skateboard / fahr Skateboard
+patines|skates|schlittschuhe|Sustantivo|Ice skates / Schlittschuhe
+yoyo|yoyo|jojo|Sustantivo|Play with a yoyo / Spiel mit einem Jojo
+trompo|spinning top|kreisel|Sustantivo|Spin the top / Dreh den Kreisel
+canica|marble|murmel|Sustantivo|A glass marble / Eine Glasmurmel
+espada|sword|schwert|Sustantivo|A sharp sword / Ein scharfes Schwert
+escudo|shield|schild|Sustantivo|A heavy shield / Ein schwerer Schild
+arco|bow|bogen|Sustantivo|Bow and arrow / Bogen und Pfeil
+flecha|arrow|pfeil|Sustantivo|Shoot an arrow / Schiess einen Pfeil
+lanza|spear|speer|Sustantivo|Throw the spear / Wirf den Speer
+hacha|axe|axt|Sustantivo|Chop with an axe / Hack mit einer Axt
+canon|cannon|kanone|Sustantivo|Fire the cannon / Feuer die Kanone
+pistola|gun|pistole|Sustantivo|Load the gun / Lade die Pistole
+rifle|rifle|gewehr|Sustantivo|A hunting rifle / Ein Jagdgewehr
+bomba|bomb|bombe|Sustantivo|Defuse the bomb / Entscharfe die Bombe
+tanque|tank|panzer|Sustantivo|A military tank / Ein Militarpanzer
+casco|helmet|helm|Sustantivo|Wear a helmet / Trag einen Helm
+armadura|armor|rustung|Sustantivo|A knight's armor / Eine Ritterrustung
+fortaleza|fortress|festung|Sustantivo|An ancient fortress / Eine alte Festung
+muralla|wall|mauer|Sustantivo|A stone wall / Eine Steinmauer
+trinchera|trench|graben|Sustantivo|Hide in the trench / Versteck dich im Graben
+asteroide|asteroid|asteroid|Sustantivo|A giant asteroid / Ein riesiger Asteroid
+meteorito|meteorite|meteorit|Sustantivo|A falling meteorite / Ein fallender Meteorit
+orbita|orbit|umlaufbahn|Sustantivo|In Earth's orbit / In der Erdumlaufbahn
+telescopio|telescope|teleskop|Sustantivo|Look through the telescope / Schau durch das Teleskop
+microscopio|microscope|mikroskop|Sustantivo|Look in the microscope / Schau ins Mikroskop
+gravedad|gravity|schwerkraft|Sustantivo|Zero gravity / Schwerelosigkeit
+oxigeno|oxygen|sauerstoff|Sustantivo|Breathe oxygen / Atme Sauerstoff
+atomo|atom|atom|Sustantivo|Split the atom / Spalte das Atom
+molecula|molecule|molekul|Sustantivo|A water molecule / Ein Wassermolekul
+celula|cell|zelle|Sustantivo|A human cell / Eine menschliche Zelle
+radiacion|radiation|strahlung|Sustantivo|Harmful radiation / Schadliche Strahlung
+magnetismo|magnetism|magnetismus|Sustantivo|Magnetic force / Magnetische Kraft
+rueda|wheel|rad|Sustantivo|A flat wheel / Ein plattes Rad
+neumatico|tire|reifen|Sustantivo|Change the tire / Wechsel den Reifen
+volante|steering wheel|lenkrad|Sustantivo|Hold the steering wheel / Halt das Lenkrad
+freno|brake|bremse|Sustantivo|Hit the brake / Tritt auf die Bremse
+embrague|clutch|kupplung|Sustantivo|Press the clutch / Druck die Kupplung
+parabrisas|windshield|windschutzscheibe|Sustantivo|A broken windshield / Eine kaputte Windschutzscheibe
+faro|headlight|scheinwerfer|Sustantivo|Turn on the headlight / Mach den Scheinwerfer an
+parachoques|bumper|stossstange|Sustantivo|A dented bumper / Eine verbeulte Stossstange
+maletero|trunk|kofferraum|Sustantivo|Open the trunk / Offne den Kofferraum
+asiento|seat|sitz|Sustantivo|Take a seat / Nimm Platz
+gobierno|government|regierung|Sustantivo|The local government / Die lokale Regierung
+nacion|nation|nation|Sustantivo|A proud nation / Eine stolze Nation
+bandera|flag|flagge|Sustantivo|Raise the flag / Hiss die Flagge
+himno|anthem|hymne|Sustantivo|Sing the national anthem / Sing die Nationalhymne
+constitucion|constitution|verfassung|Sustantivo|The country's constitution / Die Verfassung des Landes
+eleccion|election|wahl|Sustantivo|Win the election / Gewinn die Wahl
+voto|vote|stimme|Sustantivo|Cast your vote / Gib deine Stimme ab
+democracia|democracy|demokratie|Sustantivo|A free democracy / Eine freie Demokratie
+dictadura|dictatorship|diktatur|Sustantivo|A cruel dictatorship / Eine grausame Diktatur
+parlamento|parliament|parlament|Sustantivo|The parliament building / Das Parlamentsgebaude
+senador|senator|senator|Sustantivo|Speak to the senator / Sprich mit dem Senator
+embajador|ambassador|botschafter|Sustantivo|The French ambassador / Der franzosische Botschafter
+tuerca|nut|mutter|Sustantivo|Tighten the nut / Zieh die Mutter fest
+tornillo|screw|schraube|Sustantivo|A loose screw / Eine lose Schraube
+arandela|washer|unterlegscheibe|Sustantivo|A metal washer / Eine metallene Unterlegscheibe
+bisagra|hinge|scharnier|Sustantivo|A rusty hinge / Ein rostiges Scharnier
+candado|padlock|vorhangeschloss|Sustantivo|Lock the padlock / Verschliess das Vorhangeschloss
+cadena|chain|kette|Sustantivo|A golden chain / Eine goldene Kette
+alambre|wire|draht|Sustantivo|Cut the wire / Schneid den Draht
+soga|rope|strick|Sustantivo|A strong rope / Ein starker Strick
+pinzas|tweezers|pinzette|Sustantivo|Use tweezers / Benutz eine Pinzette
+alicates|pliers|zange|Sustantivo|Grab it with pliers / Greif es mit einer Zange
+rezar|pray|beten|Verbo|Pray to God / Bete zu Gott
+adorar|worship|verehren|Verbo|Worship the sun / Verehre die Sonne
+celebrar|celebrate|feiern|Verbo|Celebrate a birthday / Feiere einen Geburtstag
+castigar|punish|bestrafen|Verbo|Punish the bad behavior / Bestrafe das schlechte Verhalten
+apostar|bet|wetten|Verbo|Bet on the winning horse / Wette auf das Gewinnerpferd
+bucear|dive|tauchen|Verbo|Dive in the ocean / Tauch im Ozean
+escalar|climb|klettern|Verbo|Climb the mountain / Kletter auf den Berg
+patinar|skate|skaten|Verbo|Skate in the park / Skate im Park
+esquiar|ski|skifahren|Verbo|Ski in the snow / Fahr Ski im Schnee
+surfear|surf|surfen|Verbo|Surf the big wave / Surf die grosse Welle
+remar|row|rudern|Verbo|Row the boat / Ruder das Boot
+aterrizar|land|landen|Verbo|The plane lands / Das Flugzeug landet
+despegar|take off|abheben|Verbo|The plane takes off / Das Flugzeug hebt ab
+estrellar|crash|zerschmettern|Verbo|Crash the car / Zerschmetter das Auto
+rescatar|rescue|retten|Verbo|Rescue the dog / Rette den Hund
+secuestrar|kidnap|entfuhren|Verbo|Kidnap the prince / Entfuhr den Prinzen
+arrestar|arrest|verhaften|Verbo|Arrest the thief / Verhafte den Dieb
+investigar|investigate|untersuchen|Verbo|Investigate the crime / Untersuche das Verbrechen
+revelar|reveal|enthullen|Verbo|Reveal the truth / Enthull die Wahrheit
+ocultar|hide|verbergen|Verbo|Hide the evidence / Verbirg die Beweise
+enganar|deceive|tauschen|Verbo|Don't deceive me / Tausch mich nicht
+traicionar|betray|verraten|Verbo|Betray your friend / Verrate deinen Freund
+confiar|trust|vertrauen|Verbo|Trust me / Vertrau mir
+dudar|doubt|zweifeln|Verbo|I doubt it / Ich zweifle daran
+suponer|suppose|vermuten|Verbo|I suppose so / Ich vermute es
+analizar|analyze|analysieren|Verbo|Analyze the data / Analysiere die Daten
+pulmon|lung|lunge|Sustantivo|Breathe with your lung / Atme mit deiner Lunge
+higado|liver|leber|Sustantivo|A healthy liver / Eine gesunde Leber
+rinon|kidney|niere|Sustantivo|Drink water for your kidney / Trink Wasser fur deine Niere
+intestino|intestine|darm|Sustantivo|The small intestine / Der Dunndarm
+pancreas|pancreas|bauchspeicheldruse|Sustantivo|The human pancreas / Die menschliche Bauchspeicheldruse
+nervio|nerve|nerv|Sustantivo|You touched a nerve / Du hast einen Nerv getroffen
+craneo|skull|schadel|Sustantivo|A thick skull / Ein dicker Schadel
+costilla|rib|rippe|Sustantivo|A broken rib / Eine gebrochene Rippe
+rodilla|knee|knie|Sustantivo|Bend your knee / Beug dein Knie
+codo|elbow|ellbogen|Sustantivo|Hit my elbow / Hab meinen Ellbogen gestossen
+tobillo|ankle|knochel|Sustantivo|Twist your ankle / Verstauch dir den Knochel
+hombro|shoulder|schulter|Sustantivo|Cry on my shoulder / Wein an meiner Schulter
+cadera|hip|hufte|Sustantivo|Move your hip / Beweg deine Hufte
+talon|heel|ferse|Sustantivo|My left heel / Meine linke Ferse
+pulgar|thumb|daumen|Sustantivo|Thumb up / Daumen hoch
+barbilla|chin|kinn|Sustantivo|A strong chin / Ein starkes Kinn
+mejilla|cheek|wange|Sustantivo|Kiss on the cheek / Kuss auf die Wange
+ceja|eyebrow|augenbraue|Sustantivo|Raise an eyebrow / Heb eine Augenbraue
+parpado|eyelid|augenlid|Sustantivo|Close your eyelid / Schliess dein Augenlid
+cuervo|raven|rabe|Sustantivo|A black raven / Ein schwarzer Rabe
+paloma|pigeon|taube|Sustantivo|A city pigeon / Eine Stadttaube
+cisne|swan|schwan|Sustantivo|A white swan / Ein weisser Schwan
+pato|duck|ente|Sustantivo|A yellow duck / Eine gelbe Ente
+ganso|goose|gans|Sustantivo|A wild goose / Eine wilde Gans
+loro|parrot|papagei|Sustantivo|A talking parrot / Ein sprechender Papagei
+gaviota|seagull|mowe|Sustantivo|A noisy seagull / Eine laute Mowe
+flamenco|flamingo|flamingo|Sustantivo|A pink flamingo / Ein rosa Flamingo
+avestruz|ostrich|strauss|Sustantivo|A fast ostrich / Ein schneller Strauss
+avispa|wasp|wespe|Sustantivo|An angry wasp / Eine wutende Wespe
+escarabajo|beetle|kafer|Sustantivo|A green beetle / Ein gruner Kafer
+grillo|cricket|grille|Sustantivo|A singing cricket / Eine singende Grille
+cucaracha|cockroach|kakerlake|Sustantivo|A fast cockroach / Eine schnelle Kakerlake
+escorpion|scorpion|skorpion|Sustantivo|A desert scorpion / Ein Wustenskorpion
+chaleco|vest|weste|Sustantivo|A bulletproof vest / Eine kugelsichere Weste
+calzoncillo|underwear|unterhose|Sustantivo|Clean underwear / Saubere Unterhose
+pijama|pajamas|schlafanzug|Sustantivo|Wear your pajamas / Trag deinen Schlafanzug
+botas|boots|stiefel|Sustantivo|Winter boots / Winterstiefel
+sandalias|sandals|sandalen|Sustantivo|Summer sandals / Sommersandalen
+zapatillas|sneakers|turnschuhe|Sustantivo|Running sneakers / Laufschuhe
+pantuflas|slippers|hausschuhe|Sustantivo|Soft slippers / Weiche Hausschuhe
+violonchelo|cello|cello|Sustantivo|Play the cello / Spiel das Cello
+arpa|harp|harfe|Sustantivo|A golden harp / Eine goldene Harfe
+saxofon|saxophone|saxophon|Sustantivo|A jazz saxophone / Ein Jazzsaxophon
+clarinete|clarinet|klarinette|Sustantivo|Play the clarinet / Spiel die Klarinette
+tuba|tuba|tuba|Sustantivo|A big tuba / Eine grosse Tuba
+granizo|hail|hagel|Sustantivo|Heavy hail / Starker Hagel
+relampago|lightning|blitz|Sustantivo|A flash of lightning / Ein Blitz
+trueno|thunder|donner|Sustantivo|Loud thunder / Lauter Donner
+arcoiris|rainbow|regenbogen|Sustantivo|A beautiful rainbow / Ein schoner Regenbogen
+rocio|dew|tau|Sustantivo|Morning dew / Morgentau
+nevada|snowfall|schneefall|Sustantivo|Heavy snowfall / Starker Schneefall
+ventisca|blizzard|schneesturm|Sustantivo|A cold blizzard / Ein kalter Schneesturm
+brisa|breeze|brise|Sustantivo|A gentle breeze / Eine sanfte Brise
+ovalo|oval|oval|Sustantivo|An oval shape / Eine ovale Form
+cubo|cube|wurfel|Sustantivo|A Rubik's cube / Ein Zauberwurfel
+esfera|sphere|kugel|Sustantivo|A perfect sphere / Eine perfekte Kugel
+cono|cone|kegel|Sustantivo|An ice cream cone / Eine Eistute
+ecuacion|equation|gleichung|Sustantivo|Solve the equation / Lose die Gleichung
+variable|variable|variable|Sustantivo|An unknown variable / Eine unbekannte Variable
+infinito|infinity|unendlichkeit|Sustantivo|To infinity and beyond / Zur Unendlichkeit und daruber hinaus
+milenio|millennium|jahrtausend|Sustantivo|The third millennium / Das dritte Jahrtausend
+decada|decade|jahrzehnt|Sustantivo|A whole decade / Ein ganzes Jahrzehnt
+semestre|semester|semester|Sustantivo|The first semester / Das erste Semester
+madrugada|dawn|morgengrauen|Sustantivo|Wake up at dawn / Wach im Morgengrauen auf
+atardecer|sunset|sonnenuntergang|Sustantivo|A beautiful sunset / Ein schoner Sonnenuntergang
+mediodia|noon|mittag|Sustantivo|See you at noon / Wir sehen uns am Mittag
+medianoche|midnight|mitternacht|Sustantivo|Midnight train / Mitternachtszug
+calendario|calendar|kalender|Sustantivo|Check the calendar / Uberpruf den Kalender
+inversion|investment|investition|Sustantivo|A good investment / Eine gute Investition
+hipoteca|mortgage|hypothek|Sustantivo|Pay the mortgage / Bezahl die Hypothek
+prestamo|loan|darlehen|Sustantivo|A bank loan / Ein Bankdarlehen
+deuda|debt|schulden|Sustantivo|Pay your debt / Bezahl deine Schulden
+interes|interest|zinsen|Sustantivo|High interest / Hohe Zinsen
+bancarrota|bankruptcy|bankrott|Sustantivo|Declare bankruptcy / Melde Bankrott an
+cheque|check|scheck|Sustantivo|Write a check / Schreib einen Scheck
+factura|invoice|rechnung|Sustantivo|Pay the invoice / Bezahl die Rechnung
