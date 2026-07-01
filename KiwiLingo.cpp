@@ -1935,6 +1935,60 @@ private:
 		// Si es la primera vez que el usuario actual entra, lo agregamos como vértice por seguridad
 		COMUNIDAD_GRAFO.insertarVertice(PERSONA_actual);
 
+		// =========================================================================
+		// NUEVA FUNCIÓN LAMBDA: Paginación para Amigos y Sugerencias
+		// =========================================================================
+		auto mostrarListaPaginada = [&](string titulo, vector<Persona*>& resultados) {
+			int totalResultados = resultados.size();
+			int pageSize = 20; // Límite de 20 usuarios por página
+			int totalPaginas = (totalResultados == 0) ? 1 : (totalResultados + pageSize - 1) / pageSize;
+			int paginaActual = 1;
+
+			while (true) {
+				Console::Clear();
+				InterfazConsola::escribirCentrado("=== " + titulo + " ===", ancho, alto, 0.10f, 0, InterfazConsola::colorRosa + InterfazConsola::tNegrita);
+
+				if (totalResultados == 0) {
+					InterfazConsola::escribirCentrado("La lista esta vacia.", ancho, alto, 0.3f, 0, InterfazConsola::colorRojo);
+				}
+				else {
+					int inicio = (paginaActual - 1) * pageSize;
+					int fin = min(inicio + pageSize, totalResultados);
+					int lineaY = 0;
+
+					for (int i = inicio; i < fin; i++) {
+						Persona* p = resultados[i];
+						string texto = to_string(i + 1) + ". " + p->getNombreUsuario() + " | EXP: " + to_string(p->getExperiencia()) + " | Idiomas: " + p->getIdiomas();
+						InterfazConsola::escribirEnPantalla(texto, ancho, alto, 0.30f, 0.15f, lineaY, InterfazConsola::colorVerdeAgua);
+						lineaY++;
+					}
+				}
+
+				// ================= PIE DE PÁGINA =================
+				if (totalPaginas > 1) {
+					InterfazConsola::escribirCentrado("< Pagina " + to_string(paginaActual) + " de " + to_string(totalPaginas) + " >", ancho, alto, 0.85f, 0, InterfazConsola::colorAmarillo);
+					InterfazConsola::escribirCentrado("Usa <- IZQ y DER -> para navegar | ESC para volver", ancho, alto, 0.90f, 0, InterfazConsola::colorPlomo);
+				}
+				else {
+					InterfazConsola::escribirCentrado("Presiona ESC para volver", ancho, alto, 0.90f, 0, InterfazConsola::colorPlomo);
+				}
+
+				// ================= CAPTURA DE TECLAS =================
+				int tecla = _getch();
+				if (tecla == 224 || tecla == 0) {
+					tecla = _getch(); // Captura de tecla extendida
+					if (totalPaginas > 1) {
+						if (tecla == DERECHA && paginaActual < totalPaginas) paginaActual++;
+						else if (tecla == IZQUIERDA && paginaActual > 1) paginaActual--;
+					}
+				}
+				else if (tecla == ESC) {
+					break; // Salimos del paginado
+				}
+			}
+			};
+		// =========================================================================
+
 		while (true) {
 			Console::Clear();
 			InterfazConsola::escribirCentrado("==== COMUNIDAD KIWI (RED SOCIAL) ====", ancho, alto, 0.15f, 0, InterfazConsola::colorRosa + InterfazConsola::tNegrita);
@@ -1949,17 +2003,17 @@ private:
 				InterfazConsola::escribirEnPantalla("Aun no tienes amigos agregados.", ancho, alto, 0.2f, 0.3f, lineaY, InterfazConsola::colorRojo);
 			}
 			else {
-				for (int i = 0; i < misAmigos.size() && i < 10; i++) { // Mostramos max 10 para no saturar
+				for (int i = 0; i < misAmigos.size() && i < 10; i++) { // Mostramos max 10
 					InterfazConsola::escribirEnPantalla("- " + misAmigos[i]->getNombreUsuario() + " (EXP: " + to_string(misAmigos[i]->getExperiencia()) + ")", ancho, alto, 0.2f, 0.3f, lineaY++, InterfazConsola::colorAmarillo);
 				}
+				// Botón "Ver todos los amigos"
+				InterfazConsola::escribirEnPantalla("Ver todos los amigos [3]", ancho, alto, 0.2f, 0.3f, lineaY + 1, InterfazConsola::colorAzul + InterfazConsola::tSubrayado);
 			}
 
 			// 2. Mostrar SUGERENCIAS DE AMIGOS (Ejecuta el BFS)
 			InterfazConsola::escribirEnPantalla("SUGERENCIAS (Amigos de tus amigos):", ancho, alto, 0.6f, 0.3f, 0, InterfazConsola::colorVerdeAgua);
 
-			// Usamos una función Lambda para comparar Personas (requerido por nuestra función BFS)
 			auto compararPersonas = [](Persona* a, Persona* b) { return a->getNombreUsuario() == b->getNombreUsuario(); };
-
 			vector<Persona*> sugerencias = COMUNIDAD_GRAFO.sugerirAmigosBFS(PERSONA_actual, compararPersonas);
 
 			lineaY = 2;
@@ -1970,26 +2024,42 @@ private:
 				for (int i = 0; i < sugerencias.size() && i < 10; i++) {
 					InterfazConsola::escribirEnPantalla("-> " + sugerencias[i]->getNombreUsuario(), ancho, alto, 0.6f, 0.3f, lineaY++, InterfazConsola::colorCian);
 				}
+				// Botón "Ver todas las sugerencias"
+				InterfazConsola::escribirEnPantalla("Ver todas las sugerencias [8]", ancho, alto, 0.6f, 0.3f, lineaY + 1, InterfazConsola::colorAzul + InterfazConsola::tSubrayado);
 			}
 
-			InterfazConsola::escribirCentrado("¿Deseas agregar a alguien? Escribe su nombre (o '0' para volver):", ancho, alto, 0.65f, 0, InterfazConsola::colorVerde);
+			InterfazConsola::escribirCentrado("¿Deseas agregar a alguien? Escribe su nombre (o '0' para volver):", ancho, alto, 0.70f, 0, InterfazConsola::colorVerde);
 
-			InterfazConsola::gotoxy(ancho / 2 - 10, alto * 0.70f);
+			// Instrucción adicional
+			InterfazConsola::escribirCentrado("Tambien puedes ingresar '3' o '8' para abrir las listas completas.", ancho, alto, 0.73f, 0, InterfazConsola::colorPlomo);
+
+			InterfazConsola::gotoxy(ancho / 2 - 10, alto * 0.76f);
 			string buscarAmigo;
 			cin >> buscarAmigo;
 
-			if (buscarAmigo == "0") break;
+			// ================= INTERCEPTAR COMANDOS =================
+			if (buscarAmigo == "0") {
+				break;
+			}
+			else if (buscarAmigo == "3") {
+				mostrarListaPaginada("LISTA COMPLETA DE AMIGOS", misAmigos);
+				continue; // Vuelve a recargar la pantalla principal de la comunidad
+			}
+			else if (buscarAmigo == "8") {
+				mostrarListaPaginada("LISTA COMPLETA DE SUGERENCIAS", sugerencias);
+				continue; // Vuelve a recargar la pantalla principal de la comunidad
+			}
 
-			// Buscamos a la persona en la Hash Table en tiempo O(1)
+			// Si no fue ninguno de los comandos especiales, buscamos a la persona
 			Persona* nuevoAmigo = PERSONAS_hash.buscar(buscarAmigo);
 
 			if (nuevoAmigo != nullptr && nuevoAmigo != PERSONA_actual) {
-				COMUNIDAD_GRAFO.insertarArista(PERSONA_actual, nuevoAmigo); // Agregamos la amistad al grafo
-				guardarComunidad(); // <--- NUEVO: Guarda inmediatamente en el TXT
-				InterfazConsola::escribirCentrado("¡" + nuevoAmigo->getNombreUsuario() + " y tu ahora son amigos!", ancho, alto, 0.8f, 0, InterfazConsola::colorVerde + InterfazConsola::tNegrita);
+				COMUNIDAD_GRAFO.insertarArista(PERSONA_actual, nuevoAmigo);
+				guardarComunidad();
+				InterfazConsola::escribirCentrado("!" + nuevoAmigo->getNombreUsuario() + " y tu ahora son amigos!", ancho, alto, 0.85f, 0, InterfazConsola::colorVerde + InterfazConsola::tNegrita);
 			}
 			else {
-				InterfazConsola::escribirCentrado("Usuario no encontrado o invalido.", ancho, alto, 0.8f, 0, InterfazConsola::colorRojo);
+				InterfazConsola::escribirCentrado("Usuario no encontrado, invalido o ingresaste un comando incorrecto.", ancho, alto, 0.85f, 0, InterfazConsola::colorRojo);
 			}
 			Sleep(1500);
 		}
@@ -3070,7 +3140,7 @@ private:
 
 				InterfazConsola::dibujarArteASCII(medallaUNIDAD1_alem, [&]() {return PERSONA_actual->getMedallaU1ALEMAN() ? InterfazConsola::colorAzul : InterfazConsola::colorPlomo; }(), -3 * ancho / 40, 4 * alto / 20, ancho, alto);
 				InterfazConsola::dibujarArteASCII(medallaUNIDAD2_alem, [&]() {return PERSONA_actual->getMedallaU2ALEMAN() ? InterfazConsola::colorAzul : InterfazConsola::colorPlomo; }(), 3 * ancho / 40, 4 * alto / 20, ancho, alto);
-
+				InterfazConsola::escribirCentrado("Amistades [Presione 5]", ancho, alto, 0.7f, 6, InterfazConsola::colorVerde);
 
 				//PERFIL
 			}
