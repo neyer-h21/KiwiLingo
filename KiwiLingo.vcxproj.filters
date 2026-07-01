@@ -55,5 +55,6 @@
     <Text Include="Personas.txt" />
     <Text Include="Diccionario.txt" />
     <Text Include="Sugerencias_Diccionario.txt" />
+    <Text Include="Comunidad.txt" />
   </ItemGroup>
 </Project>

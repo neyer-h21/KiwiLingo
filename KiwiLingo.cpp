@@ -841,6 +841,143 @@ public:
 		inOrderInverso(raiz, accion);
 	}
 };
+
+
+//Grafo.h======================================================================000
+// =========================================================================
+// ESTRUCTURA AVANZADA: GRAFO (Para la Red Social "Comunidad Kiwi")
+// =========================================================================
+
+template <typename T>
+struct AristaGrafo {
+	T destino;
+	int peso; // Podría representar el nivel de afinidad o días de amistad
+	AristaGrafo(T d, int p = 1) : destino(d), peso(p) {}
+};
+
+template <typename T>
+struct VerticeGrafo {
+	T dato;
+	vector<AristaGrafo<T>> adyacentes; // Lista de amigos
+	VerticeGrafo(T d) : dato(d) {}
+};
+
+template <typename T>
+class Grafo {
+private:
+	vector<VerticeGrafo<T>> vertices;
+
+	// Función auxiliar para encontrar el índice de un vértice
+	int buscarVertice(T dato) {
+		for (int i = 0; i < vertices.size(); i++) {
+			if (vertices[i].dato == dato) return i;
+		}
+		return -1;
+	}
+
+public:
+	Grafo() {}
+
+	void insertarVertice(T dato) {
+		if (buscarVertice(dato) == -1) {
+			vertices.push_back(VerticeGrafo<T>(dato));
+		}
+	}
+
+	// Insertamos amistad (Es un grafo NO dirigido, la amistad es mutua)
+	void insertarArista(T origen, T destino, int peso = 1) {
+		int iOrigen = buscarVertice(origen);
+		int iDestino = buscarVertice(destino);
+
+		if (iOrigen != -1 && iDestino != -1) {
+			// Verificamos que la amistad no exista ya
+			bool existe = false;
+			for (auto& arista : vertices[iOrigen].adyacentes) {
+				if (arista.destino == destino) { existe = true; break; }
+			}
+
+			if (!existe) {
+				vertices[iOrigen].adyacentes.push_back(AristaGrafo<T>(destino, peso));
+				vertices[iDestino].adyacentes.push_back(AristaGrafo<T>(origen, peso));
+			}
+		}
+	}
+
+	// =========================================================
+	// ALGORITMO BFS (Búsqueda en Anchura) - Sugerencia de Amigos
+	// Complejidad: O(V + E)
+	// =========================================================
+	vector<T> sugerirAmigosBFS(T usuarioActual, function<bool(T, T)> sonIguales) {
+		vector<T> sugerencias;
+		int indexUsuario = buscarVertice(usuarioActual);
+		if (indexUsuario == -1) return sugerencias;
+
+		// 1. Obtener la lista de mis amigos directos
+		vector<T> misAmigos;
+		for (auto& arista : vertices[indexUsuario].adyacentes) {
+			misAmigos.push_back(arista.destino);
+		}
+
+		// 2. Explorar los amigos de mis amigos usando un enfoque BFS simplificado
+		for (T amigo : misAmigos) {
+			int indexAmigo = buscarVertice(amigo);
+			if (indexAmigo != -1) {
+				for (auto& aristaAmigo : vertices[indexAmigo].adyacentes) {
+					T amigoDeAmigo = aristaAmigo.destino;
+
+					// Condiciones para sugerir: 
+					// a) No soy yo mismo
+					// b) No es alguien que ya es mi amigo
+					// c) No lo he sugerido ya en la lista
+					if (!sonIguales(amigoDeAmigo, usuarioActual)) {
+
+						bool yaEsAmigo = false;
+						for (T ma : misAmigos) {
+							if (sonIguales(ma, amigoDeAmigo)) yaEsAmigo = true;
+						}
+
+						bool yaEstaSugerido = false;
+						for (T sug : sugerencias) {
+							if (sonIguales(sug, amigoDeAmigo)) yaEstaSugerido = true;
+						}
+
+						if (!yaEsAmigo && !yaEstaSugerido) {
+							sugerencias.push_back(amigoDeAmigo);
+						}
+					}
+				}
+			}
+		}
+		return sugerencias; // Retornamos la lista de amigos sugeridos
+	}
+
+	// Método para obtener los amigos de un usuario
+	vector<T> obtenerAmigos(T usuario) {
+		vector<T> lista;
+		int index = buscarVertice(usuario);
+		if (index != -1) {
+			for (auto& arista : vertices[index].adyacentes) {
+				lista.push_back(arista.destino);
+			}
+		}
+		return lista;
+	}
+	vector<vector<string>> obtenerConexiones(function<string(T)> getNombre) {
+		vector<vector<string>> conexiones;
+		for (auto& v : vertices) {
+			for (auto& arista : v.adyacentes) {
+				// Truco: Para no duplicar (A|B y B|A), solo guardamos A|B ordenado alfabéticamente
+				if (getNombre(v.dato) < getNombre(arista.destino)) {
+					conexiones.push_back({ getNombre(v.dato), getNombre(arista.destino) });
+				}
+			}
+		}
+		return conexiones;
+	}
+};
+//Grafo.h======================================================================000
+
+
 //Nodo.h======================================================================000
 template <typename T>
 class Nodo {
@@ -1718,6 +1855,8 @@ private:
 	// ==================================================
 	HashTable<Vocabulario*> DICCIONARIO_GLOBAL;
 	const string ARCHIVO_DICCIONARIO = "Diccionario.txt";
+	Grafo<Persona*> COMUNIDAD_GRAFO;
+	const string ARCHIVO_COMUNIDAD = "Comunidad.txt"; // <--- NUEVA CONSTANTE
 
 	// 1. CARGAR DICCIONARIO DESDE TXT
 	void cargarDiccionario() {
@@ -1789,6 +1928,73 @@ private:
 		}
 	}
 
+	void abrirComunidadInteractiva() {
+		int ancho = InterfazConsola::getConsoleWidth();
+		int alto = InterfazConsola::getConsoleHeight();
+
+		// Si es la primera vez que el usuario actual entra, lo agregamos como vértice por seguridad
+		COMUNIDAD_GRAFO.insertarVertice(PERSONA_actual);
+
+		while (true) {
+			Console::Clear();
+			InterfazConsola::escribirCentrado("==== COMUNIDAD KIWI (RED SOCIAL) ====", ancho, alto, 0.15f, 0, InterfazConsola::colorRosa + InterfazConsola::tNegrita);
+			InterfazConsola::escribirCentrado("Conectate con estudiantes de todo el mundo mediante Grafos", ancho, alto, 0.20f, 0, InterfazConsola::colorPlomo);
+
+			// 1. Mostrar MIS AMIGOS
+			vector<Persona*> misAmigos = COMUNIDAD_GRAFO.obtenerAmigos(PERSONA_actual);
+			InterfazConsola::escribirEnPantalla("TUS AMIGOS ACTUALES (" + to_string(misAmigos.size()) + "):", ancho, alto, 0.2f, 0.3f, 0, InterfazConsola::colorVerdeAgua);
+
+			int lineaY = 2;
+			if (misAmigos.empty()) {
+				InterfazConsola::escribirEnPantalla("Aun no tienes amigos agregados.", ancho, alto, 0.2f, 0.3f, lineaY, InterfazConsola::colorRojo);
+			}
+			else {
+				for (int i = 0; i < misAmigos.size() && i < 10; i++) { // Mostramos max 10 para no saturar
+					InterfazConsola::escribirEnPantalla("- " + misAmigos[i]->getNombreUsuario() + " (EXP: " + to_string(misAmigos[i]->getExperiencia()) + ")", ancho, alto, 0.2f, 0.3f, lineaY++, InterfazConsola::colorAmarillo);
+				}
+			}
+
+			// 2. Mostrar SUGERENCIAS DE AMIGOS (Ejecuta el BFS)
+			InterfazConsola::escribirEnPantalla("SUGERENCIAS (Amigos de tus amigos):", ancho, alto, 0.6f, 0.3f, 0, InterfazConsola::colorVerdeAgua);
+
+			// Usamos una función Lambda para comparar Personas (requerido por nuestra función BFS)
+			auto compararPersonas = [](Persona* a, Persona* b) { return a->getNombreUsuario() == b->getNombreUsuario(); };
+
+			vector<Persona*> sugerencias = COMUNIDAD_GRAFO.sugerirAmigosBFS(PERSONA_actual, compararPersonas);
+
+			lineaY = 2;
+			if (sugerencias.empty()) {
+				InterfazConsola::escribirEnPantalla("No hay sugerencias en este momento.", ancho, alto, 0.6f, 0.3f, lineaY, InterfazConsola::colorRojo);
+			}
+			else {
+				for (int i = 0; i < sugerencias.size() && i < 10; i++) {
+					InterfazConsola::escribirEnPantalla("-> " + sugerencias[i]->getNombreUsuario(), ancho, alto, 0.6f, 0.3f, lineaY++, InterfazConsola::colorCian);
+				}
+			}
+
+			InterfazConsola::escribirCentrado("¿Deseas agregar a alguien? Escribe su nombre (o '0' para volver):", ancho, alto, 0.65f, 0, InterfazConsola::colorVerde);
+
+			InterfazConsola::gotoxy(ancho / 2 - 10, alto * 0.70f);
+			string buscarAmigo;
+			cin >> buscarAmigo;
+
+			if (buscarAmigo == "0") break;
+
+			// Buscamos a la persona en la Hash Table en tiempo O(1)
+			Persona* nuevoAmigo = PERSONAS_hash.buscar(buscarAmigo);
+
+			if (nuevoAmigo != nullptr && nuevoAmigo != PERSONA_actual) {
+				COMUNIDAD_GRAFO.insertarArista(PERSONA_actual, nuevoAmigo); // Agregamos la amistad al grafo
+				guardarComunidad(); // <--- NUEVO: Guarda inmediatamente en el TXT
+				InterfazConsola::escribirCentrado("¡" + nuevoAmigo->getNombreUsuario() + " y tu ahora son amigos!", ancho, alto, 0.8f, 0, InterfazConsola::colorVerde + InterfazConsola::tNegrita);
+			}
+			else {
+				InterfazConsola::escribirCentrado("Usuario no encontrado o invalido.", ancho, alto, 0.8f, 0, InterfazConsola::colorRojo);
+			}
+			Sleep(1500);
+		}
+	}
+
 	void guardarPersonas() {
 		GestorArchivoService gestor;
 		vector<string> lineasGuardar;
@@ -1812,9 +2018,34 @@ private:
 		}
 	}
 
+	void guardarComunidad() {
+		GestorArchivoService gestor;
+		// Lambda para extraer el nombre de usuario de los nodos del Grafo
+		auto getNombre = [](Persona* p) { return p->getNombreUsuario(); };
+
+		vector<vector<string>> datos = COMUNIDAD_GRAFO.obtenerConexiones(getNombre);
+		gestor.guardarLineas(ARCHIVO_COMUNIDAD, datos, '|');
+	}
+
+	void cargarComunidad() {
+		GestorArchivoService gestor;
+		if (gestor.archivoExiste(ARCHIVO_COMUNIDAD)) {
+			vector<vector<string>> datosArchivo = gestor.leerLineasString(ARCHIVO_COMUNIDAD, '|');
+			for (vector<string> fila : datosArchivo) {
+				if (fila.size() >= 2) {
+					// Usamos la Hash Table para encontrar a los usuarios en O(1)
+					Persona* p1 = PERSONAS_hash.buscar(fila[0]);
+					Persona* p2 = PERSONAS_hash.buscar(fila[1]);
+
+					if (p1 != nullptr && p2 != nullptr) {
+						COMUNIDAD_GRAFO.insertarArista(p1, p2);
+					}
+				}
+			}
+		}
+	}
 
 	void inyectarUsuariosPrueba() {
-
 		vector<string> usuariosBase = {
 			"NEYER", "JUAN", "MARIA", "SATO", "PEPE", "ANITA",
 			"CARLOS", "LAURA", "JULIAN", "SOFIA", "MATHEO", "ROBERTO",
@@ -1824,24 +2055,23 @@ private:
 		random_device rd;
 		mt19937 generador(rd());
 		uniform_int_distribution<int> distribucionNombres(0, usuariosBase.size() - 1);
-		// Aumentamos el rango de experiencia para que el ranking sea más variado
 		uniform_int_distribution<int> distribucionExp(10, 200);
-		// Generador para elegir el idioma al azar (1: Inglés, 2: Alemán, 3: Ambos)
 		uniform_int_distribution<int> distribucionIdiomas(1, 3);
 
-		// Bucle de exactamente 50 usuarios
-		for (uint i = 1; i <= 5000; i++)
+		// Variable centralizada para controlar la cantidad de usuarios
+		int TOTAL_USUARIOS = 5000;
+
+		// ==========================================
+		// FASE 1: CREACIÓN E INYECCIÓN DE DATOS
+		// ==========================================
+		for (uint i = 1; i <= TOTAL_USUARIOS; i++)
 		{
 			int indiceAleatorio = distribucionNombres(generador);
-
-			// Creamos un nombre ÚNICO combinando el nombre base con el número de iteración
 			string nombreUnico = usuariosBase[indiceAleatorio] + "_" + to_string(i);
 
 			Persona* nuevaPersona = new Persona(nombreUnico, "12345");
-
 			int opcionIdioma = distribucionIdiomas(generador);
 
-			// Dependiendo de la suerte, el usuario de prueba tendrá Inglés, Alemán o ambos
 			if (opcionIdioma == 1 || opcionIdioma == 3) {
 				nuevaPersona->setActivarIngles();
 				nuevaPersona->setActivarUnidadInglesPorNumero(1);
@@ -1852,16 +2082,41 @@ private:
 				nuevaPersona->setActivarAleman();
 				nuevaPersona->setActivarUnidadAlemanPorNumero(1);
 				nuevaPersona->setActivarLeccionAlemanPorNumero(1);
-				// Le damos un multiplicador aleatorio para que la experiencia no sea simétrica
 				nuevaPersona->setAgregarExperienciaAleman(distribucionExp(generador) + 40);
 			}
 
+			// Se inserta en las estructuras principales (Sin vectores temporales)
 			PERSONAS_lista.agregaFinal(nuevaPersona);
 			PERSONAS_hash.insertar(nuevaPersona->getNombreUsuario(), nuevaPersona);
 			RANKING_GLOBAL.insertar(nuevaPersona->getExperiencia(), nuevaPersona);
+			COMUNIDAD_GRAFO.insertarVertice(nuevaPersona);
 		}
-		
 
+		// ==========================================
+		// FASE 2: CREACIÓN DEL GRAFO (RED SOCIAL)
+		// ==========================================
+		uniform_int_distribution<int> distribucionAmigos(2, 5); // Entre 2 y 5 amigos
+		uniform_int_distribution<int> idAleatorio(1, TOTAL_USUARIOS); // Para buscar IDs
+
+		// Recorremos la Lista Doble Enlazada que ya existe en memoria (cero memoria extra)
+		for (auto personaActual : PERSONAS_lista) {
+
+			int cantidadAmigos = distribucionAmigos(generador);
+
+			for (int j = 0; j < cantidadAmigos; j++) {
+
+				// 1. Generamos un posible nombre de amigo al azar (Ej: "MARIA_3452")
+				string nombreAmigoRandom = usuariosBase[distribucionNombres(generador)] + "_" + to_string(idAleatorio(generador));
+
+				// 2. Lo buscamos en la HashTable (¡Búsqueda inmediata O(1)!)
+				Persona* amigoEncontrado = PERSONAS_hash.buscar(nombreAmigoRandom);
+
+				// 3. Si el usuario existe en el Hash y no es él mismo, los conectamos en el Grafo
+				if (amigoEncontrado != nullptr && amigoEncontrado != personaActual) {
+					COMUNIDAD_GRAFO.insertarArista(personaActual, amigoEncontrado);
+				}
+			}
+		}
 	}
 
 
@@ -2172,9 +2427,17 @@ public:
 		
 		cargarPersonas();
 		cargarDiccionario();
+
+		// 1. Aseguramos que todos los usuarios sean vértices en el Grafo
+		for (auto p : PERSONAS_lista) { COMUNIDAD_GRAFO.insertarVertice(p); }
+
+		// 2. Cargamos las amistades previas
+		cargarComunidad(); // <--- NUEVO
+
 		if (PERSONAS_lista.esVacia()) {
 			inyectarUsuariosPrueba();
 			guardarPersonas();
+			guardarComunidad(); // <--- Guardamos las amistades aleatorias recién creadas
 		}
 		int ancho = InterfazConsola::getConsoleWidth();
 		int alto = InterfazConsola::getConsoleHeight();
@@ -2732,6 +2995,11 @@ private:
 						abrirDiccionarioInteractivo();
 						Console::Clear();
 					}
+					else if (tecla == '5' && indiceSeleccionado == 4)
+					{
+						abrirComunidadInteractiva(); // Llama a la red social
+						Console::Clear();
+					}
 				}
 			}
 			// pantalla funcionamiento pestañas
@@ -2836,6 +3104,7 @@ private:
 					if (opcionCerrar == '1') {
 						//GUARDAMOS EL PROGRESO AL CERRAR SESION 
 						guardarPersonas();
+						guardarComunidad(); // <--- NUEVO
 						PERSONA_actual = nullptr; // Limpiamos la sesion actual
 						return;
 					}
