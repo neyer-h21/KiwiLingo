@@ -242,7 +242,7 @@ public:
 		this->experienciaIngles = 0;
 		this->experienciaAleman = 0;
 		this->monedaKiwi = 5; // PRUEBA REALIDAD 5
-		this->energia = 15;
+		this->energia = 25;
 	}
 	string getNombreUsuario() { return nombre_usuario; }
 	string getIdiomas() { 
@@ -731,6 +731,68 @@ public:
 		return nullptr; // Si no existe, retorna nulo
 	}
 };
+
+// =========================================================================
+// ESTRUCTURA BASE: ÁRBOL BINARIO DE BÚSQUEDA (BST) - Para el Glosario A-Z
+// =========================================================================
+
+template <class T>
+struct NodoBinario {
+	string clave; // La palabra que usaremos para ordenar (Ej: "manzana")
+	T dato;       // El puntero al objeto (Vocabulario)
+	NodoBinario* izq;
+	NodoBinario* der;
+
+	NodoBinario(string c, T d) : clave(c), dato(d), izq(nullptr), der(nullptr) {}
+};
+
+template <class T>
+class ArbolBinario {
+private:
+	NodoBinario<T>* raiz;
+
+	// Función recursiva para insertar manteniendo el orden (menores a la izq, mayores a la der)
+	NodoBinario<T>* insertarAux(NodoBinario<T>* nodo, string clave, T dato) {
+		if (nodo == nullptr) {
+			return new NodoBinario<T>(clave, dato);
+		}
+		// Comparación alfabética de strings nativa de C++
+		if (clave < nodo->clave) {
+			nodo->izq = insertarAux(nodo->izq, clave, dato);
+		}
+		else if (clave > nodo->clave) {
+			nodo->der = insertarAux(nodo->der, clave, dato);
+		}
+		return nodo; // Si es igual, no lo insertamos (evitamos duplicados)
+	}
+
+	// Función recursiva In-Order (Izquierda -> Raíz -> Derecha)
+	// Nos permite extraer los datos en perfecto orden ascendente (A-Z)
+	template <typename Lambda>
+	void inOrderAux(NodoBinario<T>* nodo, Lambda accion) {
+		if (nodo != nullptr) {
+			inOrderAux(nodo->izq, accion);
+			accion(nodo->dato); // Ejecutamos la lambda (imprimir, guardar, etc.)
+			inOrderAux(nodo->der, accion);
+		}
+	}
+
+public:
+	ArbolBinario() {
+		raiz = nullptr;
+	}
+
+	void insertar(string clave, T dato) {
+		raiz = insertarAux(raiz, clave, dato);
+	}
+
+	// Método público que recibe una función Lambda
+	template <typename Lambda>
+	void recorrerInOrder(Lambda accion) {
+		inOrderAux(raiz, accion);
+	}
+};
+
 
 template <class T>
 struct NodoAVL {
@@ -1556,7 +1618,7 @@ public:
 class Tienda {
 public:
 	static void intentarComprarEnergia(Persona* p, int ancho, int alto, float propX, float propY) {
-		if (p->getMonedaKiwi() >= 10) {
+		if (p->getMonedaKiwi() >= 1000) {
 			p->setEnergiaInfinita();
 			InterfazConsola::escribirEnPantalla("¡Compra exitosa! Energia Infinita activada.", ancho, alto, propX, propY, 12, InterfazConsola::colorVerde + InterfazConsola::tNegrita);
 		}
@@ -1603,6 +1665,169 @@ public:
 	string getEjemplo() { return ejemploUso; }
 };
 
+class OrdenadorAvanzado {
+public:
+	// 1. QUICK SORT (O(n log n))
+	template <typename T>
+	static void quickSort(vector<T>& arr, int low, int high, function<bool(T, T)> criterio) {
+		if (low < high) {
+			T pivot = arr[high];
+			int i = (low - 1);
+			for (int j = low; j <= high - 1; j++) {
+				if (criterio(arr[j], pivot)) {
+					i++;
+					swap(arr[i], arr[j]);
+				}
+			}
+			swap(arr[i + 1], arr[high]);
+			int pi = i + 1;
+			quickSort(arr, low, pi - 1, criterio);
+			quickSort(arr, pi + 1, high, criterio);
+		}
+	}
+
+	// 2. MERGE SORT (O(n log n))
+	template <typename T>
+	static void merge(vector<T>& arr, int l, int m, int r, function<bool(T, T)> criterio) {
+		int n1 = m - l + 1; int n2 = r - m;
+		vector<T> L(n1), R(n2);
+		for (int i = 0; i < n1; i++) L[i] = arr[l + i];
+		for (int j = 0; j < n2; j++) R[j] = arr[m + 1 + j];
+		int i = 0, j = 0, k = l;
+		while (i < n1 && j < n2) {
+			if (criterio(L[i], R[j])) { arr[k] = L[i]; i++; }
+			else { arr[k] = R[j]; j++; }
+			k++;
+		}
+		while (i < n1) { arr[k] = L[i]; i++; k++; }
+		while (j < n2) { arr[k] = R[j]; j++; k++; }
+	}
+
+	template <typename T>
+	static void mergeSort(vector<T>& arr, int l, int r, function<bool(T, T)> criterio) {
+		if (l >= r) return;
+		int m = l + (r - l) / 2;
+		mergeSort(arr, l, m, criterio);
+		mergeSort(arr, m + 1, r, criterio);
+		merge(arr, l, m, r, criterio);
+	}
+
+	// 3. SHELL SORT
+	template <typename T>
+	static void shellSort(vector<T>& arr, function<bool(T, T)> criterio) {
+		int n = arr.size();
+		for (int gap = n / 2; gap > 0; gap /= 2) {
+			for (int i = gap; i < n; i += 1) {
+				T temp = arr[i];
+				int j;
+				for (j = i; j >= gap && !criterio(arr[j - gap], temp); j -= gap) {
+					arr[j] = arr[j - gap];
+				}
+				arr[j] = temp;
+			}
+		}
+	}
+
+	// 4. HEAP SORT
+	template <typename T>
+	static void heapify(vector<T>& arr, int n, int i, function<bool(T, T)> criterio) {
+		int masGrande = i; int izq = 2 * i + 1; int der = 2 * i + 2;
+		if (izq < n && !criterio(arr[izq], arr[masGrande])) masGrande = izq;
+		if (der < n && !criterio(arr[der], arr[masGrande])) masGrande = der;
+		if (masGrande != i) {
+			swap(arr[i], arr[masGrande]);
+			heapify(arr, n, masGrande, criterio);
+		}
+	}
+
+	template <typename T>
+	static void heapSort(vector<T>& arr, function<bool(T, T)> criterio) {
+		int n = arr.size();
+		for (int i = n / 2 - 1; i >= 0; i--) heapify(arr, n, i, criterio);
+		for (int i = n - 1; i > 0; i--) {
+			swap(arr[0], arr[i]);
+			heapify(arr, i, 0, criterio);
+		}
+	}
+
+	// 5. TIM SORT (Híbrido)
+	template <typename T>
+	static void timSort(vector<T>& arr, function<bool(T, T)> criterio) {
+		int n = arr.size();
+		const int RUN = 32;
+		for (int i = 0; i < n; i += RUN) {
+			int right = min((i + 31), (n - 1));
+			for (int j = i + 1; j <= right; j++) {
+				T temp = arr[j];
+				int k = j - 1;
+				while (k >= i && criterio(temp, arr[k])) { arr[k + 1] = arr[k]; k--; }
+				arr[k + 1] = temp;
+			}
+		}
+		for (int size = RUN; size < n; size = 2 * size) {
+			for (int left = 0; left < n; left += 2 * size) {
+				int mid = left + size - 1;
+				int right = min((left + 2 * size - 1), (n - 1));
+				if (mid < right) OrdenadorAvanzado::merge(arr, left, mid, right, criterio);
+			}
+		}
+	}
+
+	// 6. COUNTING SORT (Solo para números enteros)
+	template <typename T>
+	static void countingSort(vector<T>& arr, function<int(T)> obtenerAtributo) {
+		if (arr.empty()) return;
+		int maxVal = obtenerAtributo(arr[0]);
+		for (T p : arr) {
+			if (obtenerAtributo(p) > maxVal) maxVal = obtenerAtributo(p);
+		}
+		vector<int> count(maxVal + 1, 0);
+		vector<T> output(arr.size());
+		for (T p : arr) count[obtenerAtributo(p)]++;
+		for (int i = 1; i <= maxVal; i++) count[i] += count[i - 1];
+		for (int i = arr.size() - 1; i >= 0; i--) {
+			int atributo = obtenerAtributo(arr[i]);
+			output[count[atributo] - 1] = arr[i];
+			count[atributo]--;
+		}
+		for (int i = 0; i < arr.size(); i++) arr[i] = output[i];
+	}
+};
+class ItemTienda {
+private:
+	string nombre;
+	int precio;
+	int popularidad;
+	int valorBeneficio;  // Cantidad de Energía o Experiencia que otorga
+	int nivelRequerido;
+	int rareza;
+	int tipoBeneficio;   // 1 = Energía, 2 = Experiencia
+
+public:
+	ItemTienda(string n, int p, int pop, int val, int nr, int r, int tipo)
+		: nombre(n), precio(p), popularidad(pop), valorBeneficio(val), nivelRequerido(nr), rareza(r), tipoBeneficio(tipo) {
+	}
+
+	string getNombre() { return nombre; }
+	int getPrecio() { return precio; }
+	int getPopularidad() { return popularidad; }
+	int getValorBeneficio() { return valorBeneficio; }
+	int getNivel() { return nivelRequerido; }
+	int getRareza() { return rareza; }
+	int getTipoBeneficio() { return tipoBeneficio; }
+
+	string getRarezaString() {
+		if (rareza == 1) return "Comun";
+		if (rareza == 2) return "Raro";
+		if (rareza == 3) return "Epico";
+		return "Legendario";
+	}
+
+	string getNombreBeneficio() {
+		if (tipoBeneficio == 1) return "Energia";
+		return "Experiencia";
+	}
+};
 class Ranking {
 public:
 	// Algoritmo de desordenamiento de Fisher-Yates (Para la opción aleatoria)
@@ -1849,11 +2074,13 @@ private:
 	const string ARCHIVO_PERSONAS = "Personas.txt";
 	vector<string> nombres_leccion_EN = { "EN_Leccion_1.1.txt" , "EN_Leccion_1.2.txt" , "EN_Leccion_2.1.txt", "EN_Leccion_2.2.txt" };
 	vector<string> nombres_leccion_AL = { "AL_Leccion_1.1.txt" , "AL_Leccion_1.2.txt" , "AL_Leccion_2.1.txt", "AL_Leccion_2.2.txt" };
-
+	vector<ItemTienda*> CATALOGO_TIENDA;
+	ArbolAVL<ItemTienda*> ARBOL_TIENDA_OFERTAS;
 	// ==================================================
 	// NUEVAS VARIABLES PARA EL DICCIONARIO HASH
 	// ==================================================
 	HashTable<Vocabulario*> DICCIONARIO_GLOBAL;
+	ArbolBinario<Vocabulario*> GLOSARIO_ARBOL;
 	const string ARCHIVO_DICCIONARIO = "Diccionario.txt";
 	Grafo<Persona*> COMUNIDAD_GRAFO;
 	const string ARCHIVO_COMUNIDAD = "Comunidad.txt"; // <--- NUEVA CONSTANTE
@@ -1867,6 +2094,7 @@ private:
 			if (fila.size() >= 5) {
 				Vocabulario* v = new Vocabulario(fila[0], fila[1], fila[2], fila[3], fila[4]);
 				DICCIONARIO_GLOBAL.insertar(fila[0], v); // Inserción veloz
+				GLOSARIO_ARBOL.insertar(fila[0], v);
 			}
 		}
 	}
@@ -1879,22 +2107,71 @@ private:
 		while (true) {
 			Console::Clear();
 			InterfazConsola::escribirCentrado("==== DICCIONARIO BILINGUE ====", ancho, alto, 0.15f, 0, InterfazConsola::colorCian + InterfazConsola::tNegrita);
-			InterfazConsola::escribirCentrado("Busqueda instantanea en O(1) impulsada por HashTable", ancho, alto, 0.20f, 0, InterfazConsola::colorPlomo);
+			InterfazConsola::escribirCentrado("Busqueda instantanea y Ordenamiento A-Z ", ancho, alto, 0.20f, 0, InterfazConsola::colorPlomo);
 
-			InterfazConsola::escribirCentrado("Escriba la palabra en ESPANOL (o '0' para salir):", ancho, alto, 0.35f, 0, InterfazConsola::colorAmarillo);
+			InterfazConsola::escribirCentrado("Escriba una palabra en ESPANOL para buscarla.", ancho, alto, 0.35f, 0, InterfazConsola::colorAmarillo);
 
-			InterfazConsola::gotoxy(ancho / 2 - 10, alto * 0.40f);
+			// Instrucción para el Glosario
+			InterfazConsola::escribirCentrado("Tambien puedes ingresar '1' para ver el GLOSARIO COMPLETO (A-Z) o '0' para salir.", ancho, alto, 0.40f, 0, InterfazConsola::colorPlomo);
+
+			InterfazConsola::gotoxy(ancho / 2 - 10, alto * 0.45f);
 			string busqueda;
 			cin >> busqueda;
 
 			if (busqueda == "0") break;
 
+			// ========================================================
+			// LÓGICA: MOSTRAR GLOSARIO USANDO EL ÁRBOL BINARIO
+			// ========================================================
+			if (busqueda == "1") {
+				vector<Vocabulario*> listaOrdenada;
+
+				// Recolectamos las palabras In-Order (De la A a la Z)
+				GLOSARIO_ARBOL.recorrerInOrder([&](Vocabulario* v) {
+					listaOrdenada.push_back(v);
+					});
+
+				// PAGINACIÓN CONFIGURADA A 30 ELEMENTOS
+				int pageSize = 30; // <--- AQUÍ ESTÁ EL CAMBIO A 30
+				int totalPaginas = (listaOrdenada.size() + pageSize - 1) / pageSize;
+				int paginaActual = 1;
+
+				while (true) {
+					Console::Clear();
+					InterfazConsola::escribirCentrado("=== GLOSARIO COMPLETO (ORDEN A-Z) ===", ancho, alto, 0.05f, 0, InterfazConsola::colorRosa);
+
+					int inicio = (paginaActual - 1) * pageSize;
+					int fin = min(inicio + pageSize, (int)listaOrdenada.size());
+					int lineaY = 0;
+
+					// Ajustamos la posición Y (0.10f) para que quepan las 30 palabras sin desbordar
+					for (int i = inicio; i < fin; i++) {
+						Vocabulario* v = listaOrdenada[i];
+						string texto = v->getEsp() + " -> " + v->getIng() + " / " + v->getAle() + " (" + v->getTipo() + ")";
+						InterfazConsola::escribirEnPantalla(texto, ancho, alto, 0.25f, 0.10f, lineaY++, InterfazConsola::colorVerdeAgua);
+					}
+
+					InterfazConsola::escribirCentrado("< Pagina " + to_string(paginaActual) + " de " + to_string(totalPaginas) + " >", ancho, alto, 0.90f, -1, InterfazConsola::colorAmarillo);
+					InterfazConsola::escribirCentrado("Usa <- IZQ y DER -> para navegar | ESC para volver", ancho, alto, 0.90f, 1, InterfazConsola::colorPlomo);
+
+					int tecla = _getch();
+					if (tecla == 224 || tecla == 0) {
+						tecla = _getch();
+						if (tecla == DERECHA && paginaActual < totalPaginas) paginaActual++;
+						else if (tecla == IZQUIERDA && paginaActual > 1) paginaActual--;
+					}
+					else if (tecla == ESC) break;
+				}
+				continue; // Vuelve a recargar el menú del diccionario
+			}
+			// ========================================================
+
 			// Convertir a minúsculas para coincidir exactamente con las claves de la Hash
 			for (auto& c : busqueda) c = tolower(c);
-			
-			// ¡MAGIA DE LA TABLA HASH! -> Búsqueda directa sin recorrer listas
+
+			// Búsqueda directa sin recorrer listas (HashTable)
 			Vocabulario* resultado = DICCIONARIO_GLOBAL.buscar(busqueda);
-			
+
 			if (resultado != nullptr) {
 				vector<string> tarjeta = {
 					"........................................",
@@ -1910,12 +2187,10 @@ private:
 				system("pause > 0");
 			}
 			else {
-				// EL TOQUE PRO: Sugerencias
 				InterfazConsola::escribirCentrado("Palabra no encontrada en la base de datos.", ancho, alto, 0.50f, 0, InterfazConsola::colorRojo);
 				InterfazConsola::escribirCentrado("Deseas sugerir esta palabra para futuras actualizaciones? (s/n)", ancho, alto, 0.55f, 0, InterfazConsola::colorAmarillo);
 				char sug = _getch();
 				if (tolower(sug) == 's') {
-					// Usamos el modo "app" (append) para no borrar sugerencias anteriores
 					ofstream archivo("Sugerencias_Diccionario.txt", ios::app);
 					if (archivo.is_open()) {
 						archivo << busqueda << endl;
@@ -2189,7 +2464,203 @@ private:
 		}
 	}
 
+	void generarCatalogoTienda() {
+		// Formato: Nombre, Precio, Popularidad, ValorBeneficio, NivelReq, Rareza, Tipo(1=Ener, 2=Exp)
 
+		// === ECONOMÍA DE ENERGÍA ===
+		// Costo base estimado: 1.5 Kiwis por cada 1 punto de Energía.
+		CATALOGO_TIENDA.push_back(new ItemTienda("Recarga de 10 Energia", 15, 9500, 10, 1, 1, 1));
+		CATALOGO_TIENDA.push_back(new ItemTienda("Bono Pequeno de 25 Energia", 35, 9900, 25, 1, 1, 1));
+		CATALOGO_TIENDA.push_back(new ItemTienda("Recarga de 30 Energia", 40, 8200, 30, 2, 2, 1));
+		CATALOGO_TIENDA.push_back(new ItemTienda("Recarga de 50 Energia", 65, 6000, 50, 5, 2, 1));
+		CATALOGO_TIENDA.push_back(new ItemTienda("Recarga Grande de 100 Energia", 120, 4500, 100, 10, 3, 1));
+		CATALOGO_TIENDA.push_back(new ItemTienda("Energia Maxima (500 pts)", 500, 2000, 500, 20, 4, 1));
+
+		// === ECONOMÍA DE EXPERIENCIA ===
+		// La experiencia debe ser más cara porque define el ranking.
+		CATALOGO_TIENDA.push_back(new ItemTienda("Paquete de 50 Experiencia", 40, 8800, 50, 1, 1, 2));
+		CATALOGO_TIENDA.push_back(new ItemTienda("Paquete de 150 Experiencia", 100, 7500, 150, 3, 2, 2));
+		CATALOGO_TIENDA.push_back(new ItemTienda("Paquete de 300 Experiencia", 180, 5000, 300, 8, 3, 2));
+		CATALOGO_TIENDA.push_back(new ItemTienda("Bono Grande de 800 Experiencia", 400, 3000, 800, 15, 3, 2));
+		CATALOGO_TIENDA.push_back(new ItemTienda("Subida Epica de 1500 Experiencia", 700, 1500, 1500, 25, 4, 2));
+		CATALOGO_TIENDA.push_back(new ItemTienda("Nivel Magistral (3000 Experiencia)", 1200, 500, 3000, 30, 4, 2));
+		for (ItemTienda* item : CATALOGO_TIENDA) {
+			ARBOL_TIENDA_OFERTAS.insertar(item->getPrecio(), item);
+		}
+	}
+	void abrirCatalogoInteractivo() {
+		int ancho = InterfazConsola::getConsoleWidth();
+		int alto = InterfazConsola::getConsoleHeight();
+
+		vector<ItemTienda*> itemsParaMostrar = CATALOGO_TIENDA;
+
+		while (true) {
+			Console::Clear();
+			InterfazConsola::escribirCentrado("==== TIENDA KIWI (MERCADO GLOBAL) ====", ancho, alto, 0.10f, 0, InterfazConsola::colorAmarillo + InterfazConsola::tNegrita);
+			InterfazConsola::escribirCentrado("Tus Monedas Kiwi: " + to_string(PERSONA_actual->getMonedaKiwi()), ancho, alto, 0.15f, 0, InterfazConsola::colorVerde + InterfazConsola::tNegrita);
+			InterfazConsola::escribirCentrado("Selecciona un metodo de ordenamiento para explorar los items", ancho, alto, 0.20f, 0, InterfazConsola::colorPlomo);
+
+			InterfazConsola::escribirCentrado("[1] Ordenar Alfabeticamente    ", ancho, alto, 0.28f, 0, InterfazConsola::colorVerdeAgua);
+			InterfazConsola::escribirCentrado("[2] Mas Populares Primero      ", ancho, alto, 0.33f, 0, InterfazConsola::colorVerdeAgua);
+			InterfazConsola::escribirCentrado("[3] Por Precio (Mas baratos)   ", ancho, alto, 0.38f, 0, InterfazConsola::colorVerdeAgua);
+			InterfazConsola::escribirCentrado("[4] Poder del Beneficio        ", ancho, alto, 0.43f, 0, InterfazConsola::colorVerdeAgua);
+			InterfazConsola::escribirCentrado("[5] Por Nivel Requerido        ", ancho, alto, 0.48f, 0, InterfazConsola::colorVerdeAgua);
+			InterfazConsola::escribirCentrado("[6] Por Rareza (No comparativo)", ancho, alto, 0.53f, 0, InterfazConsola::colorVerdeAgua);
+
+			InterfazConsola::escribirCentrado("[7] COMPRAR UN ITEM (Escribe el nombre)", ancho, alto, 0.60f, 0, InterfazConsola::colorRosa + InterfazConsola::tNegrita);
+			// ---> NUEVA OPCIÓN
+			InterfazConsola::escribirCentrado("[8] VER VITRINA DE OFERTAS (Usa Arbol AVL)", ancho, alto, 0.65f, 0, InterfazConsola::colorAmarillo + InterfazConsola::tNegrita);
+
+			InterfazConsola::escribirCentrado("[0] Volver al Menu Principal", ancho, alto, 0.70f, 0, InterfazConsola::colorRojo);
+
+			InterfazConsola::gotoxy(ancho / 2 - 2, alto * 0.74f);
+			char opcion = _getch();
+
+			if (opcion == '0') break;
+
+			// ==========================================
+			// LÓGICA DE COMPRA (OPCIÓN 7)
+			// ==========================================
+			if (opcion == '7') {
+				Console::Clear();
+				InterfazConsola::escribirCentrado("=== CAJA REGISTRADORA ===", ancho, alto, 0.20f, 0, InterfazConsola::colorAmarillo);
+				InterfazConsola::escribirCentrado("Tus Monedas Kiwi: " + to_string(PERSONA_actual->getMonedaKiwi()), ancho, alto, 0.25f, 0, InterfazConsola::colorVerde);
+				InterfazConsola::escribirCentrado("Escribe el nombre exacto del item que deseas comprar:", ancho, alto, 0.35f, 0, InterfazConsola::colorPlomo);
+
+				InterfazConsola::gotoxy(ancho / 2 - 15, alto * 0.40f);
+				string nombreCompra;
+				cin >> ws;
+				getline(cin, nombreCompra);
+
+				ItemTienda* itemEncontrado = nullptr;
+				for (ItemTienda* item : CATALOGO_TIENDA) {
+					if (item->getNombre() == nombreCompra) {
+						itemEncontrado = item;
+						break;
+					}
+				}
+
+				if (itemEncontrado != nullptr) {
+					// El nivel lo calculamos asumiendo que cada 10 XP es 1 nivel
+					int nivelUsuario = PERSONA_actual->getExperiencia() / 10;
+
+					if (nivelUsuario < itemEncontrado->getNivel()) {
+						InterfazConsola::escribirCentrado("Nivel insuficiente. Necesitas ser nivel " + to_string(itemEncontrado->getNivel()), ancho, alto, 0.55f, 0, InterfazConsola::colorRojo);
+					}
+					else if (PERSONA_actual->getMonedaKiwi() < itemEncontrado->getPrecio()) {
+						InterfazConsola::escribirCentrado("No tienes suficientes Monedas Kiwi.", ancho, alto, 0.55f, 0, InterfazConsola::colorRojo);
+					}
+					else {
+						// COMPRA EXITOSA - Restamos las monedas usando valor negativo
+						PERSONA_actual->setAgregarMonedaKiwi(-itemEncontrado->getPrecio());
+						InterfazConsola::escribirCentrado("¡Compra exitosa! Has adquirido: " + itemEncontrado->getNombre(), ancho, alto, 0.55f, 0, InterfazConsola::colorVerde + InterfazConsola::tNegrita);
+
+						int tipo = itemEncontrado->getTipoBeneficio();
+						int valor = itemEncontrado->getValorBeneficio();
+
+						if (tipo == 1) {
+							// Otorga Energía. (Usamos gastarEnergia con valor negativo para sumar, o si tienes un set de suma úsalo aquí)
+							PERSONA_actual->gastarEnergia(-valor);
+							InterfazConsola::escribirCentrado("Beneficio: Has recuperado " + to_string(valor) + " puntos de Energia.", ancho, alto, 0.60f, 0, InterfazConsola::colorCian);
+						}
+						else if (tipo == 2) {
+							// Otorga Experiencia
+							PERSONA_actual->setAgregarExperienciaIngles(valor);
+							PERSONA_actual->setAgregarExperienciaAleman(valor);
+							InterfazConsola::escribirCentrado("Beneficio: Has ganado " + to_string(valor) + " puntos de Experiencia extra.", ancho, alto, 0.60f, 0, InterfazConsola::colorCian);
+						}
+					}
+				}
+				else {
+					InterfazConsola::escribirCentrado("Item no encontrado. Asegurate de respetar mayusculas y espacios.", ancho, alto, 0.55f, 0, InterfazConsola::colorRojo);
+				}
+
+				InterfazConsola::escribirCentrado("Presiona cualquier tecla para continuar...", ancho, alto, 0.75f, 0, InterfazConsola::colorPlomo);
+				_getch();
+				continue;
+			}
+			if (opcion == '8') {
+				Console::Clear();
+				InterfazConsola::escribirCentrado("=== OFERTAS AVL (De Mayor a Menor Precio) ===", ancho, alto, 0.10f, 0, InterfazConsola::colorAmarillo);
+
+				int lineaY = 0;
+				// Utilizamos el método procesarRanking del AVL que recorre In-Order inverso
+				ARBOL_TIENDA_OFERTAS.procesarRanking([&](ItemTienda* item) {
+					string texto = ">> " + item->getNombre() + " | PRECIO: " + to_string(item->getPrecio()) + " KIWIS";
+					InterfazConsola::escribirEnPantalla(texto, ancho, alto, 0.25f, 0.20f, lineaY++, InterfazConsola::colorVerdeAgua);
+					});
+
+				InterfazConsola::escribirCentrado("Presiona cualquier tecla para volver...", ancho, alto, 0.85f, 0, InterfazConsola::colorPlomo);
+				_getch();
+				continue;
+			}
+			// ==========================================
+			// LÓGICA DE ORDENAMIENTOS (1 al 6)
+			// ==========================================
+			string tituloVista = "";
+			if (opcion == '1') {
+				// Le decimos explícitamente a C++ que T es <ItemTienda*> y casteamos a (int)
+				OrdenadorAvanzado::mergeSort<ItemTienda*>(itemsParaMostrar, 0, (int)itemsParaMostrar.size() - 1, [](ItemTienda* a, ItemTienda* b) { return a->getNombre() < b->getNombre(); });
+				tituloVista = "ORDEN: ALFABETICO ";
+			}
+			else if (opcion == '2') {
+				OrdenadorAvanzado::quickSort<ItemTienda*>(itemsParaMostrar, 0, (int)itemsParaMostrar.size() - 1, [](ItemTienda* a, ItemTienda* b) { return a->getPopularidad() > b->getPopularidad(); });
+				tituloVista = "ORDEN: MAS POPULARES ";
+			}
+			else if (opcion == '3') {
+				OrdenadorAvanzado::shellSort<ItemTienda*>(itemsParaMostrar, [](ItemTienda* a, ItemTienda* b) { return a->getPrecio() < b->getPrecio(); });
+				tituloVista = "ORDEN: POR PRECIO ";
+			}
+			else if (opcion == '4') {
+				OrdenadorAvanzado::heapSort<ItemTienda*>(itemsParaMostrar, [](ItemTienda* a, ItemTienda* b) { return a->getValorBeneficio() > b->getValorBeneficio(); });
+				tituloVista = "ORDEN: PODER DEL BENEFICIO ";
+			}
+			else if (opcion == '5') {
+				OrdenadorAvanzado::timSort<ItemTienda*>(itemsParaMostrar, [](ItemTienda* a, ItemTienda* b) { return a->getNivel() < b->getNivel(); });
+				tituloVista = "ORDEN: NIVEL REQUERIDO ";
+			}
+			else if (opcion == '6') {
+				OrdenadorAvanzado::countingSort<ItemTienda*>(itemsParaMostrar, [](ItemTienda* a) { return a->getRareza(); });
+				tituloVista = "ORDEN: RAREZA ";
+			}
+			else continue;
+
+			// ==========================================
+			// PAGINADOR DE RESULTADOS
+			// ==========================================
+			int pageSize = 20;
+			int totalPaginas = (itemsParaMostrar.size() + pageSize - 1) / pageSize;
+			int paginaActual = 1;
+
+			while (true) {
+				Console::Clear();
+				InterfazConsola::escribirCentrado("=== " + tituloVista + " ===", ancho, alto, 0.05f, 0, InterfazConsola::colorRosa + InterfazConsola::tNegrita);
+
+				int inicio = (paginaActual - 1) * pageSize;
+				int fin = min(inicio + pageSize, (int)itemsParaMostrar.size());
+				int lineaY = 0;
+
+				for (int i = inicio; i < fin; i++) {
+					ItemTienda* item = itemsParaMostrar[i];
+					string texto = "- " + item->getNombre() + " | Precio: " + to_string(item->getPrecio()) +
+						" | Beneficio: +" + to_string(item->getValorBeneficio()) + " " + item->getNombreBeneficio() +
+						" | NvlReq: " + to_string(item->getNivel()) + " | " + item->getRarezaString();
+					InterfazConsola::escribirEnPantalla(texto, ancho, alto, 0.15f, 0.15f, lineaY++, InterfazConsola::colorCian);
+				}
+
+				InterfazConsola::escribirCentrado("< Pagina " + to_string(paginaActual) + " de " + to_string(totalPaginas) + " >", ancho, alto, 0.85f, 0, InterfazConsola::colorAmarillo);
+				InterfazConsola::escribirCentrado("Usa <- IZQ y DER -> para navegar | ESC para volver a los ordenamientos", ancho, alto, 0.90f, 0, InterfazConsola::colorPlomo);
+
+				int tecla = _getch();
+				if (tecla == 224 || tecla == 0) {
+					tecla = _getch();
+					if (tecla == DERECHA && paginaActual < totalPaginas) paginaActual++;
+					else if (tecla == IZQUIERDA && paginaActual > 1) paginaActual--;
+				}
+				else if (tecla == ESC) break;
+			}
+		}
+	}
 	void menu(string ventana) {
 		system("cls"); // Limpia la consola
 
@@ -2412,6 +2883,7 @@ public:
 		cursoAleman = new Curso("Aleman", 2);
 		leccion = new Leccion();
 		PERSONA_actual = nullptr;
+		generarCatalogoTienda();
 	}
 	~KiwilingoApp() {
 		delete cursoIngles;
@@ -2939,7 +3411,7 @@ private:
 							"||       /*\\      | || |___ | || |  | || |  | |/ ___ \\| |_| | |_| | ||",
 							"||      / | \\    |___|_____|___|_|  |_|___| |_/_/   \\_\\____/ \\___/  ||",
 							"||        |	                                                     ||",
-							"||                  [8] PARA COMPRAR       {10 KIWIS}                     ||",
+							"||                  [8] PARA COMPRAR       {1000 KIWIS}                    ||",
 							"====================================================================="
 
 		};
@@ -3070,6 +3542,11 @@ private:
 						abrirComunidadInteractiva(); // Llama a la red social
 						Console::Clear();
 					}
+					else if (tecla == '7' && indiceSeleccionado == 3)
+					{
+						abrirCatalogoInteractivo();
+						Console::Clear();
+					}
 				}
 			}
 			// pantalla funcionamiento pestañas
@@ -3093,6 +3570,7 @@ private:
 				InterfazConsola::dibujarArteASCII(KIWIS_user, InterfazConsola::colorVerde, dibujarOrigenX(KIWIS_user) + 5, dibujarOrigenY(KIWIS_user) + 6, ancho, alto);
 
 				InterfazConsola::dibujarArteASCII(TIENDA_Energia_Item, InterfazConsola::colorVerde, 0, 0, ancho, alto);
+				InterfazConsola::escribirCentrado("Mostrar más items [Presione 7]", ancho, alto, 0.7f, 6, InterfazConsola::colorVerde);
 
 
 				// TIENDA
